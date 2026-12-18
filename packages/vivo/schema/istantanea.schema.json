@@ -1,0 +1,190 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "istantanea.schema.json",
+  "title": "Istantanea",
+  "description": "Dati vivi della vetrina: stato (rapido) e lento. Schema chiuso, vedi handoff DATI-VIVI.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["stato", "lento"],
+  "properties": {
+    "stato": { "$ref": "#/definitions/Stato" },
+    "lento": { "$ref": "#/definitions/Lento" }
+  },
+  "definitions": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]{1,32}$" },
+    "giorno": { "type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$" },
+    "istante5": {
+      "description": "UTC, minuti arrotondati a 5, secondi zero",
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5][05]:00Z$"
+    },
+    "testo": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "bilingue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "it"],
+      "properties": {
+        "en": { "$ref": "#/definitions/testo" },
+        "it": { "$ref": "#/definitions/testo" }
+      }
+    },
+    "percentuale": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+    "Stato": {
+      "title": "Stato",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v", "generato_il", "ritardo_min", "gruppi", "incidenti"],
+      "properties": {
+        "v": { "const": 1 },
+        "generato_il": { "$ref": "#/definitions/istante5" },
+        "ritardo_min": { "type": "integer", "minimum": 15, "maximum": 1440 },
+        "gruppi": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "nome", "stato", "su", "totale", "disponibilita", "giorni90"],
+            "properties": {
+              "id": { "$ref": "#/definitions/id" },
+              "nome": { "$ref": "#/definitions/bilingue" },
+              "stato": { "enum": ["operativo", "degradato", "interrotto", "sconosciuto"] },
+              "su": { "type": ["integer", "null"], "minimum": 0, "maximum": 99 },
+              "totale": { "type": "integer", "minimum": 0, "maximum": 99 },
+              "disponibilita": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["g7", "g30", "g90"],
+                "properties": {
+                  "g7": { "$ref": "#/definitions/percentuale" },
+                  "g30": { "$ref": "#/definitions/percentuale" },
+                  "g90": { "$ref": "#/definitions/percentuale" }
+                }
+              },
+              "giorni90": {
+                "description": "90 lettere, una per giorno, dal più vecchio: o operativo, d degradato, i interrotto, n sconosciuto",
+                "type": "string",
+                "pattern": "^[odin]{90}$"
+              }
+            }
+          }
+        },
+        "incidenti": {
+          "description": "Solo incidenti chiusi, titolo senza causa tecnica",
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["titolo", "aperto_il", "chiuso_il"],
+            "properties": {
+              "titolo": { "$ref": "#/definitions/bilingue" },
+              "aperto_il": { "$ref": "#/definitions/giorno" },
+              "chiuso_il": { "$ref": "#/definitions/giorno" }
+            }
+          }
+        }
+      }
+    },
+    "Misura": {
+      "title": "Misura",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "valore", "unita", "fonte", "misurato_il", "esito"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "valore": { "type": ["number", "null"] },
+        "unita": { "type": "string", "maxLength": 32 },
+        "fonte": { "type": "string", "format": "uri", "pattern": "^https://", "maxLength": 200 },
+        "misurato_il": { "$ref": "#/definitions/giorno" },
+        "esito": { "enum": ["ok", "errore", "non_misurato"] }
+      }
+    },
+    "Prodotto": {
+      "title": "Prodotto",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "repo", "descrizione", "linguaggio", "in_vetrina", "ultimo_rilascio", "aggiornato_il", "stelle", "ci", "misure"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,39}/[A-Za-z0-9_.-]{1,100}$" },
+        "descrizione": { "type": "string", "maxLength": 200 },
+        "linguaggio": { "type": ["string", "null"], "maxLength": 32 },
+        "in_vetrina": { "type": "boolean" },
+        "ultimo_rilascio": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["tag", "data"],
+              "properties": {
+                "tag": { "type": "string", "minLength": 1, "maxLength": 64 },
+                "data": { "$ref": "#/definitions/giorno" }
+              }
+            }
+          ]
+        },
+        "aggiornato_il": { "$ref": "#/definitions/giorno" },
+        "stelle": { "oneOf": [{ "type": "null" }, { "type": "integer", "minimum": 10 }] },
+        "ci": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["esito_30g"],
+              "properties": { "esito_30g": { "enum": ["ok", "instabile", "rosso", "sconosciuto"] } }
+            }
+          ]
+        },
+        "misure": { "type": "array", "maxItems": 12, "items": { "$ref": "#/definitions/Misura" } }
+      }
+    },
+    "Lento": {
+      "title": "Lento",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v", "generato_il", "attivita", "prodotti", "ora"],
+      "properties": {
+        "v": { "const": 1 },
+        "generato_il": { "$ref": "#/definitions/istante5" },
+        "attivita": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["settimane"],
+          "properties": {
+            "settimane": {
+              "description": "Contributi pubblici + privati, un solo numero per settimana ISO",
+              "type": "array",
+              "maxItems": 53,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["settimana", "contributi"],
+                "properties": {
+                  "settimana": { "type": "string", "pattern": "^\\d{4}-W(0[1-9]|[1-4]\\d|5[0-3])$" },
+                  "contributi": { "type": "integer", "minimum": 0, "maximum": 100000 }
+                }
+              }
+            }
+          }
+        },
+        "prodotti": { "type": "array", "maxItems": 30, "items": { "$ref": "#/definitions/Prodotto" } },
+        "ora": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["data", "testo"],
+            "properties": {
+              "data": { "$ref": "#/definitions/giorno" },
+              "testo": { "$ref": "#/definitions/bilingue" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

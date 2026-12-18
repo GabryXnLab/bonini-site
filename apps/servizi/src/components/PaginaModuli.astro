@@ -1,0 +1,103 @@
+---
+import Base from "../layouts/Base.astro";
+import Testata from "./Testata.astro";
+import Piede from "./Piede.astro";
+import SezioneContatti from "./SezioneContatti.astro";
+import "../styles/moduli.css";
+import { dati, t } from "../lib/dati.mjs";
+
+interface Props {
+  lingua: "it" | "en";
+}
+
+const { lingua } = Astro.props;
+const x = t(lingua);
+const m = x.moduli;
+---
+
+<Base
+  lingua={lingua}
+  pagina="moduli"
+  titolo={`${m.titolo} — ${dati.attivita.nome}`}
+  descrizione={m.descr}
+>
+  <Testata lingua={lingua} pagina="moduli" />
+
+  <main id="contenuto">
+    <header class="pagina-testa">
+      <div class="contenitore pagina-testa-in">
+        <p class="etichetta-sezione">
+          <span class="punto-vivo" aria-hidden="true"></span>
+          <span>{x.home.eyebrow}</span>
+        </p>
+        <h1>{m.titolo}</h1>
+        <p class="lead">{m.intro}</p>
+        {dati.sezioni.modulo && (
+          <a class="pulsante" href="#contatti">{m.contatta} →</a>
+        )}
+      </div>
+    </header>
+
+    <section class="sezione" aria-labelledby="t-moduli">
+      <div class="contenitore">
+        <h2 id="t-moduli" class="titolo-sezione">{m.moduliTitolo}</h2>
+
+        <ul class="elenco-moduli">
+          {m.voci.map((v, i) => (
+            <li class="voce-modulo">
+              <span class="voce-remoto-num">0{i + 1}</span>
+              <h3>{v.nome}</h3>
+              <p class="modulo-tag">{v.tag}</p>
+              <p>{v.descr}</p>
+              <p class="tenue"><strong>{m.perChi}:</strong> {v.perChi}</p>
+              <p class="tenue">{v.nota}</p>
+              <p class="tenue modulo-demo-nome">{v.demo}. {m.demoDi}</p>
+              <div class="modulo-azioni">
+                <a class="pulsante" href={`/demo/${v.id}/`} target="_blank" rel="noopener">{m.apri}</a>
+                <button type="button" class="pulsante secondario" data-demo={v.id} data-titolo={v.alt} data-mostra={m.mostra} data-nascondi={m.nascondi} hidden>{m.mostra}</button>
+              </div>
+              <div class="modulo-cornice" data-cornice={v.id} hidden></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="sezione sezione-superficie" aria-labelledby="t-come-moduli">
+      <div class="contenitore">
+        <h2 id="t-come-moduli" class="titolo-sezione">{m.comeTitolo}</h2>
+        <p class="lead" style="margin-top: 0.4rem;">{m.comeIntro}</p>
+      </div>
+    </section>
+
+    {dati.sezioni.modulo && (
+      <SezioneContatti lingua={lingua} titolo={m.contatta} intro={m.contattaIntro} />
+    )}
+  </main>
+
+  <Piede lingua={lingua} />
+</Base>
+
+<script is:inline>
+  // Il peso 3D si scarica solo al clic: l'iframe nasce qui, non nel HTML.
+  document.querySelectorAll("[data-demo]").forEach((b) => {
+    b.hidden = false;
+    b.addEventListener("click", () => {
+      const cornice = document.querySelector('[data-cornice="' + b.dataset.demo + '"]');
+      if (cornice.hidden) {
+        const f = document.createElement("iframe");
+        f.src = "/demo/" + b.dataset.demo + "/";
+        f.title = b.dataset.titolo;
+        f.loading = "lazy";
+        f.allow = "xr-spatial-tracking; fullscreen";
+        cornice.replaceChildren(f);
+        cornice.hidden = false;
+        b.textContent = b.dataset.nascondi;
+      } else {
+        cornice.replaceChildren();
+        cornice.hidden = true;
+        b.textContent = b.dataset.mostra;
+      }
+    });
+  });
+</script>

@@ -1,0 +1,21 @@
+{
+  "nota": "Gruppi della pagina di stato pubblica di Iris che escono, per nome esatto del gruppo in Iris. Un gruppo assente da qui non esce. Proposta da confermare con il proprietario (V3-00): nessun gruppo `ergon`, nessun sito di clienti.",
+  "pagina": "vetrina",
+  "gruppi": {
+    "Siti": {
+      "id": "siti",
+      "en": "Websites (this site and the blog)",
+      "it": "Siti (questo e il blog)"
+    },
+    "Servizi web": {
+      "id": "servizi-web",
+      "en": "Web services",
+      "it": "Servizi web"
+    },
+    "Posta": {
+      "id": "posta",
+      "en": "Mail",
+      "it": "Posta"
+    }
+  }
+}

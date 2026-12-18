@@ -1,0 +1,58 @@
+---
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/layout.css";
+import { dati, percorso, t } from "../lib/dati.mjs";
+import { canonicalUrl, jsonLd, linkLingue } from "../seo.mjs";
+
+interface Props {
+  lingua: "it" | "en";
+  pagina?: "home" | "a-distanza" | "temi" | "moduli" | "privacy";
+  titolo: string;
+  descrizione: string;
+  isGateway?: boolean;
+}
+
+const { lingua, pagina = "home", titolo, descrizione, isGateway = false } = Astro.props;
+const x = t(lingua);
+const pathCorrente = isGateway ? "/" : percorso(lingua, pagina);
+const canonico = canonicalUrl(pathCorrente);
+const alternati = linkLingue(pagina);
+const schema = jsonLd({ lingua, pagina, urlPagina: canonico });
+---
+
+<!doctype html>
+<html lang={lingua}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titolo}</title>
+    <meta name="description" content={descrizione} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonico} />
+    {alternati.map((l) => (
+      <link rel="alternate" hreflang={l.hreflang} href={l.href} />
+    ))}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={titolo} />
+    <meta property="og:description" content={descrizione} />
+    <meta property="og:url" content={canonico} />
+    <meta property="og:site_name" content={dati.attivita.nome} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script is:inline>
+      (() => {
+        const d = document.documentElement;
+        d.classList.add("js");
+        try {
+          const s = localStorage.getItem("servizi-tema");
+          if (s === "scuro" || s === "chiaro") d.setAttribute("data-tema", s);
+          else if (matchMedia("(prefers-color-scheme: dark)").matches) d.setAttribute("data-tema", "scuro");
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="salta-contenuto" href="#contenuto">{x.salta}</a>
+    <slot />
+  </body>
+</html>

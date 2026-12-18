@@ -1,0 +1,52 @@
+---
+import { dati, indirizzoUna, percorso, t } from "../lib/dati.mjs";
+
+interface Props {
+  lingua: "it" | "en";
+}
+
+const { lingua } = Astro.props;
+const x = t(lingua);
+const a = dati.attivita;
+const home = percorso(lingua, "home");
+---
+
+<footer class="piede">
+  <div class="contenitore">
+    <div class="piede-griglia">
+      <div>
+        <p class="piede-titolo">{a.nome}</p>
+        <p class="piede-claim">{x.piede.claim}</p>
+        <p class="piede-misure">
+          <span class="punto-vivo" aria-hidden="true"></span>
+          <span>{x.piede.misure}</span>
+        </p>
+      </div>
+
+      <nav aria-label={x.piede.navigazione}>
+        <p class="piede-col-titolo">{x.piede.navigazione}</p>
+        <ul class="piede-link-lista">
+          <li><a class="piede-link" href={home}>{a.titolare} · {x.menu.servizi}</a></li>
+          <li><a class="piede-link" href={percorso(lingua, "temi")}>{x.menu.temi}</a></li>
+          <li><a class="piede-link" href={percorso(lingua, "moduli")}>{x.menu.moduli}</a></li>
+          <li><a class="piede-link" href={percorso(lingua, "a-distanza")}>{x.menu.aDistanza}</a></li>
+          <li><a class="piede-link" href={percorso(lingua, "privacy")}>{x.privacy.link}</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <p class="piede-col-titolo">{x.piede.contatti}</p>
+        <ul class="piede-link-lista">
+          <li><a class="piede-link" href={`mailto:${a.email}`}>{a.email}</a></li>
+          <li><a class="piede-link" href={`${home}#contatti`}>{x.menu.contatti}</a></li>
+        </ul>
+        <p class="tenue" style="margin-top: 0.75rem; font-size: 0.9rem;">{indirizzoUna}</p>
+      </div>
+    </div>
+
+    <div class="piede-fondo">
+      <p>{a.nome} · {indirizzoUna}</p>
+      <a class="piede-link" href="#contenuto">{x.piede.su} ↑</a>
+    </div>
+  </div>
+</footer>

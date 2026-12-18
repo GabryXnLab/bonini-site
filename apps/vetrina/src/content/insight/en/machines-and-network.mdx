@@ -1,0 +1,65 @@
+---
+lingua: en
+ordine: 3
+titolo: "The machines and the network"
+dettaglio: "A small fleet that does real work: one cloud server shared by services and agents, a workstation at home, the home router, and a private mesh that joins them. Roles and classes only, on purpose."
+punti:
+  - "The cloud server is an ARM64 machine with 4 cores; it hosts the services and runs the coding agents at the same time."
+  - "The home workstation is an x86-64 desktop with 4 cores, for desktop work, emulators and builds that need that architecture."
+  - "A private mesh VPN joins the machines; nothing administrative is reachable from the public internet."
+  - "Services run in containers; backups are encrypted and kept off the machine they protect."
+riassunto: false
+esposizione: verificata 2026-12-15
+fonti:
+  - testo: "This site — infrastructure page"
+    url: "https://bonini.metisnet.dev/en/infrastruttura/"
+  - testo: "Headscale, the open coordination server for Tailscale clients"
+    url: "https://github.com/juanfont/headscale"
+  - testo: "Podman"
+    url: "https://podman.io/"
+diagramma:
+  tipo: mappa
+  etichetta: "Three machines · one private mesh"
+  radice: "the private mesh network"
+  nodi:
+    - nome: "the cloud server"
+      meta: "ARM64 · 4 cores"
+      nota: "Services and agents on the same machine"
+    - nome: "the home workstation"
+      meta: "x86-64 · 4 cores"
+      nota: "Desktop, emulators, x86 builds"
+    - nome: "the home router"
+      meta: "home network edge"
+      nota: "The edge between home and the internet"
+---
+
+## Why the names are roles
+
+The machines have public names that describe what they do: *the cloud server*, *the home workstation*, *the home
+router*. Real hostnames, addresses, ports and the position of each service on each machine stay out of this site.
+That is not modesty: a map of where things run is the first thing someone looking for a weak point would want.
+
+## One server, two jobs
+
+The cloud server is a 4-core ARM64 machine that does two jobs at once: it serves the web services and it is where
+the coding agents work. Sharing a small machine shapes the rules the agents follow:
+
+- one headless browser at a time, and heavy analysis postponed when free memory is low;
+- before a session starts, a disk check, and each project cleans only its own rebuildable artifacts;
+- builds and long tests run in the background, with their output on a file, never in a loop that waits;
+- several autopilots can share the machine, each on its own project or on disjoint folders.
+
+## The network
+
+A private mesh VPN joins the machines, so administration happens inside it and nothing administrative is published
+on the internet. The coordination server is self-hosted. Public traffic reaches only what is meant to be public,
+behind a reverse proxy, and this site is served from a CDN edge, not from the home network.
+
+## Keeping it alive
+
+Services run in containers, so a broken one is rebuilt rather than repaired by hand. Backups are encrypted before
+they leave the machine and kept elsewhere, so that a machine wiped by mistake can be rebuilt from them. Monitoring and alerts come
+from [Iris](../iris/), the next page.
+
+The software is named, the versions are not: they change, and an exact version is an invitation to look up its
+known bugs.

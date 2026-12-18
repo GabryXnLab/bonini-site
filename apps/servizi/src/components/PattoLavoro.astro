@@ -1,0 +1,30 @@
+---
+import Icona from "./Icona.astro";
+import { t } from "../lib/dati.mjs";
+
+interface Props {
+  lingua: "it" | "en";
+}
+
+const { lingua } = Astro.props;
+const p = t(lingua).home.patto;
+const icone = ["prezzo", "chiave", "misura", "scudo", "orologio"] as const;
+---
+
+<section class="sezione sezione-superficie" aria-labelledby="t-patto">
+  <div class="contenitore">
+    <h2 id="t-patto" class="sr-only">{p.titolo}</h2>
+    <ol class="patto-lista">
+      {p.voci.map((v, i) => (
+        <li class="patto-voce">
+          <div class="patto-voce-testa">
+            <span class="tecnico">0{i + 1}</span>
+            <Icona nome={icone[i]} />
+          </div>
+          <h3>{v.t}</h3>
+          <p>{v.d}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

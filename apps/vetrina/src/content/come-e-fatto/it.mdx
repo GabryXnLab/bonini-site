@@ -1,0 +1,83 @@
+---
+lingua: it
+titolo: "Come è fatto questo sito"
+descrizione: "Dietro le quinte: una storia scritta prima del codice, uno storyboard con i numeri, agenti AI con ruoli separati, un critico di un altro fornitore, cancelli che apre solo una persona e limiti di peso controllati dalla build."
+aggiornata: "2026-12-15"
+---
+
+Questo sito è costruito come costruisco per i clienti: dirigendo agenti AI, con un piano scritto, una prova per ogni
+passo e le decisioni lasciate a una persona. Qui c'è il processo, comprese le parti che non hanno funzionato.
+
+## Prima la storia, poi lo storyboard con i numeri
+
+Il viaggio sott'acqua è nato come testo: tre sceneggiature confrontate prima di una riga di codice 3D, e una prima
+versione respinta con il piano riscritto. Quella scelta è diventata uno storyboard di cinque tappe (la soglia, il
+crepuscolo, la medusa, la notte, il fondale) descritte con numeri: posizione e obiettivo della camera, dove sta ogni
+oggetto, quale contenuto porta, cosa si deve vedere a ogni punto dello scroll. I titoli della scena vengono dagli
+stessi file dei contenuti delle pagine, così scena e pagine non possono divergere.
+
+## Riferimento accanto al risultato
+
+Ogni tappa si costruisce a giri: catture, controlli, critica, correzione. Al più tre giri, poi lo scarto che resta si
+scrive invece di rifinirlo all'infinito. In ogni immagine il primo riquadro è il fotogramma di riferimento, gli altri
+due la scena vera in due punti dello scroll.
+
+<figure>
+  <img src="/come-e-fatto/crepuscolo.jpg" width="1440" height="246" loading="lazy" alt="Tappa del crepuscolo: un fotogramma di riferimento con un nodo di vetro e il nome di un prodotto, accanto a due fotogrammi della scena vera con i nodi sospesi nell'acqua blu scura." />
+  <figcaption>Il crepuscolo: i prodotti come forme di vetro. Scarto scritto: il materiale sembra più olografico che vetro.</figcaption>
+</figure>
+
+<figure>
+  <img src="/come-e-fatto/medusa.jpg" width="1440" height="246" loading="lazy" alt="Tappa della medusa: una medusa di riferimento con ampie braccia viola arricciate, accanto a due fotogrammi della medusa vera con la campana ciano e braccia strette e diritte." />
+  <figcaption>La medusa, il momento firma. Scarto scritto: le braccia orali sono più strette dei veli arricciati del riferimento.</figcaption>
+</figure>
+
+<figure>
+  <img src="/come-e-fatto/notte.jpg" width="1440" height="246" loading="lazy" alt="Tappa della notte: un riferimento con tre nodi luminosi uniti da fili di luce e nominati per ruolo, accanto a due fotogrammi della scena vera con nodi più piccoli." />
+  <figcaption>La notte: le macchine come nodi, con il nome del ruolo. Scarto scritto: i nodi sono più piccoli del previsto.</figcaption>
+</figure>
+
+<figure>
+  <img src="/come-e-fatto/fondale.jpg" width="1440" height="246" loading="lazy" alt="Tappa del fondale: un riferimento di fondo sabbioso sotto un fascio di luce, accanto a due fotogrammi del fondale vero." />
+  <figcaption>Il fondale, dove stanno i contatti. Scarto scritto: la luce sta più in basso che nel riferimento.</figcaption>
+</figure>
+
+## Chi fa cosa
+
+| Ruolo | Chi | Perché |
+|---|---|---|
+| Sceneggiature e storyboard | il modello Claude più forte disponibile | testi lunghi dove conta cosa si lascia fuori |
+| Codice della scena 3D | Claude Opus | codice nuovo con cause d'errore ignote |
+| Pannelli e pagine | Antigravity (modelli Gemini), poi corretto da Claude | un altro occhio per l'interfaccia, stili riusati |
+| Pipeline, controlli, test | Claude Sonnet, Haiku per i collaudi con attese scritte | contratti chiari, modelli economici |
+| Critica visiva | l'altro fornitore: Gemini giudica le scene di Claude | chi è autore giudica male i propri fotogrammi |
+| Cancelli | io | gusto, contenuti e tutto ciò che è pubblico |
+
+## Cancelli che apre solo una persona
+
+Storia e tema, storyboard, momento firma, il sito intero su telefono e desktop e il passaggio al dominio vero si
+decidono guardando il risultato. Gli agenti preparano il materiale e la domanda, non la risposta. La prima versione
+completa è stata respinta a uno di questi cancelli e il piano è stato riscritto prima di altro codice.
+
+## Limiti che la build fa rispettare
+
+Un verificatore legge un file di budget ed esce con un errore quando una tappa lo supera: LCP 2,5 s; JavaScript
+iniziale compresso 300 KB senza la libreria 3D; prima tappa 4 MB, viaggio intero 8 MB su desktop e 5 MB su telefono;
+primo fotogramma 5 s; 40 draw call; tempo di fotogramma al 95° percentile 18 ms su desktop e 33 ms su Android;
+nessun audio. Un limite non è ancora rispettato: sul renderer software del server la home con la scena 3D fa 0,70 di
+performance mobile, le pagine dedicate da 0,99 a 1,00. I tempi di fotogramma sui telefoni veri vanno ancora misurati
+a mano.
+
+## Quanto è costato
+
+Il lavoro d'interfaccia di Antigravity è registrato chiamata per chiamata contro la quota settimanale: pannelli e
+pagine in una corsa orchestrata di 1653 secondi, 1,38 milioni di token e sei commit, più un commit di correzione di
+Claude; il sito dei servizi in 1055 secondi, 1,13 milioni di token e otto commit, con l'accessibilità a 100 al primo
+colpo. La generazione di immagini si è fermata due volte sul limite a breve termine del modello immagini, che ha
+bloccato due moodboard su tre; la quota settimanale non era il vincolo.
+
+## Cosa non si mostra mai
+
+I dati dal vivo e gli [insight](/it/insight/) seguono una lista scritta di ciò che non esce: niente indirizzi, porte,
+versioni o nomi interni; macchine col nome del ruolo; servizi a gruppi; ritardo e arrotondamento su ciò che è dal
+vivo; niente clienti né importi. L'[informativa](/it/privacy/) dice cosa raccoglie il sito stesso.

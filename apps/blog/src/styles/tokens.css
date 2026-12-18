@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Design tokens — Engineering Log (apps/blog)
+   Parentela diretta con apps/vetrina/src/styles/tokens.css, calibrati per
+   lettura lunga ad alto contrasto. Nessun esadecimale fuori da questo file.
+   ========================================================================== */
+
+:root {
+  /* 1. Bacino di lettura e superfici */
+  --sfondo-abisso: #04101c;
+  --sfondo-profondo: #020912;
+  --sfondo-soglia-alone: rgba(21, 94, 117, 0.26);
+  --sfondo-crepuscolo-alone: rgba(7, 32, 51, 0.55);
+
+  --superficie-elevata: rgba(7, 25, 42, 0.66);
+  --superficie-elevata-hover: rgba(11, 36, 58, 0.84);
+  --superficie-codice: #020a14;
+  --superficie-codice-inline: rgba(126, 232, 250, 0.09);
+  --superficie-pillola: rgba(4, 18, 32, 0.64);
+  --superficie-pillola-hover: rgba(10, 34, 54, 0.86);
+  --superficie-tabella-testa: rgba(126, 232, 250, 0.065);
+  --superficie-tabella-riga: rgba(165, 243, 252, 0.025);
+  --superficie-citazione: rgba(167, 139, 250, 0.055);
+  --superficie-calda: rgba(38, 28, 17, 0.42);
+  --superficie-calda-hover: rgba(54, 39, 22, 0.58);
+
+  /* 2. Inchiostri (WCAG AA/AAA su --sfondo-abisso) */
+  --testo-primario: #ecf8fc;
+  --testo-prosa: #d4e7f0;
+  --testo-secondario: #b8d8e6;
+  --testo-attenuato: #8cb1c3;
+  --testo-codice-inline: #a5f3fc;
+  --testo-caldo: #f5efe6;
+  --testo-caldo-secondario: #dfd0bc;
+
+  /* 3. Bioluminescenza, bordi hairline e stati */
+  --bio-ciano-nucleo: #7ee8fa;
+  --bio-ciano-alone: #22d3ee;
+  --bio-ciano-luce: #d9f6f4;
+  --bio-viola-chiaro: #a78bfa;
+  --bio-viola-nucleo: #8b5cf6;
+  --fondale-caldo-centro: #fff3dc;
+  --fondale-caldo-alone: #ffd599;
+
+  --bordo-hairline: rgba(165, 243, 252, 0.22);
+  --bordo-hairline-tenue: rgba(165, 243, 252, 0.12);
+  --bordo-hairline-hover: rgba(126, 232, 250, 0.56);
+  --bordo-viola: rgba(167, 139, 250, 0.34);
+  --bordo-caldo: rgba(255, 213, 153, 0.3);
+  --bordo-caldo-hover: rgba(255, 213, 153, 0.62);
+
+  --stato-bozza: #fbbf24;
+  --stato-bozza-sfondo: rgba(251, 191, 36, 0.14);
+  --stato-bozza-bordo: rgba(251, 191, 36, 0.46);
+
+  --ombra-lume: 0 0 10px rgba(34, 211, 238, 0.72), 0 0 22px rgba(34, 211, 238, 0.36);
+  --ombra-elevata: 0 18px 48px rgba(1, 6, 14, 0.5);
+
+  /* Focus accessibile ad alto contrasto */
+  --focus-anello: #7ee8fa;
+  --focus-alone: rgba(126, 232, 250, 0.28);
+
+  /* 4. Tipografia (font locali in fonts.css; fallback di sistema) */
+  --font-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --testo-display: clamp(2.2rem, 5vw, 3.45rem);
+  --testo-titolo-articolo: clamp(2.1rem, 4.6vw, 3.25rem);
+  --testo-titolo-sezione: clamp(1.45rem, 2.5vw, 1.9rem);
+  --testo-titolo-sotto: clamp(1.15rem, 1.6vw, 1.32rem);
+  --testo-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.2rem);
+  --testo-prosa-dim: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --testo-ui: 0.9rem;
+  --testo-comando: 0.84rem;
+  --testo-meta: 0.78rem;
+  --testo-micro: 0.72rem;
+
+  /* 5. Ritmo, raggi e misure */
+  --spazio-1: 0.25rem;
+  --spazio-2: 0.5rem;
+  --spazio-3: 0.75rem;
+  --spazio-4: 1rem;
+  --spazio-5: 1.5rem;
+  --spazio-6: 2rem;
+  --spazio-7: 3rem;
+  --spazio-8: 4.5rem;
+
+  --raggio-pillola: 999px;
+  --raggio-blocco: 14px;
+  --raggio-codice: 12px;
+  --raggio-tag: 8px;
+
+  --target-min: 44px;
+  --larghezza-pagina: 72rem;
+  --larghezza-indice: 60rem;
+  --larghezza-prosa: 66ch;
+  --larghezza-toc: 15.5rem;
+
+  /* 6. Movimento e livelli (solo transform e opacity) */
+  --durata-rapida: 180ms;
+  --durata-media: 300ms;
+  --curva-acqua: cubic-bezier(0.22, 1, 0.36, 1);
+  --ciclo-lume: 4.5s;
+
+  --z-contenuto: 10;
+  --z-testata: 40;
+  --z-progresso: 60;
+  --z-salta: 90;
+
+  /* 7. Stampa (@media print) */
+  --stampa-sfondo: #ffffff;
+  --stampa-testo: #111827;
+  --stampa-secondario: #374151;
+  --stampa-bordo: #d1d5db;
+  --stampa-codice-sfondo: #f3f4f6;
+}

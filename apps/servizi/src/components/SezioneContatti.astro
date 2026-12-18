@@ -1,0 +1,84 @@
+---
+import "../styles/contatti.css";
+import Icona from "./Icona.astro";
+import ModuloContatto from "./ModuloContatto.astro";
+import { dati, t } from "../lib/dati.mjs";
+
+interface Props {
+  lingua: "it" | "en";
+  titolo?: string;
+  intro?: string;
+}
+
+const { lingua } = Astro.props;
+const x = t(lingua);
+const c = x.home.contatti;
+const a = dati.attivita;
+const titolo = Astro.props.titolo ?? x.modulo.titolo;
+const intro = Astro.props.intro ?? x.modulo.intro;
+---
+
+<section class="sezione contatti-sezione" id="contatti" aria-labelledby="t-contatti">
+  <div class="contenitore contatti-griglia">
+    <div class="contatti-lato">
+      <div>
+        <h2 id="t-contatti" class="titolo-sezione">{titolo}</h2>
+        <p class="lead" style="margin-top: 0.65rem;">{intro}</p>
+      </div>
+
+      <p class="promessa-risposta">
+        <span class="punto-vivo" aria-hidden="true"></span>
+        <span>{c.promessa}</span>
+      </p>
+
+      <div class="email-box">
+        <p class="email-box-label">{c.scrivi}</p>
+        <p class="email-indirizzo">
+          <a href={`mailto:${a.email}`}>{a.email}</a>
+        </p>
+        <button
+          type="button"
+          class="pulsante secondario"
+          data-copia={a.email}
+          data-copiato={c.copiato}
+        >
+          {c.copia}
+        </button>
+        <p class="sr-only" role="status" aria-live="polite" data-copia-stato></p>
+      </div>
+
+      <p class="coord-box tecnico">
+        {a.indirizzo.citta} ({a.indirizzo.provincia}) · {a.coordinate.lat.toFixed(2)}° N {a.coordinate.lon.toFixed(2)}° E
+      </p>
+    </div>
+
+    <div class="contatti-modulo-box">
+      <fieldset class="argomenti" data-argomenti>
+        <legend>{c.argomento}</legend>
+        {c.chips.map((ch) => (
+          <button
+            type="button"
+            class="chip"
+            data-id={ch.id}
+            data-testo={ch.m}
+            aria-pressed="false"
+          >
+            {ch.t}
+          </button>
+        ))}
+      </fieldset>
+
+      <ModuloContatto lingua={lingua} />
+
+      <p class="sigillo-antispam tecnico" aria-live="polite" data-sigillo data-testo-attivo={c.sigilloAttivo}>
+        <Icona nome="scudo" />
+        <span data-sigillo-testo>{c.sigilloPausa}</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { collegaModulo } from "../lib/modulo.mjs";
+  collegaModulo(document);
+</script>

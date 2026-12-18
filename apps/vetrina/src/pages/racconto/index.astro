@@ -1,0 +1,110 @@
+---
+import { datiShell } from "../../dati.mjs";
+import { caricaInsight } from "../../insight.mjs";
+import { ALTEZZA_VH } from "../../scena/costruite.mjs";
+import Racconto from "../../components/Racconto.astro";
+import { TESTI } from "../../components/testi.mjs";
+import PannelloArea from "../../components/PannelloArea.astro";
+import Prodotti from "../../components/Prodotti.astro";
+import InsightIndice from "../../components/InsightIndice.astro";
+import Infrastruttura from "../../components/Infrastruttura.astro";
+import Curriculum from "../../components/Curriculum.astro";
+import Contatti from "../../components/Contatti.astro";
+import "../../styles/tokens.css";
+import "../../styles/pannelli.css";
+// Pagina di lavoro della produzione (P-01 + P-02): le tappe costruite in sequenza, alle quote di scroll dello storyboard.
+// Shell minima coi token di DESIGN.md §1.3-§2 come /firma/. I nomi dei prodotti sono <button> veri: con la scena
+// stanno accanto alla forma in primo piano, senza scena restano nel flusso all'altezza della loro forma.
+const { cv, prodotti, macchine } = datiShell("en");
+const insight = await caricaInsight("en");
+const t = TESTI.en;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{cv.nome}</title>
+    <link rel="icon" href="data:," />
+    <style is:global define:vars={{ altezza: `${ALTEZZA_VH}vh` }}>
+      html { background: #020813; color: #ecf8fc; }
+      body { margin: 0; font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif; }
+      skene-scena { display: block; position: relative; height: var(--altezza); }
+      .skene-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
+      progress[data-skene-progresso] { position: fixed; top: 0; left: 0; width: 100%; height: 2px; border: 0; }
+      .shell { position: fixed; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: baseline;
+        padding: 1.1rem 1.5rem; z-index: 1; }
+      .nome { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400; font-size: clamp(1.35rem, 1.8vw, 1.75rem);
+        letter-spacing: 0.01em; margin: 0; }
+      .comandi { display: flex; gap: 1.4rem; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em; }
+      a { color: #b8d8e6; text-decoration: none; }
+      a:hover, a:focus-visible { color: #ecf8fc; }
+    </style>
+  </head>
+  <body>
+    <skene-scena src="/racconto/storyboard.json">
+      <progress data-skene-progresso max="1" value="0" hidden></progress>
+      <header class="shell">
+        <p class="nome">{cv.nome}</p>
+        <nav class="comandi" aria-label="shell">
+          <a href="/#vista-rapida">Quick view</a>
+          <a href="#cv" data-apri-area="cv">CV</a>
+        </nav>
+      </header>
+      <Racconto lingua="en" />
+
+      <div class="velo-pannello" data-velo-pannello aria-hidden="true"></div>
+      <div class="pannelli-racconto">
+        <PannelloArea
+          lingua="en"
+          area="prodotti"
+          occhietto={`${t.occhietti.prodotti} · ${String(prodotti.length).padStart(2, "0")}`}
+          titolo={t.titoli.prodotti}
+        >
+          <Prodotti lingua="en" prodotti={prodotti} />
+        </PannelloArea>
+        <PannelloArea
+          lingua="en"
+          area="insight"
+          occhietto={`${t.occhietti.insight} · ${String(insight.length).padStart(2, "0")}`}
+          titolo={t.titoli.insight}
+        >
+          <InsightIndice lingua="en" insight={insight} compatto={true} />
+        </PannelloArea>
+        <PannelloArea
+          lingua="en"
+          area="infrastruttura"
+          occhietto={`${t.occhietti.infrastruttura} · ${String(macchine.length).padStart(2, "0")}`}
+          titolo={t.titoli.infrastruttura}
+        >
+          <Infrastruttura lingua="en" macchine={macchine} />
+        </PannelloArea>
+        <PannelloArea
+          lingua="en"
+          area="cv"
+          occhietto={t.occhietti.cv}
+          titolo={t.titoli.cv}
+          linkSecondarioHref="#contatti"
+          linkSecondarioTesto={t.cvSezioni.scrivi}
+        >
+          <Curriculum lingua="en" cv={cv} linkContatti="#contatti" />
+        </PannelloArea>
+        <PannelloArea
+          lingua="en"
+          area="contatti"
+          occhietto={t.occhietti.contatti}
+          titolo={t.titoli.contatti}
+        >
+          <Contatti lingua="en" cv={cv} prefissoId="racconto-en" />
+        </PannelloArea>
+      </div>
+    </skene-scena>
+    <script>
+      import { avvia } from "skene/caricatore";
+      import { collegaRacconto } from "../../scena/racconto-ui.mjs";
+      collegaRacconto();
+      avvia({ carica: () => import("../../scena/racconto.mjs") });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,207 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import TagElenco from "../../components/TagElenco.astro";
+import "../../styles/prosa.css";
+import { BLOG, SITO, SITO_PERSONALE } from "../../lib/sito.mjs";
+import {
+  canonicalArticolo,
+  filtraArticoli,
+  formattaDataIso,
+  formattaDataLunga,
+  hostDiscussione,
+  slugArticolo,
+  tempoLetturaMinuti,
+  urlArticolo,
+  urlAssoluto,
+  urlOgArticolo,
+} from "../../lib/posts.mjs";
+
+export async function getStaticPaths() {
+  const voci = await getCollection("posts");
+  const visibili = filtraArticoli(voci, { includiBozze: import.meta.env.DEV });
+  return visibili.map((voce, indice) => ({
+    params: { slug: slugArticolo(voce) },
+    props: {
+      voce,
+      successivo: indice > 0 ? visibili[indice - 1] : null,
+      precedente: indice < visibili.length - 1 ? visibili[indice + 1] : null,
+    },
+  }));
+}
+
+const { voce, precedente, successivo } = Astro.props;
+const { Content, headings } = await render(voce);
+const slug = slugArticolo(voce);
+const minuti = tempoLetturaMinuti(voce.body);
+const canonical = canonicalArticolo(voce, SITO);
+const ogUrl = urlAssoluto(urlOgArticolo(slug), SITO);
+const vociIndice = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const mostraIndice = vociIndice.length >= 2;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: voce.data.titolo,
+  description: voce.data.descrizione,
+  url: canonical,
+  mainEntityOfPage: canonical,
+  image: ogUrl,
+  datePublished: voce.data.data.toISOString(),
+  ...(voce.data.aggiornata ? { dateModified: voce.data.aggiornata.toISOString() } : {}),
+  inLanguage: BLOG.lingua,
+  author: {
+    "@type": "Person",
+    name: BLOG.autore,
+    url: SITO_PERSONALE,
+  },
+};
+---
+<Base
+  titolo={voce.data.titolo}
+  descrizione={voce.data.descrizione}
+  canonical={canonical}
+  immagineOg={ogUrl}
+  tipoOg="article"
+  dataPubblicazione={voce.data.data}
+  dataAggiornamento={voce.data.aggiornata ?? null}
+  noindex={Boolean(voce.data.draft)}
+  mostraBarraLettura={true}
+  jsonLd={jsonLd}
+>
+  <article class="contenitore">
+    <header class="articolo-testata">
+      <a class="articolo-ritorno" href="/">
+        <span aria-hidden="true">←</span>
+        <span>All dispatches</span>
+      </a>
+
+      <div class="articolo-stato-riga">
+        <span class="occhietto">Dispatch</span>
+        {voce.data.draft && <span class="badge-bozza">Draft · astro dev only</span>}
+      </div>
+
+      <h1 class="articolo-titolo">{voce.data.titolo}</h1>
+      <p class="articolo-descrizione">{voce.data.descrizione}</p>
+
+      <dl class="registro-meta">
+        <div class="registro-meta-voce">
+          <dt>Published</dt>
+          <dd>
+            <time datetime={formattaDataIso(voce.data.data)}>
+              {formattaDataLunga(voce.data.data)}
+            </time>
+          </dd>
+        </div>
+
+        {voce.data.aggiornata && (
+          <div class="registro-meta-voce">
+            <dt>Updated</dt>
+            <dd>
+              <time datetime={formattaDataIso(voce.data.aggiornata)}>
+                {formattaDataLunga(voce.data.aggiornata)}
+              </time>
+            </dd>
+          </div>
+        )}
+
+        <div class="registro-meta-voce">
+          <dt>Reading time</dt>
+          <dd>{minuti} min</dd>
+        </div>
+
+        {voce.data.discussione && (
+          <div class="registro-meta-voce">
+            <dt>Discussion</dt>
+            <dd>
+              <a href={voce.data.discussione} rel="noopener">
+                {hostDiscussione(voce.data.discussione)} ↗
+              </a>
+            </dd>
+          </div>
+        )}
+      </dl>
+
+      {voce.data.tag.length > 0 && (
+        <div class="articolo-tag">
+          <TagElenco tag={voce.data.tag} etichetta="Article topics" />
+        </div>
+      )}
+    </header>
+
+    <div class={`lettura-guscio ${mostraIndice ? "lettura-guscio-con-indice" : ""}`.trim()}>
+      <div class="lettura-colonna">
+        {mostraIndice && (
+          <details class="indice-mobile">
+            <summary>On this page ({vociIndice.length})</summary>
+            <ol class="indice-lista">
+              {vociIndice.map((h) => (
+                <li class={`indice-profondita-${h.depth}`}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
+
+        <div class="prosa">
+          <Content />
+        </div>
+
+        {voce.data.discussione && (
+          <section class="fascia-discussione" aria-labelledby="discussion-heading">
+            <div>
+              <p class="occhietto occhietto-caldo">Continue the thread</p>
+              <h2 id="discussion-heading" class="fascia-discussione-titolo">Discuss this article</h2>
+              <p class="fascia-discussione-testo">
+                Questions, counter-measurements, or corrections are welcome on{" "}
+                <strong>{hostDiscussione(voce.data.discussione)}</strong>.
+              </p>
+            </div>
+            <a
+              class="pillola-azione pillola-azione-calda"
+              href={voce.data.discussione}
+              rel="noopener"
+            >
+              Open discussion ↗
+            </a>
+          </section>
+        )}
+
+        {(precedente || successivo) && (
+          <nav class="articolo-nav-chiusura" aria-label="Adjacent articles">
+            <div>
+              {precedente && (
+                <a class="nav-adiacente" href={urlArticolo(slugArticolo(precedente))}>
+                  <span class="nav-adiacente-etichetta">← Older</span>
+                  <span class="nav-adiacente-titolo">{precedente.data.titolo}</span>
+                </a>
+              )}
+            </div>
+            <div>
+              {successivo && (
+                <a class="nav-adiacente nav-adiacente-dx" href={urlArticolo(slugArticolo(successivo))}>
+                  <span class="nav-adiacente-etichetta">Newer →</span>
+                  <span class="nav-adiacente-titolo">{successivo.data.titolo}</span>
+                </a>
+              )}
+            </div>
+          </nav>
+        )}
+      </div>
+
+      {mostraIndice && (
+        <aside class="indice-laterale" aria-label="Table of contents">
+          <p class="indice-titolo">On this page</p>
+          <ol class="indice-lista">
+            {vociIndice.map((h) => (
+              <li class={`indice-profondita-${h.depth}`}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      )}
+    </div>
+  </article>
+</Base>

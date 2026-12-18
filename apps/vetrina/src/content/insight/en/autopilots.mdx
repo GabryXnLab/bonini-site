@@ -1,0 +1,70 @@
+---
+lingua: en
+ordine: 2
+titolo: "Autopilots: work that continues while nobody watches"
+dettaglio: "Long jobs run as a chain of unattended sessions. Everything a session needs to resume lives in files on disk, and the only reason to stop is a decision that belongs to a person."
+punti:
+  - "A handoff folder holds the goal, the list of items with a proof command each, and a next-steps file that starts with a status line."
+  - "Each session resumes from those files, works item by item, verifies, commits and rewrites the next-steps file."
+  - "The status line is one of three words: continue, done, decision. Only decision calls a person, with the question already written."
+  - "A scheduled job restarts any handoff left on continue, so a crash or a time limit costs minutes, not a day."
+riassunto: false
+esposizione: verificata 2026-12-15
+fonti:
+  - testo: "turncost — the handoff and decisions skills"
+    url: "https://github.com/GabryXnLab/turncost"
+  - testo: "turncost — docs/RECIPE.md"
+    url: "https://github.com/GabryXnLab/turncost/blob/main/docs/RECIPE.md"
+diagramma:
+  tipo: flusso
+  etichetta: "One handoff · many sessions"
+  passi:
+    - titolo: "Handoff on disk"
+      meta: "goal · items · next steps"
+      nota: "Each item carries the command that proves it"
+    - titolo: "Unattended session"
+      meta: "resume · work · verify · commit"
+      nota: "Subagents in the background, no polling"
+    - titolo: "Status line"
+      meta: "continue · done · decision"
+      nota: "A person is asked only for a real choice"
+---
+
+## The shape of a handoff
+
+A large piece of work does not fit in one conversation, and a conversation that keeps growing gets expensive
+(see [the method](../method/)). So the plan is written down before the work starts, in a folder any fresh session
+can read from zero:
+
+| File | What it holds |
+|---|---|
+| README | the goal, the constraints with their reasons, and the one command that says the whole job is finished |
+| items | a list where each entry has a description, the agent tier that should do it, a proof command, and a `passes` flag |
+| next steps | first line `STATUS: continue`, `done` or `decision`, then where to start and what is still unproven |
+| map | file and line for the next item, written at the end of the previous session by a cheap search agent |
+
+A session marks an item as passing only after running its proof again. A flag set without a repeatable proof is
+reopened by the next session.
+
+## A session without a person
+
+The runner starts a session on the handoff, with a fixed time budget. Inside it the agent picks the next item,
+delegates searches and long builds to background subagents, waits for their notifications instead of polling, and
+when the context or the time runs out it closes properly: verification green, commit, push, next-steps file
+rewritten. Background work that stays silent for too long is stopped rather than waited on.
+
+When an item needs a choice only the owner can make, the session skips it and writes the question down. Only when
+that choice blocks everything does the status become `decision`, and the question arrives as a message, with the
+options and the recommended one, ready to answer.
+
+## Restarting and moving on
+
+A scheduled job looks for handoffs on `continue` with no live runner and starts them again. Locks keep two runners
+off the same project. When every item of a phase passes, a dedicated session writes the handoff for the next phase
+of the project plan, and the chain stops only when the plan is complete.
+
+## What it is not
+
+It does not make decisions that belong to a person: anything that leaves the machine towards a client, a
+payment, a deletion or a shared service waits for an explicit yes. And it does not invent work: when every open
+item waits on the owner, the right outcome is to stop and ask.

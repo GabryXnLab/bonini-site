@@ -1,0 +1,49 @@
+---
+import "../styles/home.css";
+import Base from "../layouts/Base.astro";
+import Testata from "./Testata.astro";
+import HeroServizi from "./HeroServizi.astro";
+import PattoLavoro from "./PattoLavoro.astro";
+import SezioneSiti from "./SezioneSiti.astro";
+import SezioneGestionali from "./SezioneGestionali.astro";
+import SezioneAssistenti from "./SezioneAssistenti.astro";
+import SezioneBase from "./SezioneBase.astro";
+import SezioneContatti from "./SezioneContatti.astro";
+import Piede from "./Piede.astro";
+import { dati, t } from "../lib/dati.mjs";
+
+interface Props {
+  lingua: "it" | "en";
+}
+
+const { lingua } = Astro.props;
+const x = t(lingua);
+const a = dati.attivita;
+const s = dati.sezioni;
+---
+
+<Base
+  lingua={lingua}
+  pagina="home"
+  titolo={`${a.nome} — ${a.categoria[lingua]}`}
+  descrizione={x.descrizione}
+>
+  <Testata lingua={lingua} pagina="home" />
+
+  <main id="contenuto">
+    <HeroServizi lingua={lingua} />
+    <PattoLavoro lingua={lingua} />
+    {s.servizi && <SezioneSiti lingua={lingua} />}
+    {s.servizi && <SezioneGestionali lingua={lingua} />}
+    {s.servizi && <SezioneAssistenti lingua={lingua} />}
+    {s.servizi && <SezioneBase lingua={lingua} />}
+    {s.modulo && <SezioneContatti lingua={lingua} />}
+  </main>
+
+  <Piede lingua={lingua} />
+
+  <script>
+    import { collegaHome } from "../lib/home.mjs";
+    collegaHome(document);
+  </script>
+</Base>

@@ -1,0 +1,21 @@
+---
+import { getEntry, render } from "astro:content";
+import PaginaArea from "./PaginaArea.astro";
+
+const { lingua } = Astro.props;
+const voce = await getEntry("comeFatto", lingua);
+const { Content } = await render(voce);
+const { titolo, descrizione, aggiornata } = voce.data;
+---
+
+<PaginaArea
+  lingua={lingua}
+  area="insight"
+  titoloPagina={titolo}
+  occhietto={lingua === "en" ? "Making of" : "Dietro le quinte"}
+  descrizione={descrizione}
+  sottotitolo={`${lingua === "en" ? "Updated" : "Aggiornata"} ${aggiornata}`}
+  hrefAltra={lingua === "en" ? "/it/come-e-fatto/" : "/en/how-it-is-made/"}
+>
+  <article class="insight-corpo come-fatto"><Content /></article>
+</PaginaArea>

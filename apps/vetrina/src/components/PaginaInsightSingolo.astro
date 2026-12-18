@@ -1,0 +1,44 @@
+---
+import { render } from "astro:content";
+import { percorsoArea } from "../dati.mjs";
+import { caricaInsight } from "../insight.mjs";
+import { TESTI } from "./testi.mjs";
+import PaginaArea from "./PaginaArea.astro";
+import InsightDettaglio from "./InsightDettaglio.astro";
+
+const { lingua, slug } = Astro.props;
+const lista = await caricaInsight(lingua);
+const pos = lista.findIndex((x) => x.slug === slug);
+const voce = lista[pos];
+const { Content } = await render(voce.voce);
+const precedente = pos > 0 ? lista[pos - 1] : null;
+const successivo = pos < lista.length - 1 ? lista[pos + 1] : null;
+const altra = lingua === "en" ? "it" : "en";
+const t = TESTI[lingua];
+---
+
+<PaginaArea
+  lingua={lingua}
+  area="insight"
+  titoloPagina={voce.titolo}
+  occhietto={`${t.occhietti.insight} · ${voce.numero} / ${String(lista.length).padStart(2, "0")}`}
+  descrizione={voce.punti[0]}
+  sottotitolo={voce.dettaglio}
+  hrefAltra={percorsoArea(altra, "insight", voce.slug)}
+>
+  <nav slot="prima-testata" class="breadcrumb-insight" aria-label={t.titoli.insight}>
+    <a href={percorsoArea(lingua, "insight")}>← {t.insight.tornaIndice}</a>
+  </nav>
+  <InsightDettaglio
+    lingua={lingua}
+    voce={voce}
+    precedente={precedente}
+    successivo={successivo}
+  >
+    <Content />
+  </InsightDettaglio>
+</PaginaArea>
+<script>
+  import { avviaDiagrammi } from "./diagrammi.mjs";
+  avviaDiagrammi();
+</script>

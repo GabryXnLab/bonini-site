@@ -1,0 +1,97 @@
+---
+lingua: en
+titolo: "How this site is made"
+descrizione: "The making of this site: a story written before any code, a storyboard with numbers, AI agents with separate roles, a critic from another vendor, gates that only a person opens, and limits on weight that the build enforces."
+aggiornata: "2026-12-15"
+---
+
+This site was built the way I build things for clients: by directing AI agents, with a written plan, a proof for
+every step and the decisions kept for a person. This page shows the process, including the parts that did not work.
+
+## A story first, then a storyboard with numbers
+
+The underwater journey started as text. Three screenplays were written and compared before a line of 3D code, and
+a first version was rejected and the plan rewritten. The chosen one became a storyboard of five stages: the
+threshold, the twilight, the jellyfish, the night and the seabed. Each stage is described with numbers, not
+adjectives: camera position and lens, where each object sits, which content it carries, and what must be visible at
+each point of the scroll. The titles in the scene come from the same content files as the rest of the site, so the
+3D journey and the plain pages cannot drift apart.
+
+## Reference next to result
+
+Every stage was built in rounds: capture the frames, run the checks, ask for a critique, fix. At most three rounds,
+then whatever gap remains is written down instead of polished forever. In each image below the first panel is the
+reference frame, the other two are the real scene at two points of the scroll.
+
+<figure>
+  <img src="/come-e-fatto/crepuscolo.jpg" width="1440" height="246" loading="lazy" alt="Twilight stage: a reference frame with a glass knot labelled with a product name, next to two frames of the real scene where the knots float in dark blue water." />
+  <figcaption>The twilight: products as glass forms. Written gap: the material reads more holographic than glass.</figcaption>
+</figure>
+
+<figure>
+  <img src="/come-e-fatto/medusa.jpg" width="1440" height="246" loading="lazy" alt="Jellyfish stage: a reference jellyfish with wide ruffled violet arms, next to two frames of the real jellyfish with a cyan bell and narrow straight arms." />
+  <figcaption>The jellyfish, the signature moment. Written gap: the oral arms are narrower than the reference's ruffled veils.</figcaption>
+</figure>
+
+<figure>
+  <img src="/come-e-fatto/notte.jpg" width="1440" height="246" loading="lazy" alt="Night stage: a reference with three glowing nodes joined by threads of light and labelled by role, next to two frames of the real scene with smaller nodes." />
+  <figcaption>The night: the machines as nodes, named by role. Written gap: the nodes are smaller in frame than planned.</figcaption>
+</figure>
+
+<figure>
+  <img src="/come-e-fatto/fondale.jpg" width="1440" height="246" loading="lazy" alt="Seabed stage: a reference of a sandy floor under a shaft of light, next to two frames of the real seabed." />
+  <figcaption>The seabed, where the contacts are. Written gap: the light sits lower than in the reference.</figcaption>
+</figure>
+
+## Who does what
+
+| Role | Who | Why |
+|---|---|---|
+| Screenplays and storyboard | the strongest Claude model available | long text where what is left out matters |
+| 3D scene code | Claude Opus | new code with unknown causes of failure |
+| Panels and pages | Antigravity (Gemini models), then corrected by Claude | a different eye for interface design, reused styles |
+| Pipeline, checks, tests | Claude Sonnet, Haiku for checks with written expectations | clear contracts, cheaper models |
+| Visual critique | the other vendor: Gemini judges Claude's scenes | an author is a poor judge of their own frames |
+| Gates | me | taste, content and anything public |
+
+The critic answers per criterion, "respects" or "does not respect", with the reason. Its verdict goes into the
+stage report, together with the checker's output.
+
+## Gates only a person opens
+
+Story and theme, storyboard, the signature moment, the whole site on a phone and a desktop, and the switch to the
+real domain are decisions I take by looking at the result. Agents prepare the material and the question; they do not
+answer it. The first full version of this site was rejected at one of these gates, and the plan was rewritten
+before any further code.
+
+## Limits the build enforces
+
+A checker reads a budget file and exits with an error when a stage breaks it:
+
+| Limit | Value |
+|---|---|
+| Largest contentful paint | 2.5 s |
+| Initial JavaScript, compressed, 3D library excluded | 300 KB |
+| First stage / whole journey on desktop / on a phone | 4 MB / 8 MB / 5 MB |
+| First frame of the scene | 5 s |
+| Draw calls | 40 |
+| Frame time, 95th percentile, desktop / Android | 18 ms / 33 ms |
+| Audio | none |
+
+The plain pages, like this one, are measured with the same tools. One limit is not met yet: on the server's software
+renderer the home page with the 3D scene scores 0.70 for mobile performance, while the dedicated pages score 0.99 to
+1.00. Frame times on real phones are still to be measured by hand.
+
+## What it cost
+
+The interface work by Antigravity is logged per call against its weekly quota. Two examples: the panels and pages
+took one orchestrated run of 1653 seconds, 1.38 million tokens and six commits, followed by one correcting commit
+from Claude; the services site took 1055 seconds, 1.13 million tokens and eight commits, and passed the
+accessibility check at 100 on the first try. Image generation hit the image model's short-term limit twice, which
+stopped two of the three mood boards; the weekly quota was not the constraint.
+
+## What is never shown
+
+The live figures and the [insight pages](/en/insight/) follow a written list of what never goes public: no
+addresses, ports, versions or internal names; machines named by role; services as groups; delays and rounding on
+anything live; no clients, no amounts. The [privacy notice](/en/privacy/) covers what this site itself collects.

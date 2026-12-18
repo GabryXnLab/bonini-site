@@ -1,0 +1,44 @@
+{
+  "macchine": [
+    {
+      "id": "server-cloud",
+      "nome": {
+        "en": "the cloud server",
+        "it": "il server in cloud"
+      },
+      "classe": {
+        "en": "ARM64 server, 4 cores, shared by services and agents",
+        "it": "server ARM64 a 4 core, condiviso da servizi e agenti"
+      }
+    },
+    {
+      "id": "postazione-casa",
+      "nome": {
+        "en": "the home workstation",
+        "it": "la postazione di casa"
+      },
+      "classe": {
+        "en": "x86-64 desktop PC, 4 cores",
+        "it": "PC desktop x86-64 a 4 core"
+      }
+    },
+    {
+      "id": "router-casa",
+      "nome": {
+        "en": "the home router",
+        "it": "il router di casa"
+      }
+    },
+    {
+      "id": "rete-mesh",
+      "nome": {
+        "en": "the private mesh network",
+        "it": "la rete privata a maglia"
+      },
+      "classe": {
+        "en": "VPN mesh joining my machines",
+        "it": "VPN a maglia che unisce le mie macchine"
+      }
+    }
+  ]
+}

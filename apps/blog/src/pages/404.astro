@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import "../styles/schermate.css";
+import { SITO, SITO_PERSONALE } from "../lib/sito.mjs";
+import { urlAssoluto } from "../lib/posts.mjs";
+---
+<Base
+  titolo="Page not found"
+  descrizione="The requested page does not exist on blog.bonini.metisnet.dev."
+  canonical={urlAssoluto("/404.html", SITO)}
+  noindex={true}
+>
+  <div class="contenitore">
+    <section class="profondita-ignota" aria-labelledby="not-found-heading">
+      <p class="profondita-codice" aria-hidden="true">404</p>
+      <h1 id="not-found-heading" class="profondita-titolo">Nothing at this depth</h1>
+      <p class="profondita-testo">
+        That dispatch or path does not exist here. If you followed a link to a draft or moved note, check the log index
+        or subscribe via feed.
+      </p>
+      <div class="profondita-azioni">
+        <a class="pillola-azione" href="/">← Back to Engineering Log</a>
+        <a class="pillola-azione" href="/feeds/">Feeds</a>
+        <a class="pillola-azione pillola-azione-calda" href={SITO_PERSONALE} rel="noopener">
+          bonini.metisnet.dev ↗
+        </a>
+      </div>
+    </section>
+  </div>
+</Base>

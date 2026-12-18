@@ -1,0 +1,299 @@
+{
+  "stato": {
+    "v": 1,
+    "generato_il": "2026-12-11T10:15:00Z",
+    "ritardo_min": 15,
+    "gruppi": [
+      {
+        "id": "servizi-web",
+        "nome": {
+          "en": "Web services",
+          "it": "Servizi web"
+        },
+        "stato": "operativo",
+        "su": 4,
+        "totale": 4,
+        "disponibilita": {
+          "g7": 100,
+          "g30": 99.9,
+          "g90": 99.8
+        },
+        "giorni90": "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+      },
+      {
+        "id": "posta",
+        "nome": {
+          "en": "Mail",
+          "it": "Posta"
+        },
+        "stato": "operativo",
+        "su": 2,
+        "totale": 2,
+        "disponibilita": {
+          "g7": 100,
+          "g30": 99.9,
+          "g90": 99.8
+        },
+        "giorni90": "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+      }
+    ],
+    "incidenti": []
+  },
+  "lento": {
+    "v": 1,
+    "generato_il": "2026-12-11T10:15:00Z",
+    "attivita": {
+      "settimane": [
+        {
+          "settimana": "2026-W01",
+          "contributi": 10
+        },
+        {
+          "settimana": "2026-W02",
+          "contributi": 17
+        },
+        {
+          "settimana": "2026-W03",
+          "contributi": 24
+        },
+        {
+          "settimana": "2026-W04",
+          "contributi": 31
+        },
+        {
+          "settimana": "2026-W05",
+          "contributi": 38
+        },
+        {
+          "settimana": "2026-W06",
+          "contributi": 45
+        },
+        {
+          "settimana": "2026-W07",
+          "contributi": 12
+        },
+        {
+          "settimana": "2026-W08",
+          "contributi": 19
+        },
+        {
+          "settimana": "2026-W09",
+          "contributi": 26
+        },
+        {
+          "settimana": "2026-W10",
+          "contributi": 33
+        },
+        {
+          "settimana": "2026-W11",
+          "contributi": 40
+        },
+        {
+          "settimana": "2026-W12",
+          "contributi": 47
+        },
+        {
+          "settimana": "2026-W13",
+          "contributi": 14
+        },
+        {
+          "settimana": "2026-W14",
+          "contributi": 21
+        },
+        {
+          "settimana": "2026-W15",
+          "contributi": 28
+        },
+        {
+          "settimana": "2026-W16",
+          "contributi": 35
+        },
+        {
+          "settimana": "2026-W17",
+          "contributi": 42
+        },
+        {
+          "settimana": "2026-W18",
+          "contributi": 49
+        },
+        {
+          "settimana": "2026-W19",
+          "contributi": 16
+        },
+        {
+          "settimana": "2026-W20",
+          "contributi": 23
+        },
+        {
+          "settimana": "2026-W21",
+          "contributi": 30
+        },
+        {
+          "settimana": "2026-W22",
+          "contributi": 37
+        },
+        {
+          "settimana": "2026-W23",
+          "contributi": 44
+        },
+        {
+          "settimana": "2026-W24",
+          "contributi": 11
+        },
+        {
+          "settimana": "2026-W25",
+          "contributi": 18
+        },
+        {
+          "settimana": "2026-W26",
+          "contributi": 25
+        },
+        {
+          "settimana": "2026-W27",
+          "contributi": 32
+        },
+        {
+          "settimana": "2026-W28",
+          "contributi": 39
+        },
+        {
+          "settimana": "2026-W29",
+          "contributi": 46
+        },
+        {
+          "settimana": "2026-W30",
+          "contributi": 13
+        },
+        {
+          "settimana": "2026-W31",
+          "contributi": 20
+        },
+        {
+          "settimana": "2026-W32",
+          "contributi": 27
+        },
+        {
+          "settimana": "2026-W33",
+          "contributi": 34
+        },
+        {
+          "settimana": "2026-W34",
+          "contributi": 41
+        },
+        {
+          "settimana": "2026-W35",
+          "contributi": 48
+        },
+        {
+          "settimana": "2026-W36",
+          "contributi": 15
+        },
+        {
+          "settimana": "2026-W37",
+          "contributi": 22
+        },
+        {
+          "settimana": "2026-W38",
+          "contributi": 29
+        },
+        {
+          "settimana": "2026-W39",
+          "contributi": 36
+        },
+        {
+          "settimana": "2026-W40",
+          "contributi": 43
+        },
+        {
+          "settimana": "2026-W41",
+          "contributi": 10
+        },
+        {
+          "settimana": "2026-W42",
+          "contributi": 17
+        },
+        {
+          "settimana": "2026-W43",
+          "contributi": 24
+        },
+        {
+          "settimana": "2026-W44",
+          "contributi": 31
+        },
+        {
+          "settimana": "2026-W45",
+          "contributi": 38
+        },
+        {
+          "settimana": "2026-W46",
+          "contributi": 45
+        },
+        {
+          "settimana": "2026-W47",
+          "contributi": 12
+        },
+        {
+          "settimana": "2026-W48",
+          "contributi": 19
+        },
+        {
+          "settimana": "2026-W49",
+          "contributi": 26
+        },
+        {
+          "settimana": "2026-W50",
+          "contributi": 33
+        }
+      ]
+    },
+    "prodotti": [
+      {
+        "id": "kagami",
+        "repo": "GabryXnLab/kagami",
+        "descrizione": "Strumento di esempio per la demo.",
+        "linguaggio": "Rust",
+        "in_vetrina": true,
+        "ultimo_rilascio": {
+          "tag": "v1.2.0",
+          "data": "2026-11-20"
+        },
+        "aggiornato_il": "2026-12-09",
+        "stelle": 42,
+        "ci": {
+          "esito_30g": "ok"
+        },
+        "misure": [
+          {
+            "id": "kagami",
+            "valore": 128,
+            "unita": "test",
+            "fonte": "https://github.com/GabryXnLab/kagami",
+            "misurato_il": "2026-12-09",
+            "esito": "ok"
+          }
+        ]
+      },
+      {
+        "id": "build-kit",
+        "repo": "GabryXnLab/build-kit",
+        "descrizione": "Libreria di esempio senza rilasci.",
+        "linguaggio": null,
+        "in_vetrina": false,
+        "ultimo_rilascio": null,
+        "aggiornato_il": "2026-12-09",
+        "stelle": null,
+        "ci": null,
+        "misure": []
+      }
+    ],
+    "ora": [
+      {
+        "data": "2026-12-10",
+        "testo": {
+          "en": "Working on the first public release.",
+          "it": "Lavoro alla prima uscita pubblica."
+        }
+      }
+    ]
+  }
+}

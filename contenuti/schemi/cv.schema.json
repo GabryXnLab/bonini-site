@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cv.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["lingua", "nome", "zona", "email", "sito", "github", "sintesi", "competenze", "progetti", "esperienze", "istruzione", "lingue"],
+  "properties": {
+    "lingua": { "enum": ["en", "it"] },
+    "nome": { "type": "string", "maxLength": 80 },
+    "zona": { "type": "string", "maxLength": 80 },
+    "email": { "type": "string", "pattern": "^[a-z0-9.]+@metisnet\\.dev$", "maxLength": 80 },
+    "sito": { "type": "string", "pattern": "^https://[a-z0-9.-]+\\.metisnet\\.dev$", "maxLength": 80 },
+    "github": { "type": "string", "pattern": "^https://github\\.com/[A-Za-z0-9-]+$", "maxLength": 80 },
+    "linkedin": { "type": "string", "pattern": "^https://([a-z]+\\.)?linkedin\\.com/in/[A-Za-z0-9-]+/?$", "maxLength": 120 },
+    "sintesi": { "type": "string", "maxLength": 1200 },
+    "competenze": {
+      "type": "array", "minItems": 1, "maxItems": 12,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["area", "testo"],
+        "properties": { "area": { "type": "string", "maxLength": 60 }, "testo": { "type": "string", "maxLength": 600 } }
+      }
+    },
+    "progetti": { "$ref": "#/$defs/voci" },
+    "esperienze": { "$ref": "#/$defs/voci" },
+    "istruzione": {
+      "type": "array", "minItems": 1, "maxItems": 10,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["titolo", "dettaglio"],
+        "properties": {
+          "titolo": { "type": "string", "maxLength": 160 },
+          "dettaglio": { "type": "string", "maxLength": 60 },
+          "note": { "type": "string", "maxLength": 400 }
+        }
+      }
+    },
+    "lingue": { "type": "string", "maxLength": 400 }
+  },
+  "$defs": {
+    "voci": {
+      "type": "array", "minItems": 1, "maxItems": 12,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["titolo", "dettaglio", "punti"],
+        "properties": {
+          "titolo": { "type": "string", "maxLength": 160 },
+          "dettaglio": { "type": "string", "maxLength": 60 },
+          "punti": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "type": "string", "maxLength": 500 } }
+        }
+      }
+    }
+  }
+}

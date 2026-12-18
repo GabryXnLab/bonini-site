@@ -1,0 +1,288 @@
+/* ==========================================================================
+   Sezione Contatti e Modulo /invia — apps/servizi
+   ========================================================================== */
+
+.contatti-sezione {
+  border-top: 1px solid var(--bordo);
+}
+
+.contatti-griglia {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 58rem) {
+  .contatti-griglia {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+}
+
+.contatti-lato {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.promessa-risposta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  color: var(--secondario);
+}
+
+.email-box {
+  padding: 1.25rem 1.35rem;
+  background: var(--superficie);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio-md);
+  display: grid;
+  gap: 0.65rem;
+  justify-items: start;
+}
+
+.email-box-label {
+  font-size: 0.875rem;
+  color: var(--testo-tenue);
+}
+
+.email-indirizzo {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.coord-box {
+  font-size: 0.875rem;
+  color: var(--testo-tenue);
+}
+
+.contatti-modulo-box {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--superficie-alta);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio-lg);
+  box-shadow: var(--ombra-sm);
+}
+
+.argomenti {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.argomenti legend {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  margin-bottom: 0.65rem;
+  padding: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--raggio-pillola);
+  border: 1px solid var(--bordo-forte);
+  background: var(--sfondo);
+  color: var(--testo);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--durata-rapida) var(--curva), border-color var(--durata-rapida) var(--curva), color var(--durata-rapida) var(--curva);
+}
+
+.chip:hover {
+  border-color: var(--accento);
+  background: var(--accento-tinta);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--accento);
+  border-color: var(--accento);
+  color: var(--accento-testo);
+  font-weight: 600;
+}
+
+.modulo {
+  display: grid;
+  gap: 1rem;
+}
+
+.tema-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  justify-self: start;
+  padding: 0.15rem 0.25rem 0.15rem 0.9rem;
+  border-radius: var(--raggio-pillola);
+  border: 1px solid var(--accento);
+  background: var(--accento-tinta);
+  color: var(--testo);
+  font-size: 0.9375rem;
+}
+
+.tema-chip[hidden] {
+  display: none;
+}
+
+.tema-chip button {
+  display: grid;
+  place-items: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.tema-chip button:hover {
+  background: var(--bordo);
+}
+
+.campo-gruppo {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.campo-testa {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.campo-etichetta {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.campo-contatore {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--testo-tenue);
+}
+
+.campo-input,
+.campo-textarea {
+  width: 100%;
+  min-height: var(--target-min);
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--raggio-sm);
+  border: 1.5px solid var(--bordo-forte);
+  background: var(--sfondo);
+  color: var(--testo);
+  transition: border-color var(--durata-rapida) var(--curva), background-color var(--durata-rapida) var(--curva);
+}
+
+.campo-textarea {
+  min-height: 8.5rem;
+  resize: vertical;
+}
+
+.campo-input:focus-visible,
+.campo-textarea:focus-visible {
+  border-color: var(--focus);
+  background: var(--superficie-alta);
+}
+
+.campo-input[aria-invalid="true"],
+.campo-textarea[aria-invalid="true"] {
+  border-color: var(--stato-errore);
+  background: var(--stato-errore-sfondo);
+}
+
+.campo-errore {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--stato-errore);
+}
+
+.campo-errore[hidden] {
+  display: none;
+}
+
+/* Esca nascosta per bot */
+.esca {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.turnstile-slot {
+  min-height: 0;
+}
+
+.modulo-esito {
+  padding: 0.9rem 1rem;
+  border-radius: var(--raggio-sm);
+  border: 1px solid var(--bordo);
+  font-weight: 500;
+}
+
+.modulo-esito[hidden] {
+  display: none;
+}
+
+.modulo-esito[data-esito-tipo="invio"] {
+  background: var(--superficie);
+  border-color: var(--bordo-forte);
+  color: var(--testo);
+}
+
+.modulo-esito[data-esito-tipo="ok"] {
+  background: var(--stato-ok-sfondo);
+  border-color: var(--stato-ok-bordo);
+  color: var(--stato-ok);
+}
+
+.modulo-esito[data-esito-tipo="errore"] {
+  background: var(--stato-errore-sfondo);
+  border-color: var(--stato-errore-bordo);
+  color: var(--stato-errore);
+}
+
+.esito-riepilogo {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed currentColor;
+  font-size: 0.875rem;
+}
+
+.esito-riepilogo-titolo {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.esito-riepilogo-corpo {
+  margin: 0.4rem 0 0;
+  white-space: pre-wrap;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.sigillo-antispam {
+  margin-top: 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.8125rem;
+  color: var(--testo-tenue);
+}
+
+.sigillo-antispam[data-attivo="si"] {
+  color: var(--secondario);
+}

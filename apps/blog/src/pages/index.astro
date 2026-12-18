@@ -1,0 +1,155 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import TagElenco from "../components/TagElenco.astro";
+import "../styles/schermate.css";
+import { BLOG, SITO, SITO_PERSONALE } from "../lib/sito.mjs";
+import {
+  filtraArticoli,
+  formattaDataBreve,
+  formattaDataIso,
+  formattaDataLunga,
+  raccogliTag,
+  slugArticolo,
+  tempoLetturaMinuti,
+  urlArticolo,
+  urlAssoluto,
+} from "../lib/posts.mjs";
+
+const voci = await getCollection("posts");
+const articoli = filtraArticoli(voci, { includiBozze: import.meta.env.DEV });
+const [principale, ...archivio] = articoli;
+const tagTutti = raccogliTag(articoli);
+const soloBozze = articoli.length > 0 && articoli.every((a) => a.data.draft);
+---
+<Base
+  titolo={BLOG.titoloCompleto}
+  descrizione={BLOG.descrizione}
+  canonical={urlAssoluto("/", SITO)}
+>
+  <div class="contenitore contenitore-indice">
+    <section class="log-apertura" aria-labelledby="log-heading">
+      <div>
+        <p class="occhietto">Field notes · English</p>
+        <h1 id="log-heading" class="log-titolo">{BLOG.titolo}</h1>
+        <p class="log-sottotitolo">{BLOG.descrizione}</p>
+      </div>
+
+      <div class="log-telemetria">
+        <p class="log-conteggio">
+          {articoli.length === 0 ? (
+            <>Status: <strong>0 dispatches published</strong></>
+          ) : (
+            <>
+              Index: <strong>{articoli.length} {articoli.length === 1 ? "dispatch" : "dispatches"}</strong>
+              {soloBozze ? " (dev preview)" : ""}
+            </>
+          )}
+        </p>
+        <div class="log-azioni-feed">
+          <a class="pillola-azione" href="/rss.xml">RSS</a>
+          <a class="pillola-azione" href="/feed.json">JSON Feed</a>
+          <a class="pillola-azione" href="/feeds/">Guide</a>
+        </div>
+      </div>
+    </section>
+
+    {articoli.length === 0 ? (
+      <section class="camera-attesa" aria-labelledby="empty-heading">
+        <svg class="camera-attesa-onde" viewBox="0 0 540 54" fill="none" aria-hidden="true">
+          <path d="M 0 18 C 95 4, 175 34, 270 20 C 365 6, 445 34, 540 16" stroke="#7EE8FA" stroke-opacity="0.52" stroke-width="1.25" />
+          <path d="M 0 36 C 110 22, 190 48, 295 34 C 390 20, 460 44, 540 32" stroke="#A78BFA" stroke-opacity="0.42" stroke-width="1.1" />
+          <circle cx="270" cy="20" r="3.5" fill="#7EE8FA" />
+        </svg>
+
+        <p class="occhietto occhietto-viola">Logbook standby</p>
+        <h2 id="empty-heading" class="camera-attesa-titolo">First dispatches are in preparation.</h2>
+        <p class="camera-attesa-testo">
+          No published posts live here yet. Articles are added only once the underlying measurements, scripts, and
+          primary source links are checked and reproducible.
+        </p>
+
+        <ul class="camera-attesa-temi" aria-label="Planned topics">
+          <li>Build pipelines &amp; local caches</li>
+          <li>CI on self-hosted ARM64</li>
+          <li>Linux &amp; Android emulation</li>
+          <li>Workflows for AI coding agents</li>
+        </ul>
+
+        <div class="camera-attesa-azioni">
+          <a class="pillola-azione" href="/feeds/">Subscribe via RSS or JSON Feed</a>
+          <a class="pillola-azione pillola-azione-calda" href={SITO_PERSONALE} rel="noopener">
+            Visit bonini.metisnet.dev ↗
+          </a>
+        </div>
+      </section>
+    ) : (
+      <>
+        {principale && (
+          <article class="dispaccio-principale" aria-labelledby="lead-post-title">
+            <div class="dispaccio-meta">
+              <span class="occhietto">Latest dispatch</span>
+              {principale.data.draft && <span class="badge-bozza">Draft · dev only</span>}
+              <time datetime={formattaDataIso(principale.data.data)}>
+                {formattaDataLunga(principale.data.data)}
+              </time>
+              <span aria-hidden="true">·</span>
+              <span>{tempoLetturaMinuti(principale.body)} min read</span>
+            </div>
+
+            <h2 id="lead-post-title" class="dispaccio-titolo">
+              <a href={urlArticolo(slugArticolo(principale))}>{principale.data.titolo}</a>
+            </h2>
+
+            <p class="dispaccio-estratto">{principale.data.descrizione}</p>
+
+            <div class="dispaccio-piede">
+              <a class="link-leggi" href={urlArticolo(slugArticolo(principale))}>
+                Read dispatch <span aria-hidden="true">→</span>
+              </a>
+              <TagElenco tag={principale.data.tag} compatto={true} etichetta="Article topics" />
+            </div>
+          </article>
+        )}
+
+        {archivio.length > 0 && (
+          <section class="spina-sezione" aria-labelledby="archive-heading">
+            <h2 id="archive-heading" class="occhietto occhietto-viola">Earlier dispatches</h2>
+            <ol class="spina-archivio">
+              {archivio.map((voce) => {
+                const slug = slugArticolo(voce);
+                return (
+                  <li class="spina-voce">
+                    <time class="spina-data" datetime={formattaDataIso(voce.data.data)}>
+                      {formattaDataBreve(voce.data.data)}
+                    </time>
+                    <div class="spina-corpo">
+                      <h3 class="spina-titolo">
+                        <a href={urlArticolo(slug)}>{voce.data.titolo}</a>
+                      </h3>
+                      <p class="spina-riassunto">{voce.data.descrizione}</p>
+                      <div class="spina-meta-riga">
+                        {voce.data.draft && <span class="badge-bozza">Draft</span>}
+                        <span>{tempoLetturaMinuti(voce.body)} min read</span>
+                        {voce.data.tag.length > 0 && (
+                          <span>{voce.data.tag.map((t) => `#${t}`).join("  ")}</span>
+                        )}
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        )}
+
+        {tagTutti.length > 0 && (
+          <section class="fascia-argomenti" aria-labelledby="topics-heading">
+            <h2 id="topics-heading" class="occhietto">Browse by topic</h2>
+            <TagElenco tag={tagTutti} etichetta="All topics" />
+          </section>
+        )}
+      </>
+    )}
+  </div>
+</Base>

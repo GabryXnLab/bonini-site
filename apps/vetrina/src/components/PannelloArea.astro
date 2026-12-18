@@ -1,0 +1,44 @@
+---
+import { percorsoArea } from "../dati.mjs";
+import { TESTI } from "./testi.mjs";
+
+const { lingua, area, occhietto, titolo, linkSecondarioHref = null, linkSecondarioTesto = null } = Astro.props;
+const t = TESTI[lingua];
+const hrefPagina = percorsoArea(lingua, area);
+const testoPagina = t.paginaArea[area];
+---
+
+<section id={area}>
+  <div class="pannello-testa" data-area-testa={area}>
+    <div>
+      <p class="sezione-occhietto">{occhietto}</p>
+      <h2 id={`${area}-titolo`}>{titolo}</h2>
+    </div>
+    <button
+      type="button"
+      class="pulsante-chiudi"
+      data-chiudi-pannello
+      hidden
+      aria-label={t.chiudi}
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </svg>
+    </button>
+  </div>
+  <div class="pannello-corpo" data-lenis-prevent>
+    <slot />
+    <div class="pannello-piede">
+      <a class="link-pagina-prodotti" href={hrefPagina}>
+        <span>{testoPagina}</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+      {linkSecondarioHref && linkSecondarioTesto && (
+        <a class="link-pagina-prodotti link-pagina-secondario" href={linkSecondarioHref}>
+          <span>{linkSecondarioTesto}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      )}
+    </div>
+  </div>
+</section>

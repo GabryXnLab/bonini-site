@@ -1,0 +1,26 @@
+{
+  "name": "vivo",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "mkdir -p dist && printf '<!doctype html><title>vivo</title>' > dist/index.html",
+    "test": "node --test test/*.test.mjs componi/test/*.test.mjs",
+    "genera": "node src/genera-tipi.mjs",
+    "test:worker": "vitest run --config worker/vitest.config.ts",
+    "typecheck:worker": "tsc --noEmit -p worker/tsconfig.json",
+    "componi": "node componi/index.mjs",
+    "test:componi": "node --test componi/test/*.test.mjs"
+  },
+  "dependencies": {
+    "ajv": "8.20.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "0.23.0",
+    "@cloudflare/workers-types": "5.20261118.1",
+    "json-schema-to-typescript": "16.0.0",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12",
+    "wrangler": "4.124.0"
+  }
+}

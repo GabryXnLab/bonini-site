@@ -1,0 +1,72 @@
+---
+titolo: "Placeholder Draft: Measuring Build Pipeline Layout and Reading Ergonomics"
+descrizione: "Explicit placeholder article (draft: true) used only in astro dev to verify typography, syntax highlighting, measurement tables, figures, and discussion links. Excluded from production builds."
+data: 2026-12-15
+aggiornata: 2026-12-15
+tag: ["build-systems", "ci", "agents"]
+draft: true
+discussione: "https://github.com/GabryXnLab"
+---
+
+> **Placeholder notice:** This entry is an example draft (`draft: true`). It exists only during `astro dev` so the reading column, code blocks, tables, figures, and Open Graph previews can be inspected visually. It is never emitted in `astro build`, RSS, JSON Feed, or sitemap outputs.
+
+## Why this placeholder exists
+
+Long technical posts fail on mobile in predictable ways: narrow columns squeeze benchmark tables until headers collide, code fences trigger horizontal page overflow, and weak contrast tires the eyes after five minutes of reading.
+
+This placeholder exercises each building block of the reading layout — prose measure, inline code like `trailingSlash: "always"`, cross-references, and structured data — before real engineering dispatches are written in a dedicated session.
+
+### Reading comfort checklist
+
+- **Measure and rhythm**: body prose sits around `66ch` on desktop and uses comfortable side gutters on a `390px` viewport.
+- **Zero mandatory JavaScript**: the mobile table of contents uses native `<details>`, code highlighting happens at build time with Shiki, and every link works on plain HTML.
+- **Honest metadata**: publication dates, optional update dates, reading time, and optional external discussion links stay visible without cluttering the prose.
+
+## Example code block
+
+Below is placeholder shell and Python code to verify `JetBrains Mono`, syntax token contrast on `#020A14`, and horizontal scrolling on narrow screens without pushing the page wider than the viewport:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+pnpm --filter blog build
+test -s apps/blog/dist/rss.xml
+test -s apps/blog/dist/feed.json
+pnpm --filter blog test
+```
+
+```python
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class SampleRun:
+    stage: str
+    median_ms: float
+    delta_pct: float
+
+def format_row(run: SampleRun) -> str:
+    return f"{run.stage:<24} {run.median_ms:>8.1f} ms ({run.delta_pct:+.1f}%)"
+```
+
+## Example measurement table
+
+Placeholder figures below illustrate how benchmark tables render with `tabular-nums` alignment and safe horizontal scrolling on small phones:
+
+| Pipeline stage (placeholder) | Cold run (ms) | Warm cache (ms) | Delta | Notes |
+| --- | ---: | ---: | ---: | --- |
+| Schema validation | 42.0 | 18.4 | -56.2% | Example placeholder figure |
+| Markdown & Shiki pass | 315.8 | 112.0 | -64.5% | Example placeholder figure |
+| Feed & sitemap generation | 24.5 | 19.1 | -22.0% | Example placeholder figure |
+| Local OG PNG render (1200×630) | 96.2 | 88.7 | -7.8% | Example placeholder figure |
+
+## Example diagram figure
+
+<figure>
+  <img src="/dev-assets/example-pipeline.svg" width="880" height="340" alt="Placeholder build pipeline schematic showing Source, Schema, Artifacts, and Verify stages" />
+  <figcaption>Fig. 1 — Placeholder schematic verifying figure borders, responsive scaling, and caption hierarchy inside long-form prose.</figcaption>
+</figure>
+
+## References and external links
+
+Real articles will cite primary repositories, issue threads, and raw measurement scripts — for example the [Astro documentation](https://docs.astro.build/) or the [JSON Feed 1.1 specification](https://www.jsonfeed.org/version/1.1/). When a frontmatter `discussione` URL is present, the warm discussion band appears below; when omitted, nothing is rendered.

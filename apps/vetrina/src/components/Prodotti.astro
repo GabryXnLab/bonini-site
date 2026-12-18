@@ -1,0 +1,46 @@
+---
+import { TESTI, formattaMisura } from "./testi.mjs";
+
+const { lingua, prodotti, tagTitolo = "h3" } = Astro.props;
+const TagTitolo = tagTitolo;
+const t = TESTI[lingua];
+const totale = String(prodotti.length).padStart(2, "0");
+---
+
+<div class="prodotti-lista">
+  {prodotti.map((p, indice) => {
+    const num = String(indice + 1).padStart(2, "0");
+    return (
+      <article class="prodotto-scheda" data-prodotto-id={p.id}>
+        <div class="prodotto-meta">
+          <span class="prodotto-indice">{num} / {totale}</span>
+          <a class="prodotto-repo" href={`https://github.com/${p.repo}`}>
+            <span>{p.repo}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <TagTitolo class="prodotto-titolo">
+          <a href={`https://github.com/${p.repo}`}>{p.nome}</a>
+        </TagTitolo>
+        <p class="prodotto-testo">{p.testo[lingua]}</p>
+        {p.misure?.length > 0 && (
+          <div class="prodotto-misure">
+            {p.misure.map((m) => (
+              <div class="misura-blocco">
+                <p class="misura-valore">{formattaMisura(m.valore, m.unita)}</p>
+                <p class="misura-descrizione">{m.descrizione[lingua]}</p>
+                <div class="misura-pie">
+                  <span>{t.misuratoIl}: {m.misurato_il}</span>
+                  <a class="misura-fonte" href={m.fonte}>
+                    <span>{t.fonte}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </article>
+    );
+  })}
+</div>

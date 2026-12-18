@@ -1,0 +1,89 @@
+---
+import { ACTION_MODULO, TURNSTILE_CHIAVE, t, temi } from "../lib/dati.mjs";
+
+interface Props {
+  lingua: "it" | "en";
+}
+
+const { lingua } = Astro.props;
+const x = t(lingua);
+const m = x.modulo;
+const nomiTemi = JSON.stringify(Object.fromEntries(temi.temi.map((v) => [v.id, v.nome[lingua]])));
+const tm = temi.modulo[lingua];
+---
+
+<form
+  id="modulo-contatto"
+  class="modulo"
+  method="post"
+  action={ACTION_MODULO}
+  data-lingua={lingua}
+  data-turnstile-sitekey={TURNSTILE_CHIAVE}
+  data-temi={nomiTemi}
+  data-tema-etichetta={tm.chip}
+>
+  <p class="tema-chip" data-tema-chip hidden>
+    <span>{tm.chip}: <strong></strong></span>
+    <button type="button" aria-label={tm.togli}>
+      <span aria-hidden="true">×</span>
+    </button>
+  </p>
+
+  <div class="campo-gruppo">
+    <label class="campo-etichetta" for="contatto-nome">{m.nome}</label>
+    <input
+      id="contatto-nome"
+      class="campo-input"
+      name="nome"
+      type="text"
+      required
+      maxlength="200"
+      autocomplete="name"
+      aria-describedby="err-contatto-nome"
+    />
+    <p id="err-contatto-nome" class="campo-errore" data-errore-campo="nome" hidden></p>
+  </div>
+
+  <div class="campo-gruppo">
+    <label class="campo-etichetta" for="contatto-email">{m.email}</label>
+    <input
+      id="contatto-email"
+      class="campo-input"
+      name="email"
+      type="email"
+      required
+      autocomplete="email"
+      aria-describedby="err-contatto-email"
+    />
+    <p id="err-contatto-email" class="campo-errore" data-errore-campo="email" hidden></p>
+  </div>
+
+  <div class="campo-gruppo">
+    <div class="campo-testa">
+      <label class="campo-etichetta" for="contatto-messaggio">{m.messaggio}</label>
+      <span class="campo-contatore" data-contatore-messaggio aria-live="off">0 / 5000</span>
+    </div>
+    <textarea
+      id="contatto-messaggio"
+      class="campo-textarea"
+      name="messaggio"
+      required
+      maxlength="5000"
+      aria-describedby="err-contatto-messaggio"
+    ></textarea>
+    <p id="err-contatto-messaggio" class="campo-errore" data-errore-campo="messaggio" hidden></p>
+  </div>
+
+  <div class="esca" aria-hidden="true">
+    <label for="contatto-sito-web">Sito web</label>
+    <input id="contatto-sito-web" name="sito_web" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="turnstile-slot" data-turnstile-slot></div>
+
+  <div>
+    <button class="pulsante" type="submit">{m.invia}</button>
+  </div>
+
+  <div class="modulo-esito" data-modulo-esito hidden aria-live="polite"></div>
+</form>

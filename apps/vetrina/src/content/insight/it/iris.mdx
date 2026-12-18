@@ -1,0 +1,46 @@
+---
+lingua: it
+ordine: 4
+titolo: "Iris: un posto solo per gestire e sorvegliare i server"
+dettaglio: "Riassunto in italiano. Iris è il sistema che sto costruendo in Rust per gestire e sorvegliare server e servizi da un punto solo. Lavora con gli strumenti che si usano già invece di sostituirli, ed è la fonte prevista dei numeri dal vivo di questo sito."
+punti:
+  - "Un agente per macchina raccoglie metriche, controlli, container e servizi; un hub li mostra e manda gli avvisi."
+  - "Parla con le superfici stabili degli strumenti esistenti, API e formati di file, senza farne un fork."
+  - "Gli avvisi si decidono sull'agente ed escono sui canali che si leggono già: notifiche push, chat, webhook firmati, email."
+  - "La parte pubblica è volutamente scarna: gruppi, tre stati più «sconosciuto», un ritardo, incidenti solo chiusi."
+riassunto: true
+esposizione: verificata 2026-12-15
+fonti:
+  - testo: "Uptime Kuma"
+    url: "https://github.com/louislam/uptime-kuma"
+  - testo: "Beszel"
+    url: "https://github.com/henrygd/beszel"
+  - testo: "Questo sito — pagina dell'infrastruttura"
+    url: "https://bonini.metisnet.dev/it/infrastruttura/"
+diagramma:
+  tipo: flusso
+  etichetta: "Agente · hub · canali"
+  passi:
+    - titolo: "Raccoglie"
+      meta: "metriche · controlli · container"
+      nota: "Un agente su ogni macchina"
+    - titolo: "Decide"
+      meta: "regole d'avviso sull'agente"
+      nota: "Controlli come codice, versionati"
+    - titolo: "Avvisa"
+      meta: "push · chat · webhook · email"
+      nota: "Pagina pubblica: solo gruppi e incidenti chiusi"
+---
+
+Iris riunisce in un sistema i lavori che di solito chiedono più strumenti: salute delle macchine, controlli dei
+servizi scritti come configurazione versionata, container, servizi di sistema, certificati, avvisi e backup con un
+motore proprio. Non fa il fork di Uptime Kuma, Beszel e degli altri strumenti da cui impara: quando ci sono già, un
+adattatore li trova e ci lavora accanto; ciò che non ha una superficie stabile lo rifà in Rust.
+
+I numeri dal vivo di questo sito sono pensati per venire dalla sua pagina di stato pubblica, che dice poco di proposito: servizi a
+gruppi, tre stati più «sconosciuto» (che non vale «spento»), almeno quindici minuti di ritardo, disponibilità
+arrotondata, incidenti pubblicati solo da chiusi e senza causa tecnica.
+
+Lo scrivono agenti AI guidati dal metodo e fatti girare come autopiloti. Il codice non è ancora pubblico.
+
+La pagina intera è in inglese.

@@ -1,0 +1,48 @@
+---
+import { percorsoArea } from "../dati.mjs";
+import { TESTI } from "./testi.mjs";
+import DiagrammaInsight from "./DiagrammaInsight.astro";
+
+const { lingua, insight, compatto = true, tagTitolo = "h3" } = Astro.props;
+const TagTitolo = tagTitolo;
+const t = TESTI[lingua];
+const totale = String(insight.length).padStart(2, "0");
+---
+
+<div class="filamento-lista insight-indice">
+  {insight.map((voce) => (
+    <article class="filamento-voce">
+      <div class="filamento-testa">
+        <div class="insight-voce-titolo">
+          <span class="insight-numero">{voce.numero} / {totale}</span>
+          <TagTitolo class="insight-titolo-voce">
+            <a href={percorsoArea(lingua, "insight", voce.slug)}>{voce.titolo}</a>
+          </TagTitolo>
+        </div>
+        {voce.dettaglio && <p class="filamento-dettaglio">{voce.dettaglio}</p>}
+      </div>
+
+      {voce.diagramma && (
+        <DiagrammaInsight
+          diagramma={voce.diagramma}
+          lingua={lingua}
+          titolo={voce.titolo}
+          compatto={compatto}
+        />
+      )}
+
+      {voce.punti?.length > 0 && (
+        <ul class="filamento-punti">
+          {voce.punti.map((x) => <li>{x}</li>)}
+        </ul>
+      )}
+
+      <div class="insight-voce-piede">
+        <a class="insight-link-scheda" href={percorsoArea(lingua, "insight", voce.slug)}>
+          <span>{t.insight.apriScheda}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </article>
+  ))}
+</div>

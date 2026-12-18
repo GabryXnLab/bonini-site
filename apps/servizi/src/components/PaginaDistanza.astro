@@ -1,0 +1,84 @@
+---
+import Base from "../layouts/Base.astro";
+import Testata from "./Testata.astro";
+import Piede from "./Piede.astro";
+import SezioneContatti from "./SezioneContatti.astro";
+import { dati, t } from "../lib/dati.mjs";
+
+interface Props {
+  lingua: "it" | "en";
+}
+
+const { lingua } = Astro.props;
+const x = t(lingua);
+const d = x.aDistanza;
+---
+
+<Base
+  lingua={lingua}
+  pagina="a-distanza"
+  titolo={`${d.titolo} — ${dati.attivita.nome}`}
+  descrizione={d.descr}
+>
+  <Testata lingua={lingua} pagina="a-distanza" />
+
+  <main id="contenuto">
+    <header class="pagina-testa">
+      <div class="contenitore pagina-testa-in">
+        <p class="etichetta-sezione">
+          <span class="punto-vivo" aria-hidden="true"></span>
+          <span>{x.home.eyebrow}</span>
+        </p>
+        <h1>{d.titolo}</h1>
+        <p class="lead">{d.intro}</p>
+        {dati.sezioni.modulo && (
+          <a class="pulsante" href="#contatti">{d.contatta} →</a>
+        )}
+      </div>
+    </header>
+
+    <section class="sezione" aria-labelledby="t-servizi-remoti">
+      <div class="contenitore">
+        <h2 id="t-servizi-remoti" class="titolo-sezione">{d.serviziTitolo}</h2>
+
+        <ul class="elenco-remoti">
+          {dati.serviziRemoti.map((v, i) => (
+            <li class="voce-remoto">
+              <span class="voce-remoto-num">0{i + 1}</span>
+              <h3>{v.nome[lingua]}</h3>
+              <p class="tenue">{v.descrizione[lingua]}</p>
+              <p class="voce-remoto-nota">{d.suPreventivo}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div class="nota-fissa" style="margin-top: 1.75rem;">
+          <p>{d.nota}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sezione sezione-superficie" aria-labelledby="t-come">
+      <div class="contenitore">
+        <h2 id="t-come" class="titolo-sezione">{d.comeTitolo}</h2>
+        <p class="lead" style="margin-top: 0.4rem;">{d.timeline}</p>
+
+        <ol class="timeline-passi">
+          {d.passi.map((p, i) => (
+            <li class="timeline-passo">
+              <span class="timeline-passo-n">0{i + 1}</span>
+              <h3>{p.t}</h3>
+              <p>{p.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    {dati.sezioni.modulo && (
+      <SezioneContatti lingua={lingua} titolo={d.contatta} intro={d.contattaIntro} />
+    )}
+  </main>
+
+  <Piede lingua={lingua} />
+</Base>

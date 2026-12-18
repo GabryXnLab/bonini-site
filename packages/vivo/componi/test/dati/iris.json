@@ -1,0 +1,30 @@
+{
+  "slug": "vetrina",
+  "title": "Stato",
+  "description": null,
+  "overall": "down",
+  "groups": [
+    { "name": "Siti", "checks": [
+      { "id": "sito", "label": "Sito", "state": "up", "uptime": [
+        { "window": "24h", "ratio": 1.0, "coverage": 1.0 },
+        { "window": "7d", "ratio": 0.99876, "coverage": 1.0 },
+        { "window": "30d", "ratio": 0.9991, "coverage": 0.8 },
+        { "window": "90d", "ratio": null, "coverage": 0.0 } ] },
+      { "id": "blog", "label": "Blog", "state": "up", "uptime": [
+        { "window": "7d", "ratio": 1.0, "coverage": 1.0 } ] } ] },
+    { "name": "Servizi web", "checks": [
+      { "id": "a", "label": "A", "state": "up", "uptime": [] },
+      { "id": "b", "label": "B", "state": "maintenance", "uptime": [] },
+      { "id": "c", "label": "C", "state": "down", "uptime": [] } ] },
+    { "name": "Posta", "checks": [
+      { "id": "x", "label": "X", "state": "unknown", "uptime": [] } ] },
+    { "name": "ergon", "checks": [
+      { "id": "cliente", "label": "Sito di un cliente", "state": "down", "uptime": [] } ] }
+  ],
+  "incidents": [
+    { "title": "Sito lento", "body": "causa tecnica che non deve uscire", "style": "warning", "pinned": false,
+      "opened_at": 1765497600, "closed_at": 1765540800 },
+    { "title": "Ancora aperto", "body": "", "style": "danger", "pinned": true, "opened_at": 1765700000, "closed_at": null }
+  ],
+  "generated_at": 1765790000
+}

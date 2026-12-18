@@ -1,0 +1,37 @@
+---
+import { datiShell, percorsoArea } from "../dati.mjs";
+import { TESTI } from "./testi.mjs";
+import PaginaArea from "./PaginaArea.astro";
+import Curriculum from "./Curriculum.astro";
+
+const { lingua } = Astro.props;
+const { cv, ruolo } = datiShell(lingua);
+const t = TESTI[lingua];
+---
+
+<PaginaArea
+  lingua={lingua}
+  area="cv"
+  tipoSeo="cv"
+  titoloPagina={t.titoli.cv}
+  occhietto={t.occhietti.cv}
+  descrizione={ruolo}
+  sottotitolo={`${cv.nome} · ${cv.zona}`}
+>
+  <div class="cv-pagina-cornice">
+    <Curriculum
+      lingua={lingua}
+      cv={cv}
+      linkContatti={percorsoArea(lingua, "contatti")}
+      tagGruppo="h2"
+      tagVoce="h3"
+    />
+  </div>
+</PaginaArea>
+<script>
+  const btn = document.querySelector("[data-stampa-cv]");
+  if (btn instanceof HTMLButtonElement) {
+    btn.hidden = false;
+    btn.addEventListener("click", () => window.print());
+  }
+</script>

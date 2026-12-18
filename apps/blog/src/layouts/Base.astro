@@ -1,0 +1,84 @@
+---
+import { BLOG, SITO, SITO_PERSONALE } from "../lib/sito.mjs";
+import { urlAssoluto } from "../lib/posts.mjs";
+import Testata from "../components/Testata.astro";
+import Piede from "../components/Piede.astro";
+import "../styles/tokens.css";
+import "../styles/fonts.css";
+import "../styles/base.css";
+
+const {
+  titolo = BLOG.titoloCompleto,
+  descrizione = BLOG.descrizione,
+  canonical = urlAssoluto(Astro.url.pathname, SITO),
+  immagineOg = urlAssoluto("/og/blog.png", SITO),
+  tipoOg = "website",
+  dataPubblicazione = null,
+  dataAggiornamento = null,
+  noindex = false,
+  mostraBarraLettura = false,
+  jsonLd = null,
+} = Astro.props;
+
+const titoloDocumento = titolo === BLOG.titoloCompleto ? titolo : `${titolo} — ${BLOG.autore}`;
+const rssUrl = urlAssoluto("/rss.xml", SITO);
+const jsonFeedUrl = urlAssoluto("/feed.json", SITO);
+
+const schemaPredefinito = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: BLOG.titoloCompleto,
+  url: urlAssoluto("/", SITO),
+  description: BLOG.descrizione,
+  inLanguage: BLOG.lingua,
+  author: {
+    "@type": "Person",
+    name: BLOG.autore,
+    url: SITO_PERSONALE,
+  },
+};
+
+const datiStrutturati = jsonLd ?? schemaPredefinito;
+---
+<!doctype html>
+<html lang={BLOG.lingua}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titoloDocumento}</title>
+    <meta name="description" content={descrizione} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2304101c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%237ee8fa'/%3E%3C/svg%3E" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <link rel="alternate" type="application/rss+xml" title={`${BLOG.titoloCompleto} (RSS)`} href={rssUrl} />
+    <link rel="alternate" type="application/feed+json" title={`${BLOG.titoloCompleto} (JSON Feed)`} href={jsonFeedUrl} />
+
+    <meta property="og:type" content={tipoOg} />
+    <meta property="og:site_name" content={BLOG.titoloCompleto} />
+    <meta property="og:title" content={titolo} />
+    <meta property="og:description" content={descrizione} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={immagineOg} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titolo} />
+    <meta name="twitter:description" content={descrizione} />
+    <meta name="twitter:image" content={immagineOg} />
+
+    {dataPubblicazione && <meta property="article:published_time" content={dataPubblicazione.toISOString()} />}
+    {dataAggiornamento && <meta property="article:modified_time" content={dataAggiornamento.toISOString()} />}
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(datiStrutturati)} />
+  </head>
+  <body>
+    <a class="salta-contenuto" href="#content">Skip to content</a>
+    {mostraBarraLettura && <div class="barra-lettura" aria-hidden="true"></div>}
+    <Testata percorsoCorrente={Astro.url.pathname} />
+    <main id="content">
+      <slot />
+    </main>
+    <Piede />
+  </body>
+</html>

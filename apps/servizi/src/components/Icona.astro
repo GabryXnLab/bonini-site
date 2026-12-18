@@ -1,0 +1,117 @@
+---
+export type NomeIcona =
+  | "prezzo"
+  | "chiave"
+  | "misura"
+  | "scudo"
+  | "orologio"
+  | "chat"
+  | "telefono"
+  | "persona"
+  | "spunta"
+  | "avviso"
+  | "sole"
+  | "luna"
+  | "menu"
+  | "chiudi"
+  | "computer"
+  | "smartphone"
+  | "freccia";
+
+interface Props {
+  nome: NomeIcona;
+  classe?: string;
+}
+
+const { nome, classe = "" } = Astro.props;
+---
+
+<svg
+  class={`icona ${classe}`.trim()}
+  viewBox="0 0 24 24"
+  width="20"
+  height="20"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  {nome === "prezzo" && (
+    <>
+      <path d="M4 7h12l4 5-4 5H4V7z" />
+      <circle cx="8.5" cy="12" r="1.2" fill="currentColor" stroke="none" />
+    </>
+  )}
+  {nome === "chiave" && (
+    <>
+      <circle cx="8" cy="14" r="4" />
+      <path d="M11 11l8-8m-3 3l2.5 2.5" />
+    </>
+  )}
+  {nome === "misura" && (
+    <>
+      <path d="M3 12h4l2.5-6 4 12 2.5-6H21" />
+    </>
+  )}
+  {nome === "scudo" && (
+    <>
+      <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" />
+      <path d="M9.5 12l1.8 1.8L15 10" />
+    </>
+  )}
+  {nome === "orologio" && (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  )}
+  {nome === "chat" && (
+    <>
+      <path d="M4 5h16v11H8l-4 3V5z" />
+    </>
+  )}
+  {nome === "telefono" && (
+    <>
+      <path d="M5.5 4h3l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5L16 14l4 1.5v3a1.5 1.5 0 0 1-1.5 1.5C10.5 20 4 13.5 4 5.5A1.5 1.5 0 0 1 5.5 4z" />
+    </>
+  )}
+  {nome === "persona" && (
+    <>
+      <circle cx="12" cy="8" r="3.5" />
+      <path d="M5 20a7 7 0 0 1 14 0" />
+    </>
+  )}
+  {nome === "spunta" && <path d="M5 12.5l4.2 4.2L19 7" />}
+  {nome === "avviso" && (
+    <>
+      <path d="M12 4L3 19h18L12 4z" />
+      <path d="M12 10v4" />
+      <circle cx="12" cy="16.5" r="0.8" fill="currentColor" stroke="none" />
+    </>
+  )}
+  {nome === "sole" && (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4" />
+    </>
+  )}
+  {nome === "luna" && <path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" />}
+  {nome === "menu" && <path d="M4 7h16M4 12h16M4 17h16" />}
+  {nome === "chiudi" && <path d="M6 6l12 12M18 6L6 18" />}
+  {nome === "computer" && (
+    <>
+      <rect x="3" y="4" width="18" height="12" rx="2" />
+      <path d="M8 20h8M12 16v4" />
+    </>
+  )}
+  {nome === "smartphone" && (
+    <>
+      <rect x="7" y="3" width="10" height="18" rx="2" />
+      <path d="M11 17.5h2" />
+    </>
+  )}
+  {nome === "freccia" && <path d="M5 12h14m-5-5l5 5-5 5" />}
+</svg>

@@ -1,0 +1,125 @@
+/* ==========================================================================
+   Design tokens — «Bottega & Officina» (apps/servizi)
+   Riferimento: apps/servizi/DESIGN.md §1–§4
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Superfici */
+  --sfondo: #faf7f2;
+  --superficie: #f1ebe1;
+  --superficie-alta: #ffffff;
+  --superficie-scura: #1b2420;
+  --superficie-scura-alta: #24302b;
+
+  /* Testo (AA >= 4.5:1 verificato) */
+  --testo: #1a1e1b;
+  --testo-tenue: #4c544e;
+  --testo-su-scuro: #f5f2eb;
+  --testo-tenue-su-scuro: #bdc7c0;
+
+  /* Accenti */
+  --accento: #b24322;
+  --accento-hover: #8f3318;
+  --accento-testo: #ffffff;
+  --accento-tinta: #f7e6de;
+
+  --secondario: #1e5641;
+  --secondario-tinta: #e3efe9;
+
+  /* Bordi */
+  --bordo: #ddd4c6;
+  --bordo-forte: #7d7364;
+  --bordo-su-scuro: #35453d;
+
+  /* Stati */
+  --stato-ok: #185c3a;
+  --stato-ok-sfondo: #e2f3ea;
+  --stato-ok-bordo: #8bc2a4;
+
+  --stato-avviso: #8c4b08;
+  --stato-avviso-sfondo: #fdf1df;
+  --stato-avviso-bordo: #d9a76a;
+
+  --stato-errore: #a32121;
+  --stato-errore-sfondo: #fbe7e7;
+  --stato-errore-bordo: #d98e8e;
+
+  /* Focus accessibile */
+  --focus: #1e5641;
+  --focus-su-scuro: #8ee2b8;
+
+  /* Ombre calde leggere */
+  --ombra-sm: 0 1px 2px rgba(26, 30, 27, 0.05), 0 4px 12px rgba(26, 30, 27, 0.04);
+  --ombra-md: 0 12px 32px rgba(26, 30, 27, 0.08), 0 2px 6px rgba(26, 30, 27, 0.04);
+
+  /* Tipografia locale (nessun host esterno) */
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Liberation Serif", serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* Ritmo, larghezze e raggi */
+  --gutter: clamp(1rem, 3.5vw, 2.25rem);
+  --larghezza-max: 74rem;
+  --larghezza-testo: 62ch;
+  --spazio-sezione: clamp(3.25rem, 6.5vw, 5.75rem);
+
+  --raggio-sm: 6px;
+  --raggio-md: 12px;
+  --raggio-lg: 18px;
+  --raggio-pillola: 999px;
+
+  /* Target touch accessibile (WCAG / EAA) */
+  --target-min: 44px;
+
+  /* Transizioni (solo transform / opacity / colori) */
+  --durata-rapida: 160ms;
+  --durata-media: 280ms;
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-tema="scuro"] {
+  color-scheme: dark;
+
+  --sfondo: #151412;
+  --superficie: #1f1d1a;
+  --superficie-alta: #282521;
+  --superficie-scura: #101412;
+  --superficie-scura-alta: #18201c;
+
+  --testo: #f4efe6;
+  --testo-tenue: #bdb4a6;
+  --testo-su-scuro: #f4efe6;
+  --testo-tenue-su-scuro: #bdb4a6;
+
+  --accento: #e87a56;
+  --accento-hover: #f29172;
+  --accento-testo: #151412;
+  --accento-tinta: #36211a;
+
+  --secondario: #6dc99e;
+  --secondario-tinta: #182c23;
+
+  --bordo: #35312b;
+  --bordo-forte: #8a8174;
+  --bordo-su-scuro: #2d3832;
+
+  --stato-ok: #6dc99e;
+  --stato-ok-sfondo: #162c22;
+  --stato-ok-bordo: #2c5b43;
+
+  --stato-avviso: #f4b860;
+  --stato-avviso-sfondo: #2e2314;
+  --stato-avviso-bordo: #6d4f24;
+
+  --stato-errore: #f48c8c;
+  --stato-errore-sfondo: #321a1a;
+  --stato-errore-bordo: #6f3535;
+
+  --focus: #f4b860;
+  --focus-su-scuro: #f4b860;
+
+  --ombra-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --ombra-md: 0 16px 36px rgba(0, 0, 0, 0.45);
+}

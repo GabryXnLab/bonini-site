@@ -1,0 +1,43 @@
+---
+lingua: it
+ordine: 1
+titolo: "Il metodo: il costo è turni per contesto"
+dettaglio: "Riassunto in italiano. Come tengo economici e prevedibili gli agenti AI che scrivono codice: una legge misurata, regole dove costano meno, lavoro finito solo con un test o una misura."
+punti:
+  - "Ogni turno rilegge tutto il contesto: la spesa cresce con turni × contesto, non con la grandezza del compito."
+  - "In una sessione dichiarata il solo orchestratore è costato circa 143 $ contro 58 $ dei suoi 28 subagenti."
+  - "Le regole stanno in hook, brief e skill, così il contesto fisso pagato a ogni turno resta piccolo."
+  - "Metodo e strumenti sono pubblici in turncost, ogni numero con la sua origine."
+riassunto: true
+esposizione: verificata 2026-12-15
+fonti:
+  - testo: "turncost — README"
+    url: "https://github.com/GabryXnLab/turncost"
+  - testo: "turncost — docs/MEASUREMENTS.md"
+    url: "https://github.com/GabryXnLab/turncost/blob/main/docs/MEASUREMENTS.md"
+diagramma:
+  tipo: barre
+  etichetta: "Una sessione · costo equivalente API (dichiarato)"
+  voci:
+    - nome: "Orchestratore"
+      valore: 143
+      valoreTesto: "~143 $"
+      pct: 100
+      sottotitolo: "1047 turni, contesto fino a 906k token"
+    - nome: "28 subagenti"
+      valore: 58
+      valoreTesto: "58 $"
+      pct: 41
+      sottotitolo: "Contesti corti, modello scelto per compito"
+---
+
+Una sessione con un agente è un ciclo in cui ogni turno rilegge tutto ciò che è stato detto: il costo segue
+**turni × contesto**. Per questo le conversazioni lunghe si spezzano in sessioni e subagenti corti, ciascuno con
+il solo contesto che gli serve.
+
+Le regole si mettono dove costano meno: un hook per ciò che non deve mai accadere (zero token quando non scatta),
+uno script di verifica sul diff, skill caricate solo quando servono, subagenti economici per cercare. Il modello si
+sceglie sempre per il compito. Un lavoro è finito solo quando un test o una misura lo dicono; il resto si dichiara
+«non provato». Anche le regole si misurano, e quelle che non reggono si tolgono.
+
+La pagina intera, con le tabelle e i numeri, è in inglese.

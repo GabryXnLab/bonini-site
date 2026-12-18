@@ -1,0 +1,11 @@
+---
+import PaginaInsightSingolo from "../../../components/PaginaInsightSingolo.astro";
+import { caricaInsight } from "../../../insight.mjs";
+
+export async function getStaticPaths() {
+  return (await caricaInsight("en")).map(({ slug }) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+---
+<PaginaInsightSingolo lingua="en" slug={slug} />

@@ -1,0 +1,54 @@
+/* Pagina Moduli 3D: stesse schede della pagina A distanza */
+.elenco-moduli {
+  margin-top: 2rem;
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .elenco-moduli {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.voce-modulo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.35rem 1.5rem;
+  background: var(--superficie-alta);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio-md);
+}
+
+.voce-modulo h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.modulo-tag {
+  font-weight: 600;
+  color: var(--secondario);
+}
+
+.modulo-demo-nome {
+  font-size: 0.875rem;
+}
+
+.modulo-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.modulo-cornice iframe {
+  width: 100%;
+  height: min(75vh, 34rem);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio-md);
+  background: var(--superficie);
+}

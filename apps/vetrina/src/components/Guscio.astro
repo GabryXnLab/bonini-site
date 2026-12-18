@@ -1,0 +1,262 @@
+---
+import { AREE, datiShell, percorsoArea } from "../dati.mjs";
+import { caricaInsight } from "../insight.mjs";
+import { TESTI } from "./testi.mjs";
+import PannelloArea from "./PannelloArea.astro";
+import Prodotti from "./Prodotti.astro";
+import InsightIndice from "./InsightIndice.astro";
+import Infrastruttura from "./Infrastruttura.astro";
+import Curriculum from "./Curriculum.astro";
+import Contatti from "./Contatti.astro";
+import Seo from "./Seo.astro";
+import Racconto from "./Racconto.astro";
+import { ALTEZZA_VH } from "../scena/costruite.mjs";
+import "../styles/tokens.css";
+import "../styles/vetrina.css";
+import "../styles/pannelli.css";
+
+const { lingua } = Astro.props;
+const { cv, ruolo, riga, prodotti, macchine } = datiShell(lingua);
+const insight = await caricaInsight(lingua);
+const t = TESTI[lingua];
+const altra = lingua === "en" ? "it" : "en";
+const hrefAltra = altra === "en" ? "/en/" : "/it/";
+const hrefProdottiPagina = percorsoArea(lingua, "prodotti");
+// il racconto di storia/storyboard.json (tappe costruite), lo stesso di /racconto/
+const STORYBOARD = "/racconto/storyboard.json";
+---
+<!doctype html>
+<html lang={lingua}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{cv.nome}</title>
+    <link rel="icon" href="data:," />
+    <meta name="description" content={ruolo} />
+    <Seo lingua={lingua} cv={cv} ruolo={ruolo} percorsoEn="/en/" percorsoIt="/it/" tipo="home" />
+  </head>
+  <body id="top">
+    <a class="salta-contenuto" href="#contenuto">{t.salta}</a>
+    <skene-scena src={STORYBOARD} style={`--altezza-racconto: ${ALTEZZA_VH}vh`}>
+      <progress data-skene-progresso max="1" value="0" hidden></progress>
+
+      <div class="caustiche-shell" aria-hidden="true"></div>
+
+      <div class="caricamento-ui" role="status" aria-live="polite">
+        <div class="caricamento-riga">
+          <span class="caricamento-onda" aria-hidden="true">
+            <span class="caricamento-nucleo"></span>
+          </span>
+          <p class="caricamento-testo">{t.caricamento}</p>
+        </div>
+        <div class="caricamento-traccia" aria-hidden="true">
+          <div class="caricamento-riempimento"></div>
+          <div class="caricamento-riflesso"></div>
+        </div>
+        <div class="caricamento-lento">
+          <span>{t.caricamentoLento}</span>
+          <a href="#vista-rapida">{t.apriVistaRapida}</a>
+        </div>
+      </div>
+
+      <div class="barra-superiore" role="region" aria-label={t.comandiPrincipali}>
+        <a class="marchio-shell marchio-faro" href="#top" aria-label={`${cv.nome} — ${t.tornaHome}`}>
+          <span class="marchio-lume" aria-hidden="true"></span>
+        </a>
+        <div class="comandi-shell">
+          <a class="pillola-comando" href="#vista-rapida">{t.vistaRapida}</a>
+          <a class="pillola-comando" href="#cv">{t.cv}</a>
+          <a
+            class="pillola-comando pillola-lingua"
+            href={hrefAltra}
+            hreflang={altra}
+            lang={altra}
+            aria-label={t.linguaNome}
+          >
+            {t.linguaSigla}
+          </a>
+          <button
+            type="button"
+            class="pillola-comando comando-audio"
+            aria-pressed="false"
+            data-skene-audio
+            hidden
+            aria-label={t.audioSpento}
+            data-etichetta-spento={t.audioSpento}
+            data-etichetta-acceso={t.audioAcceso}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+              <g class="audio-muto">
+                <path d="m16 9 5 6" />
+                <path d="m21 9-5 6" />
+              </g>
+              <g class="audio-onde">
+                <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                <path d="M18.8 5.8a9 9 0 0 1 0 12.4" />
+              </g>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <header class="soglia-ingresso">
+        <div class="soglia-identita">
+          <h1>{cv.nome}</h1>
+          <p class="ruolo">{ruolo}</p>
+          <p class="riga">{riga}</p>
+          <div class="soglia-azioni">
+            <a class="azione-soglia azione-soglia-primaria" href="#prodotti">{t.aree.prodotti}</a>
+            <a class="azione-soglia" href={hrefProdottiPagina}>{t.paginaProdotti} <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="stato-statico">
+            <span class="stato-statico-punto" aria-hidden="true"></span>
+            <span>{t.modalitaStatica}</span>
+          </p>
+        </div>
+
+        <div class="invito-discesa" aria-hidden="true">
+          <span class="invito-filo"></span>
+          <span class="invito-testo">{t.scorri}</span>
+        </div>
+      </header>
+
+      <nav class="vista-rapida" id="vista-rapida">
+        <ul aria-label={t.navigazionePrincipale}>
+          {AREE.map((a) => (
+            <li>
+              <a href={`#${a}`}>
+                <span class="lume-nav" aria-hidden="true"></span>
+                <span>{t.aree[a]}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <Racconto lingua={lingua} />
+
+      <div class="velo-pannello" data-velo-pannello aria-hidden="true"></div>
+
+      <main class="flusso-profondita" id="contenuto">
+        <div class="capitolo-prodotti-invito">
+          <p class="sezione-occhietto">{t.occhietti.prodotti}</p>
+          <p>{t.invitoProdotti}</p>
+          <div class="soglia-azioni">
+            <button type="button" class="azione-soglia azione-soglia-primaria" data-apri-prodotti>
+              {t.apriPannelloProdotti}
+            </button>
+            <a class="azione-soglia" href={hrefProdottiPagina}>
+              {t.paginaProdotti} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <PannelloArea
+          lingua={lingua}
+          area="prodotti"
+          occhietto={`${t.occhietti.prodotti} · ${String(prodotti.length).padStart(2, "0")}`}
+          titolo={t.titoli.prodotti}
+        >
+          <Prodotti lingua={lingua} prodotti={prodotti} />
+        </PannelloArea>
+
+        <div class="capitolo-invito">
+          <p class="sezione-occhietto" data-area-occhietto="insight">{t.occhietti.insight}</p>
+          <p>{t.inviti.insight}</p>
+          <div class="soglia-azioni">
+            <button type="button" class="azione-soglia" data-apri-area="insight">
+              {t.apriArea.insight}
+            </button>
+            <a class="azione-soglia" href={percorsoArea(lingua, "insight")}>
+              {t.paginaArea.insight} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <PannelloArea
+          lingua={lingua}
+          area="insight"
+          occhietto={`${t.occhietti.insight} · ${String(insight.length).padStart(2, "0")}`}
+          titolo={t.titoli.insight}
+        >
+          <InsightIndice lingua={lingua} insight={insight} compatto={true} />
+        </PannelloArea>
+
+        <div class="capitolo-invito">
+          <p class="sezione-occhietto" data-area-occhietto="infrastruttura">{t.occhietti.infrastruttura}</p>
+          <p>{t.inviti.infrastruttura}</p>
+          <div class="soglia-azioni">
+            <button type="button" class="azione-soglia" data-apri-area="infrastruttura">
+              {t.apriArea.infrastruttura}
+            </button>
+            <a class="azione-soglia" href={percorsoArea(lingua, "infrastruttura")}>
+              {t.paginaArea.infrastruttura} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <PannelloArea
+          lingua={lingua}
+          area="infrastruttura"
+          occhietto={`${t.occhietti.infrastruttura} · ${String(macchine.length).padStart(2, "0")}`}
+          titolo={t.titoli.infrastruttura}
+        >
+          <Infrastruttura lingua={lingua} macchine={macchine} />
+        </PannelloArea>
+
+        <div class="capitolo-invito">
+          <p class="sezione-occhietto" data-area-occhietto="cv">{t.occhietti.cv}</p>
+          <p>{t.inviti.cv}</p>
+          <div class="soglia-azioni">
+            <button type="button" class="azione-soglia" data-apri-area="cv">
+              {t.apriArea.cv}
+            </button>
+            <a class="azione-soglia" href={percorsoArea(lingua, "cv")}>
+              {t.paginaArea.cv} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <PannelloArea
+          lingua={lingua}
+          area="cv"
+          occhietto={t.occhietti.cv}
+          titolo={t.titoli.cv}
+          linkSecondarioHref="#contatti"
+          linkSecondarioTesto={t.cvSezioni.scrivi}
+        >
+          <Curriculum lingua={lingua} cv={cv} linkContatti="#contatti" />
+        </PannelloArea>
+
+        <div class="capitolo-invito">
+          <p class="sezione-occhietto" data-area-occhietto="contatti">{t.occhietti.contatti}</p>
+          <p>{t.inviti.contatti}</p>
+          <div class="soglia-azioni">
+            <button type="button" class="azione-soglia" data-apri-area="contatti">
+              {t.apriArea.contatti}
+            </button>
+            <a class="azione-soglia" href={percorsoArea(lingua, "contatti")}>
+              {t.paginaArea.contatti} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <PannelloArea
+          lingua={lingua}
+          area="contatti"
+          occhietto={t.occhietti.contatti}
+          titolo={t.titoli.contatti}
+        >
+          <Contatti lingua={lingua} cv={cv} prefissoId={`shell-${lingua}`} />
+        </PannelloArea>
+      </main>
+    </skene-scena>
+    <script>
+      import { avvia } from "skene/caricatore";
+      import { collegaRacconto } from "../scena/racconto-ui.mjs";
+      collegaRacconto();
+      avvia({ carica: () => import("../scena/racconto.mjs") });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+---
+lingua: en
+ordine: 1
+titolo: "The method: cost is turns times context"
+dettaglio: "How I keep AI coding agents cheap and predictable: one measured law, rules placed where they cost least, and work that counts as done only when a test or a measurement says so."
+punti:
+  - "Every turn re-reads the whole context, so the bill grows with turns × context, not with the size of the task."
+  - "In one declared session the orchestrator alone cost about 143 $ against 58 $ for its 28 subagents."
+  - "Rules live in hooks, briefs and skills, so the fixed context paid at every turn stays small."
+  - "The method and its tools are public in turncost, with every number tied to where it comes from."
+riassunto: false
+esposizione: verificata 2026-12-15
+fonti:
+  - testo: "turncost — README, «What was measured»"
+    url: "https://github.com/GabryXnLab/turncost"
+  - testo: "turncost — docs/MEASUREMENTS.md"
+    url: "https://github.com/GabryXnLab/turncost/blob/main/docs/MEASUREMENTS.md"
+  - testo: "turncost — docs/RECIPE.md"
+    url: "https://github.com/GabryXnLab/turncost/blob/main/docs/RECIPE.md"
+diagramma:
+  tipo: barre
+  etichetta: "One session · API-equivalent cost (declared)"
+  voci:
+    - nome: "Orchestrator"
+      valore: 143
+      valoreTesto: "~143 $"
+      pct: 100
+      sottotitolo: "1047 turns, context up to 906k tokens"
+    - nome: "28 subagents"
+      valore: 58
+      valoreTesto: "58 $"
+      pct: 41
+      sottotitolo: "Short contexts, chosen model per task"
+---
+
+## The law
+
+An agent session is a loop: the model reads everything said so far, answers, and the next turn reads it all again.
+The cost of a piece of work is therefore close to **turns × context**. A long conversation that keeps growing is the
+expensive shape; many short ones, each with only what it needs, are the cheap shape.
+
+The clearest case I measured is one orchestrator session of 1047 turns whose context reached 906k tokens: about
+143 $ in API-equivalent cost, while the 28 subagents it launched cost 58 $ together. The figure is *declared*: the
+transcripts contain private data and are not published, but the tools that produce it are, and anyone can run them
+on their own sessions.
+
+## Where each rule goes
+
+| Kind of rule | Where it lives | Why there |
+|---|---|---|
+| Things that must never happen | a hook that blocks the tool call | zero tokens when it does not fire |
+| How a project is built and checked | a short project file and a `verify` script | read once, run on every diff |
+| A procedure used now and then | a skill, loaded only when needed | not paid on every turn |
+| Search and long reads | a cheap subagent that returns file and line | the main context keeps the conclusion, not the dump |
+
+The model is always chosen on purpose: the cheapest one for searching and summarising, a mid-tier one for
+implementing against a written contract, the strongest only for plans and unknown causes. A subagent that starts
+with every tool already carries 48k tokens; with a restricted tool list it starts at 16k.
+
+## Done means proven
+
+A task is finished when a test or a measurement passes, and anything not executed is reported as *not proven*. A
+defect is closed with the fix, the cause, the other cases of the same family, and a check that would have caught it.
+
+## Rules are measured too
+
+The guards themselves were corrected by measuring them: over 30 days, 729 sessions and 2726 subagents, the model
+changed its course twice out of 58 blocks, and 63 % of the "too many reads in a row" warnings fired for nothing.
+A rule whose reason no longer holds gets deleted. An A/B bench in the same repository runs identical tasks with and
+without a rule to see whether it pays for itself.

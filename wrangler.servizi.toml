@@ -1,0 +1,15 @@
+# Worker `servizi-bonini`: il sito dei servizi (apps/servizi) su servizi.metisnet.dev, solo asset statici (nessun Worker davanti).
+# Si costruisce con `pnpm -r build` e `scripts/copia-demo-moduli.sh` (le demo 3D stanno in apps/servizi/public/demo, ignorate da git).
+# Deploy solo a mano, con la conferma del proprietario: scripts/passaggio.sh --esegui (il workflow deploy.yml non lo pubblica).
+# /invia non passa di qui: è la rotta del Worker `modulo-contatto` (modulo.wrangler.toml, servizi.metisnet.dev/invia): la rotta
+# del Worker modulo prevale sul Custom Domain, lo stesso schema già in uso su bonini.metisnet.dev.
+name = "servizi-bonini"
+compatibility_date = "2026-08-01"
+workers_dev = false
+
+[assets]
+directory = "./apps/servizi/dist"
+
+[[routes]]
+pattern = "servizi.metisnet.dev"
+custom_domain = true

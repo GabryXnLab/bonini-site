@@ -1,0 +1,50 @@
+/* Ancore DOM del racconto 3D (components/Racconto.astro), condivise dalla home e da /racconto/. */
+/* niente transform sull'ancora: renderebbe il bottone fixed relativo a lei invece che al viewport */
+.ancora { position: absolute; left: 0; right: 0; text-align: center; margin: -1.4rem 0 0; }
+/* etichetta di scena: nome del prodotto, al più 2 parole (crepuscolo-2) */
+.etichetta-forma { font: 400 clamp(1.5rem, 2.6vw, 2.25rem)/1.1 "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  letter-spacing: 0.015em; color: #ecf8fc; background: none; border: 0; padding: 0.3em 0.4em; cursor: pointer;
+  text-shadow: 0 1px 10px rgba(2, 8, 19, 0.75); border-radius: 4px; }
+.etichetta-forma:focus-visible { outline: 1px solid rgba(126, 232, 250, 0.55); outline-offset: 2px; }
+skene-scena[data-scena-pronta] .etichetta-forma { position: fixed; left: 0; top: 0; opacity: 0; pointer-events: none;
+  transform: translate(var(--etichetta-x, 50vw), var(--etichetta-y, 50vh)) translateY(-50%); }
+skene-scena[data-scena-pronta] .etichetta-forma[data-lato="destra"] {
+  transform: translate(var(--etichetta-x, 50vw), var(--etichetta-y, 50vh)) translate(-100%, -50%); }
+skene-scena[data-scena-pronta] .etichetta-forma[data-attivo],
+skene-scena[data-scena-pronta] .etichetta-forma:focus-visible { opacity: 1; pointer-events: auto; }
+/* etichette dei nodi della notte: nome della macchina accanto al nodo, dal lato opposto al centro della rete */
+.etichetta-nodo { font: 400 clamp(0.95rem, 1.25vw, 1.15rem)/1.2 "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  letter-spacing: 0.01em; color: #ecf8fc; background: none; border: 0; padding: 0.25em 0.4em; margin: 0 0.6em;
+  cursor: pointer; text-shadow: 0 1px 8px rgba(2, 8, 19, 0.85); border-radius: 4px; white-space: nowrap; }
+.etichetta-nodo:focus-visible { outline: 1px solid rgba(126, 232, 250, 0.55); outline-offset: 2px; }
+skene-scena[data-scena-pronta] .etichetta-nodo { position: fixed; left: 0; top: 0; margin: 0; opacity: 0;
+  pointer-events: none; transform: translate(var(--etichetta-x, 50vw), var(--etichetta-y, 50vh)) translateY(-50%); }
+skene-scena[data-scena-pronta] .etichetta-nodo[data-lato="sinistra"] {
+  transform: translate(var(--etichetta-x, 50vw), var(--etichetta-y, 50vh)) translate(-100%, -50%); }
+skene-scena[data-scena-pronta] .etichetta-nodo[data-attivo],
+skene-scena[data-scena-pronta] .etichetta-nodo:focus-visible { opacity: 1; pointer-events: auto; }
+.titolo-tappa a { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.75rem; color: #ecf8fc;
+  text-shadow: 0 1px 10px rgba(2, 8, 19, 0.75); }
+/* fondale: contenitore dalla quota dei contatti alla fine della pagina, riga sticky in basso (niente transform) */
+.contatti { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; }
+.contatti-riga { position: sticky; top: calc(100vh - 8.75rem); display: flex; flex-direction: column;
+  align-items: center; gap: 0.9rem; padding-bottom: 1.5rem; }
+.email { font: 400 clamp(1.1rem, 1.6vw, 1.45rem)/1.2 "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  letter-spacing: 0.015em; color: #f5efe6; text-shadow: 0 1px 10px rgba(2, 8, 19, 0.75); }
+.email:hover, .email:focus-visible { color: #fff; }
+.comandi-fondale { display: flex; gap: 1.1rem; }
+.pillola { font: 500 0.9rem/1 "Plus Jakarta Sans", Inter, system-ui, sans-serif; letter-spacing: 0.02em;
+  color: #f5efe6; background: rgba(3, 8, 16, 0.35); border: 1px solid rgba(165, 243, 252, 0.24);
+  border-radius: 999px; padding: 0.6em 2.2em; cursor: pointer; }
+.pillola:hover, .pillola:focus-visible { border-color: rgba(126, 232, 250, 0.55); outline: none; }
+/* soglia: le quattro aree; senza scena una riga di link in cima, con la scena ciascuna sotto il suo lume */
+.lumi { position: absolute; left: 0; right: 0; top: 42vh; margin: 0; display: flex; justify-content: center;
+  gap: 1.6rem; flex-wrap: wrap; }
+.etichetta-lume { font: 400 clamp(0.95rem, 1.25vw, 1.2rem)/1.2 "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  letter-spacing: 0.015em; color: #ecf8fc; padding: 0.2em 0.4em; border-radius: 4px; white-space: nowrap;
+  text-shadow: 0 1px 10px rgba(2, 8, 19, 0.75); }
+.etichetta-lume:focus-visible { outline: 1px solid rgba(126, 232, 250, 0.55); outline-offset: 2px; }
+skene-scena[data-scena-pronta] .etichetta-lume { position: fixed; left: 0; top: 0; opacity: 0; pointer-events: none;
+  transform: translate(var(--etichetta-x, 50vw), var(--etichetta-y, 50vh)) translateX(-50%); }
+skene-scena[data-scena-pronta] .etichetta-lume[data-attivo],
+skene-scena[data-scena-pronta] .etichetta-lume:focus-visible { opacity: 1; pointer-events: auto; }

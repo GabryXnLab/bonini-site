@@ -1,0 +1,70 @@
+---
+lingua: en
+ordine: 4
+titolo: "Iris: one place to run and watch servers"
+dettaglio: "Iris is the system I am building to manage and monitor servers and services from a single point, in Rust. It works with the tools people already use instead of replacing them, and it is the intended source of the live figures on this site."
+punti:
+  - "One agent per machine collects metrics, health checks, containers and services; one hub shows them and sends the alerts."
+  - "It speaks the stable surfaces of existing tools, their APIs and file formats, and does not fork their code."
+  - "Alerts are decided on the agent and go out on the channels people already read: push notifications, chat, signed webhooks, email."
+  - "The public side is deliberately thin: groups, three states plus «unknown», a delay, and incidents only once they are closed."
+riassunto: false
+esposizione: verificata 2026-12-15
+fonti:
+  - testo: "Uptime Kuma, one of the tools Iris integrates with"
+    url: "https://github.com/louislam/uptime-kuma"
+  - testo: "Beszel, lightweight server monitoring"
+    url: "https://github.com/henrygd/beszel"
+  - testo: "ntfy, push notifications"
+    url: "https://ntfy.sh/"
+  - testo: "This site — infrastructure page"
+    url: "https://bonini.metisnet.dev/en/infrastruttura/"
+diagramma:
+  tipo: flusso
+  etichetta: "Agent · hub · channels"
+  passi:
+    - titolo: "Collect"
+      meta: "metrics · checks · containers"
+      nota: "An agent on each machine"
+    - titolo: "Decide"
+      meta: "alert rules on the agent"
+      nota: "Checks as code, versioned with the rest"
+    - titolo: "Tell"
+      meta: "push · chat · webhook · email"
+      nota: "Public page: groups and closed incidents only"
+---
+
+## What it does
+
+Running a few servers by hand means a dashboard for uptime, another for container stacks, another for host
+metrics, a script for backups, and a notebook of commands for the rest. Iris puts those jobs in one system:
+
+| Area | What Iris does |
+|---|---|
+| Host health | metrics and history from the operating system itself |
+| Services | health checks and uptime, written as configuration that lives in version control |
+| Containers | stacks and containers through the engines' own APIs |
+| System | services, packages, scheduled jobs, certificates and firewall, through the system's own interfaces |
+| Alerts | rules evaluated on each machine, sent to push, chat, signed webhooks or email |
+| Backups | its own engine, built so that a machine wiped by mistake can be rebuilt |
+
+## Working with what is already there
+
+Iris does not fork Uptime Kuma, Beszel or the other tools it learns from, and it does not wrap them either. Where
+one of them is already installed, an adapter discovers it and works alongside it, through its API or its files.
+Where a function has no stable surface to talk to, Iris implements it itself in Rust. The point is that adopting it
+never means throwing away a setup that works.
+
+## What the public sees
+
+The live figures on this site are designed to come from Iris's public status page, and that page is designed to say little:
+services appear as groups ("web services: all up"), not as single checks; there are three states plus *unknown*, which
+is a state of its own and never read as "down"; figures arrive with a delay of at least fifteen minutes and
+availability is rounded; an incident is published only after it is closed, with a title written by hand and no
+technical cause. A status page that announces a weak moment in real time helps the wrong reader.
+
+## How it is built
+
+Iris is written by AI coding agents directed with [the method](../method/) and run as [autopilots](../autopilots/):
+a written plan in phases, a proof for every item, decisions kept for a person. The code is not public yet; this
+page describes what it does, not how it does it on the wire.

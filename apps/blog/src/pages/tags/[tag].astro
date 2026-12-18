@@ -1,0 +1,83 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import TagElenco from "../../components/TagElenco.astro";
+import "../../styles/schermate.css";
+import { SITO } from "../../lib/sito.mjs";
+import {
+  filtraArticoli,
+  formattaDataBreve,
+  formattaDataIso,
+  raccogliTag,
+  slugArticolo,
+  tempoLetturaMinuti,
+  urlArticolo,
+  urlAssoluto,
+  urlTag,
+} from "../../lib/posts.mjs";
+
+export async function getStaticPaths() {
+  const voci = await getCollection("posts");
+  const visibili = filtraArticoli(voci, { includiBozze: import.meta.env.DEV });
+  const tutti = raccogliTag(visibili);
+  return tutti.map(({ tag }) => ({
+    params: { tag },
+    props: {
+      tag,
+      articoli: visibili.filter((v) => v.data.tag.includes(tag)),
+      tuttiTag: tutti,
+    },
+  }));
+}
+
+const { tag, articoli, tuttiTag } = Astro.props;
+---
+<Base
+  titolo={`Topic: #${tag}`}
+  descrizione={`Engineering articles tagged #${tag} on Gabriele Bonini's blog.`}
+  canonical={urlAssoluto(urlTag(tag), SITO)}
+>
+  <div class="contenitore contenitore-indice">
+    <header class="archivio-tag-testata">
+      <a class="articolo-ritorno" href="/">
+        <span aria-hidden="true">←</span>
+        <span>All dispatches</span>
+      </a>
+      <p class="occhietto occhietto-viola">Topic ledger</p>
+      <h1 class="archivio-tag-titolo">#{tag}</h1>
+      <p class="log-conteggio">
+        <strong>{articoli.length}</strong> {articoli.length === 1 ? "dispatch" : "dispatches"} tagged with{" "}
+        <code>#{tag}</code>
+      </p>
+    </header>
+
+    <nav class="archivio-tag-barra" aria-label="Switch topic">
+      <TagElenco tag={tuttiTag} tagAttivo={tag} etichetta="All topics" />
+    </nav>
+
+    <section class="spina-sezione" aria-label={`Articles tagged ${tag}`}>
+      <ol class="spina-archivio">
+        {articoli.map((voce) => {
+          const slug = slugArticolo(voce);
+          return (
+            <li class="spina-voce">
+              <time class="spina-data" datetime={formattaDataIso(voce.data.data)}>
+                {formattaDataBreve(voce.data.data)}
+              </time>
+              <div class="spina-corpo">
+                <h2 class="spina-titolo">
+                  <a href={urlArticolo(slug)}>{voce.data.titolo}</a>
+                </h2>
+                <p class="spina-riassunto">{voce.data.descrizione}</p>
+                <div class="spina-meta-riga">
+                  {voce.data.draft && <span class="badge-bozza">Draft</span>}
+                  <span>{tempoLetturaMinuti(voce.body)} min read</span>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  </div>
+</Base>

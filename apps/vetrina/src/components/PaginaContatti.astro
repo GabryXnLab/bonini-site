@@ -1,0 +1,25 @@
+---
+import { datiShell } from "../dati.mjs";
+import { TESTI } from "./testi.mjs";
+import PaginaArea from "./PaginaArea.astro";
+import Contatti from "./Contatti.astro";
+
+const { lingua } = Astro.props;
+const { cv, ruolo } = datiShell(lingua);
+const t = TESTI[lingua];
+---
+
+<PaginaArea
+  lingua={lingua}
+  area="contatti"
+  titoloPagina={t.titoli.contatti}
+  occhietto={t.occhietti.contatti}
+  descrizione={ruolo}
+  sottotitolo={t.inviti.contatti}
+>
+  <Contatti lingua={lingua} cv={cv} prefissoId={`pagina-${lingua}`} />
+</PaginaArea>
+<script>
+  import { collegaContatti } from "./contatti.mjs";
+  collegaContatti();
+</script>

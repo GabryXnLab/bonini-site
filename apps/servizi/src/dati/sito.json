@@ -1,0 +1,1332 @@
+{
+  "sito": {
+    "url": "https://bonini.metisnet.dev",
+    "noindex": false,
+    "accento": "#0D4F5C",
+    "workerModulo": "https://bonini.metisnet.dev/invia",
+    "turnstileChiave": "0x4AAAAAAGJJzCVtBlw0ZPAz",
+    "mostraPrezzi": false
+  },
+  "attivita": {
+    "nome": "Gabriele Bonini – servizi digitali",
+    "categoria": {
+      "it": "Siti e servizi digitali in Val di Sieve",
+      "en": "Websites and digital services in Val di Sieve"
+    },
+    "indirizzo": {
+      "citta": "Pontassieve",
+      "provincia": "FI",
+      "paese": "IT"
+    },
+    "coordinate": {
+      "lat": 43.7746,
+      "lon": 11.437
+    },
+    "email": "gabriele.bonini@metisnet.dev",
+    "titolare": "Gabriele Bonini"
+  },
+  "sezioni": {
+    "servizi": true,
+    "orari": false,
+    "dove": false,
+    "galleria": false,
+    "modulo": true,
+    "prenotazione": false,
+    "aDistanza": true
+  },
+  "orari": [],
+  "hero": "",
+  "galleria": [],
+  "mappa": "",
+  "fornitori": [
+    {
+      "nome": "Cloudflare",
+      "it": "hosting del sito, protezione antispam del modulo (Turnstile), invio e inoltro delle email (Email Routing)",
+      "en": "site hosting, form spam protection (Turnstile), email sending and forwarding (Email Routing)"
+    },
+    {
+      "nome": "Google",
+      "it": "casella di posta su cui arrivano i messaggi (Gmail)",
+      "en": "mailbox that receives the messages (Gmail)"
+    }
+  ],
+  "testi": {
+    "it": {
+      "titolo": "Siti veloci, gestionali su misura e automazioni che vi tolgono il lavoro ripetitivo.",
+      "sottotitolo": "Ricostruisco siti in italiano e inglese che si aprono subito sul telefono, scrivo programmi interni per magazzino, ordini e ricambi e preparo assistenti automatici che rispondono a messaggi e telefonate. Prezzo fisso concordato prima, dominio e dati sempre a nome vostro.",
+      "descrizione": "Gabriele Bonini, Pontassieve: siti veloci in italiano e inglese, gestionali su misura per magazzino e ordini, automazioni e assistenti AI dichiarati per messaggi e telefonate.",
+      "menu": {
+        "orari": "Orari",
+        "dove": "Dove siamo",
+        "galleria": "Galleria",
+        "contatti": "Scrivimi",
+        "prenota": "Prenota",
+        "servizi": "Servizi",
+        "aDistanza": "A distanza",
+        "siti": "Siti web",
+        "gestionali": "Gestionali",
+        "ai": "Assistenti AI",
+        "temi": "Temi",
+        "menu": "Menu",
+        "chiudi": "Chiudi",
+        "principale": "Menu principale",
+        "tema": "Tema scuro",
+        "preventivo": "Scrivimi per un preventivo",
+        "sub": {
+          "siti": "Vetrina e temi",
+          "gestionali": "Magazzino e script",
+          "ai": "WhatsApp e voce",
+          "aDistanza": "Tutto per email",
+          "moduli": "Prodotto, tour, racconto"
+        },
+        "moduli": "Moduli 3D"
+      },
+      "orari": {
+        "titolo": "Orari di apertura",
+        "nota": "Fuori orario, su appuntamento."
+      },
+      "dove": {
+        "titolo": "Dove siamo",
+        "apri": "Apri la mappa",
+        "osm": "OpenStreetMap",
+        "google": "Google Maps",
+        "nota": "La mappa si apre in una nuova pagina: nessun servizio esterno è caricato qui."
+      },
+      "galleria": {
+        "titolo": "La cantina"
+      },
+      "modulo": {
+        "titolo": "Scrivimi",
+        "intro": "Raccontami in due righe la vostra attività e cosa vorreste migliorare: rispondo di solito entro un giorno.",
+        "nome": "Il tuo nome",
+        "email": "La tua email",
+        "messaggio": "Messaggio",
+        "invia": "Invia il messaggio",
+        "ok": "Grazie, il messaggio è partito. Ti rispondo presto.",
+        "errore": "Non sono riuscito a inviare il messaggio. Riprova o scrivimi all'indirizzo email qui sotto.",
+        "invio": "Invio in corso…"
+      },
+      "prenotazione": {
+        "titolo": "Richiedi una prenotazione",
+        "intro": "Una richiesta, non un pagamento: ti confermiamo noi per email.",
+        "data": "Data desiderata",
+        "ospiti": "Numero di ospiti",
+        "messaggio": "Note (lingua, esigenze alimentari…)",
+        "invia": "Invia la richiesta"
+      },
+      "privacy": {
+        "link": "Privacy",
+        "titolo": "Informativa sulla privacy",
+        "titolo2": "Informativa sul trattamento dei dati",
+        "sintesi": [
+          [
+            "Cookie installati",
+            "0"
+          ],
+          [
+            "Traccianti pubblicitari",
+            "0"
+          ],
+          [
+            "Richieste esterne al caricamento",
+            "0"
+          ]
+        ],
+        "sintesiTitolo": "In sintesi"
+      },
+      "lingua": "English",
+      "salta": "Vai al contenuto",
+      "telefono": "Telefono",
+      "email": "Email",
+      "chiuso": "Chiuso",
+      "servizi": {
+        "titolo": "Servizi di base",
+        "nota": "Il prezzo lo decidiamo insieme: dopo una chiacchierata vi preparo un preventivo su misura, senza impegno. Dominio e accessi restano sempre intestati a voi."
+      },
+      "aDistanza": {
+        "titolo": "Lavori a distanza",
+        "descr": "Siti, correzioni, piccole automazioni e schede Google per chi ti cerca da lontano: tutto online, a prezzo concordato prima.",
+        "intro": "Lavoro anche per chi non è in Val di Sieve: ci sentiamo per email, io preparo il lavoro e ti mostro il risultato prima di chiudere. Niente sorprese: prima del via ricevi un preventivo a prezzo fisso.",
+        "serviziTitolo": "Cosa posso fare da lontano",
+        "comeTitolo": "Come funziona",
+        "passi": [
+          {
+            "t": "Mi scrivi",
+            "d": "Racconti cosa ti serve, con un link o un esempio se c'è."
+          },
+          {
+            "t": "Preventivo",
+            "d": "Ti rispondo con cosa farò, in quanto tempo e a che prezzo, fisso."
+          },
+          {
+            "t": "Lavoro e verifica",
+            "d": "Faccio il lavoro e lo controllo con una misura (velocità, link, test), poi te lo mostro."
+          },
+          {
+            "t": "Consegna",
+            "d": "Dominio, account e file restano a tuo nome."
+          }
+        ],
+        "nota": "Ogni lavoro parte da una tua richiesta e da un preventivo accettato. Non mando messaggi non richiesti. Gestionali e assistenti AI si preparano e si provano da remoto, con un preventivo a prezzo fisso.",
+        "prezzoDa": "a partire da",
+        "contatta": "Scrivimi cosa ti serve",
+        "contattaIntro": "Una breve descrizione basta: rispondo con un preventivo.",
+        "suPreventivo": "Su preventivo a prezzo fisso, concordato prima",
+        "timeline": "Quattro passi, nessuna sorpresa"
+      },
+      "home": {
+        "eyebrow": "Pontassieve (FI) · Val di Sieve e a distanza",
+        "ctaP": "Raccontami cosa ti serve",
+        "ctaS": "Esplora i temi per il tuo sito",
+        "banco": {
+          "titolo": "Il banco di prova",
+          "nota": "Esempi illustrativi con dati inventati.",
+          "etichetta": "Tre esempi",
+          "tab": [
+            "Sito veloce",
+            "Magazzino e ordini",
+            "Centralino AI"
+          ],
+          "sito": {
+            "tipico": "Sito tipico appesantito (esempio)",
+            "mio": "Sito costruito così",
+            "cookie": [
+              "decine di cookie",
+              "0 cookie"
+            ],
+            "terzi": [
+              "molti script di terzi",
+              "0 servizi esterni al caricamento"
+            ],
+            "nota": "La velocità la misuro sul telefono prima della consegna e ti mostro il risultato."
+          },
+          "mag": {
+            "codice": "FIL-04E · Filtro olio",
+            "giac": "Giacenza",
+            "min": "minimo 10",
+            "avviso": "Script attivo: bozza d'ordine al fornitore inviata su Telegram."
+          },
+          "ai": {
+            "ora": "13:15",
+            "perso": "Chiamata durante il servizio ai tavoli",
+            "dich": "Ha risposto l'assistente automatico.",
+            "esito": "Prenotazione per 4 persone alle 20:30 annotata. Cliente avvisato su WhatsApp.",
+            "umano": "Passa a una persona: sempre disponibile"
+          }
+        },
+        "patto": {
+          "titolo": "Come lavoro",
+          "voci": [
+            {
+              "t": "Prezzo fisso prima di iniziare",
+              "d": "Niente tariffe a ore che lievitano: prima del via ricevi un preventivo chiaro e fisso."
+            },
+            {
+              "t": "Dominio e accessi sempre tuoi",
+              "d": "Sito, caselle email, archivi e account sono intestati alla tua attività dal primo giorno."
+            },
+            {
+              "t": "Verificato con una misura",
+              "d": "Prima della consegna misuro velocità su telefono, funzionamento dei moduli ed errori."
+            },
+            {
+              "t": "Nessun tracciante, zero spam",
+              "d": "Niente servizi esterni inutili, niente banner cookie, mai messaggi non richiesti."
+            },
+            {
+              "t": "Risposta entro un giorno",
+              "d": "Parli direttamente con chi fa il lavoro: ci vediamo in Val di Sieve o ci scriviamo."
+            }
+          ]
+        },
+        "siti": {
+          "sopra": "01 · Siti web per attività locali",
+          "titolo": "Vi trovano su Google, leggono chiaro sul telefono, vi scrivono o prenotano senza intoppi.",
+          "intro": "Molti siti di cantine, ristoranti, agriturismi, botteghe e officine sono lenti sul telefono, vecchi di dieci anni o chiusi in abbonamenti dove non siete nemmeno proprietari del vostro nome. Rifaccio da zero siti essenziali e veloci, in italiano e inglese.",
+          "ponteTitolo": "Non sai da che stile partire? Sfoglia gli otto temi d'esempio.",
+          "ponteTesto": "Otto anteprime vive, dalla cantina all'officina, da provare in versione chiara o scura, su telefono o computer. Quando ne trovi una che ti somiglia, partiamo da lì.",
+          "ponteBtn": "Apri la galleria dei temi",
+          "chiedi": "Chiedi per questo",
+          "temi": [
+            "Cantina e vino",
+            "Ristorante e trattoria",
+            "Officina e ricambi",
+            "Bottega artigiana"
+          ]
+        },
+        "gestionali": {
+          "sopra": "02 · Gestionali su misura e automazioni",
+          "titolo": "Meno fogli sparsi e copia-incolla: un programma cucito su come lavorate davvero.",
+          "intro": "Quando i fogli Excel diventano troppi, i codici dei ricambi si perdono o ci si accorge che manca un pezzo solo quando è finito, un gestionale generico in abbonamento spesso complica la vita. Scrivo programmi interni leggeri, da computer e da telefono, con solo ciò che serve alla vostra attività.",
+          "blocchi": [
+            {
+              "t": "Magazzino, parti e ricambi con avviso sotto scorta",
+              "d": "Carico e scarico rapido di articoli, lotti o annate con posizione a scaffale. Sotto la quantità minima che decidete, vi avvisa su Telegram o per email e prepara la lista di riordino."
+            },
+            {
+              "t": "Ordini, fornitori e stato delle lavorazioni",
+              "d": "Sapete sempre quali ordini aspettano un pezzo, quali sono pronti e quali chiusi, senza cercare tra messaggi e foglietti sul banco."
+            },
+            {
+              "t": "Anagrafiche, pro-forma, DDT e report",
+              "d": "Archivio ordinato di clienti, fornitori e listini; preventivi, documenti di trasporto e pro-forma in PDF in un clic; riepiloghi a fine mese."
+            },
+            {
+              "t": "Script contro il lavoro ripetitivo",
+              "d": "Piccoli programmi che collegano gli strumenti che usate già: importazione di listini, fogli Google, promemoria di scadenze, avvisi e report automatici."
+            }
+          ],
+          "prezzo": "Su preventivo a prezzo fisso, concordato prima",
+          "prezzoNota": "Dopo aver visto insieme il vostro modo di lavorare.",
+          "cta": "Chiedi un preventivo per un gestionale",
+          "mock": {
+            "titolo": "Provalo con il tuo mestiere",
+            "nota": "Esempio con dati inventati.",
+            "col": [
+              "Codice",
+              "Articolo",
+              "Posizione",
+              "Giacenza",
+              "Stato"
+            ],
+            "sotto": "Sotto scorta",
+            "ok": "OK",
+            "ordinato": "Ordine 209 inviato",
+            "simula": "Simula il riordino automatico",
+            "ripristina": "Torna all'inizio",
+            "regola": "Regola attiva",
+            "registro": "Registro automatico",
+            "andamento": "Ordini negli ultimi 30 giorni",
+            "sottoscorta": "sotto scorta",
+            "annuncio": "Esempio mostrato:",
+            "ordineInviato": "Riordino simulato: ordine inviato al fornitore."
+          }
+        },
+        "ai": {
+          "sopra": "03 · Assistenti automatici per messaggi e telefonate",
+          "titolo": "Rispondere subito a chi scrive o chiama mentre avete le mani nel lavoro.",
+          "intro": "In cucina durante il servizio, in cantina con dei clienti, sotto un'auto in officina: ogni telefonata persa o messaggio lasciato per ore rischia di diventare un cliente che va altrove. Configuro assistenti con intelligenza artificiale istruiti solo sulle informazioni reali della vostra attività.",
+          "canali": [
+            {
+              "t": "Assistente per i messaggi",
+              "s": "WhatsApp, email e sito",
+              "d": "Risponde in pochi secondi, in italiano e nelle principali lingue, a orari, disponibilità, menu, allergeni o stato di un ordine, raccoglie i dati di una richiesta e vi manda un riassunto ordinato."
+            },
+            {
+              "t": "Assistente per le telefonate",
+              "s": "Risposta e smistamento",
+              "d": "Quando non potete rispondere, risponde al telefono, dà le informazioni di base, annota prenotazioni, ricambi o urgenze e vi invia subito chi ha chiamato e perché, oppure passa la chiamata a voi."
+            }
+          ],
+          "sim": {
+            "titolo": "Messaggi: provalo",
+            "nota": "Conversazione simulata.",
+            "a": "Domanda standard",
+            "b": "Parlare col titolare",
+            "cliente": "Hello! Do you have a table for 4 on Saturday evening? We also need gluten-free options.",
+            "ai1": "Sono l'assistente automatico dell'agriturismo. Per sabato sera abbiamo posto per 4 alle 20:00 o alle 20:30, e il menu ha opzioni senza glutine. Preparo la richiesta: quale orario preferite?",
+            "cliente2": "Can I speak with the owner, please?",
+            "ai2": "Certo. Mi fermo qui e passo subito la richiesta al titolare sul suo telefono.",
+            "scheda": "Scheda inviata al titolare",
+            "scheda1": "Cliente in inglese, tavolo per 4, sabato sera",
+            "scheda2": "Chiede di parlare con una persona",
+            "richiama": "Richiama con un tocco",
+            "etichettaAi": "Assistente automatico",
+            "etichettaCliente": "Cliente"
+          },
+          "voce": {
+            "titolo": "Telefono: una chiamata, passo per passo",
+            "nota": "Esempio inventato.",
+            "passi": [
+              {
+                "o": "13:15",
+                "t": "Squilla il telefono, siete al servizio."
+              },
+              {
+                "o": "13:15",
+                "t": "L'assistente automatico risponde e si presenta come tale."
+              },
+              {
+                "o": "13:16",
+                "t": "Raccoglie nome, orario e motivo: tavolo per 4, alle 20:30."
+              },
+              {
+                "o": "13:16",
+                "t": "Vi arriva il riassunto su WhatsApp o Telegram."
+              }
+            ],
+            "umano": "Passa a una persona",
+            "umanoNota": "Disponibile in ogni momento, con un tasto o a voce."
+          },
+          "patto": {
+            "titolo": "Il patto di trasparenza sull'intelligenza artificiale",
+            "voci": [
+              {
+                "t": "Sempre dichiarata, mai nascosta",
+                "d": "L'assistente si presenta subito come assistente automatico della vostra attività. Nessun inganno."
+              },
+              {
+                "t": "Una persona reale è sempre raggiungibile",
+                "d": "In qualsiasi momento chi scrive o chiama può chiedere di parlare con voi o di essere richiamato."
+              },
+              {
+                "t": "I dati restano vostri",
+                "d": "Conversazioni, contatti e informazioni restano sotto il vostro controllo, con regole precise su cosa l'assistente può dire e cosa deve lasciar decidere a voi."
+              }
+            ],
+            "prezzo": "Su preventivo a prezzo fisso, concordato prima",
+            "prezzoNota": "In base ai canali (messaggi, telefono o entrambi) e al volume di richieste.",
+            "cta": "Parliamo di un assistente per la tua attività"
+          }
+        },
+        "base": {
+          "sopra": "04 · Fondamenta digitali in ordine",
+          "titolo": "Scheda Google, Wi-Fi, backup ed email col vostro dominio.",
+          "distanzaTitolo": "Non sei in Val di Sieve? Lavoro anche a distanza.",
+          "distanzaTesto": "Ci sentiamo per email, preparo il lavoro e te lo mostro prima di chiudere.",
+          "distanzaBtn": "Come funziona a distanza"
+        },
+        "contatti": {
+          "promessa": "Rispondo di solito entro un giorno.",
+          "scrivi": "Scrivi direttamente a",
+          "copia": "Copia l'indirizzo",
+          "copiato": "Indirizzo copiato",
+          "argomento": "Di cosa si tratta?",
+          "chips": [
+            {
+              "id": "sito",
+              "t": "Sito web",
+              "m": "Buongiorno, vorrei un sito nuovo per la mia attività. "
+            },
+            {
+              "id": "gestionale",
+              "t": "Gestionale e magazzino",
+              "m": "Buongiorno, vorrei capire se un gestionale su misura (magazzino, ordini, ricambi) fa per noi. "
+            },
+            {
+              "id": "automazione",
+              "t": "Automazione o script",
+              "m": "Buongiorno, ho un lavoro ripetitivo che vorrei automatizzare: "
+            },
+            {
+              "id": "ai",
+              "t": "Assistente AI per messaggi o telefono",
+              "m": "Buongiorno, vorrei capire come funzionerebbe un assistente automatico per messaggi o telefonate nella mia attività. "
+            },
+            {
+              "id": "scheda",
+              "t": "Scheda Google o rete",
+              "m": "Buongiorno, avrei bisogno di aiuto con la scheda Google o la rete dell'ufficio. "
+            }
+          ],
+          "sigilloPausa": "Protezione antispam in pausa: nessun servizio esterno viene caricato finché non scrivi.",
+          "sigilloAttivo": "Verifica antispam di Cloudflare attivata ora, perché hai iniziato a scrivere."
+        }
+      },
+      "piede": {
+        "claim": "Siti, gestionali, automazioni e assistenti AI per le attività della Val di Sieve e a distanza.",
+        "misure": "Nessun cookie. Nessun servizio esterno al caricamento.",
+        "navigazione": "Pagine",
+        "contatti": "Contatti",
+        "su": "Torna su"
+      },
+      "moduli": {
+        "titolo": "Moduli 3D per la tua attività",
+        "descr": "Un prodotto da ruotare e portare in casa, un tour dei tuoi spazi, un racconto a scroll: tre moduli 3D leggeri per attività della Val di Sieve, con demo da provare.",
+        "intro": "Tre pezzi che si aggiungono a un sito: li provi qui sotto con oggetti e luoghi di prova, poi li preparo con il tuo prodotto, i tuoi spazi, le tue foto. Ognuno si carica solo quando serve e, senza 3D, la pagina resta leggibile.",
+        "moduliTitolo": "Le tre demo",
+        "apri": "Apri la demo",
+        "mostra": "Mostra qui sotto",
+        "nascondi": "Nascondi",
+        "perChi": "Per chi",
+        "demoDi": "La demo usa materiali di prova, non dati di clienti.",
+        "voci": [
+          {
+            "id": "oggetto",
+            "nome": "Oggetto 3D",
+            "tag": "Visualizzatore di prodotto",
+            "descr": "Il cliente ruota il tuo prodotto con il dito e, dove il telefono lo permette, lo mette in casa sua con «Vedilo a casa».",
+            "perChi": "Artigiani, ceramisti, cantine, mobili.",
+            "nota": "Serve un modello 3D dell'oggetto: lo realizziamo insieme da foto o da un file che hai già.",
+            "demo": "Poltrona in velluto (modello di prova)",
+            "alt": "Demo del visualizzatore di prodotto: poltrona 3D da ruotare"
+          },
+          {
+            "id": "tour",
+            "nome": "Tour dello spazio",
+            "tag": "Panorami con punti cliccabili",
+            "descr": "Panorami a 360 gradi delle tue stanze o dei tuoi spazi, con punti da toccare che aprono una spiegazione e portano da una scena all'altra.",
+            "perChi": "Agriturismi, hotel, ristoranti, cantine.",
+            "nota": "Servono foto panoramiche a 360 gradi dei luoghi. Senza 3D compare una galleria di immagini.",
+            "demo": "Una stanza e un cielo (panorami di prova)",
+            "alt": "Demo del tour: panorama a 360 gradi con punti cliccabili"
+          },
+          {
+            "id": "racconto",
+            "nome": "Racconto a scroll",
+            "tag": "Una storia che scorre con la pagina",
+            "descr": "La pagina si racconta in quattro o cinque tappe: scorrendo, la scena 3D cambia con il testo. Un'immagine di cura per chi arriva da te la prima volta.",
+            "perChi": "Hotel, cantine di pregio.",
+            "nota": "È pensato come immagine del posto, non come promessa di più vendite: non lo vendo con numeri che non posso garantire.",
+            "demo": "Forno di Borgo Lievito (attività inventata)",
+            "alt": "Demo del racconto a scroll: un forno in quattro tappe"
+          }
+        ],
+        "comeTitolo": "Come si parte",
+        "comeIntro": "Mi scrivi cosa vuoi mostrare e ti preparo una demo con il tuo prodotto o il tuo spazio. Il preventivo si concorda prima, per iscritto.",
+        "contatta": "Chiedi una demo con il tuo prodotto",
+        "contattaIntro": "Dimmi cosa vorresti mostrare (un prodotto, un locale, la tua storia): rispondo con una proposta."
+      }
+    },
+    "en": {
+      "titolo": "Fast websites, custom software and automation that take repetitive work off your hands.",
+      "sottotitolo": "I rebuild websites in Italian and English that open instantly on a phone, write in-house programs for stock, orders and spare parts, and set up automatic assistants that answer messages and calls. Fixed price agreed beforehand, domain and data always in your name.",
+      "descrizione": "Gabriele Bonini, Pontassieve: fast websites in Italian and English, custom software for stock and orders, automation and declared AI assistants for messages and calls.",
+      "menu": {
+        "orari": "Opening hours",
+        "dove": "Find us",
+        "galleria": "Gallery",
+        "contatti": "Contact",
+        "prenota": "Book",
+        "servizi": "Services",
+        "aDistanza": "Remote work",
+        "siti": "Websites",
+        "gestionali": "Software",
+        "ai": "AI assistants",
+        "temi": "Themes",
+        "menu": "Menu",
+        "chiudi": "Close",
+        "principale": "Main menu",
+        "tema": "Dark theme",
+        "preventivo": "Write to me for a quote",
+        "sub": {
+          "siti": "Showcase and themes",
+          "gestionali": "Stock and scripts",
+          "ai": "WhatsApp and voice",
+          "aDistanza": "All by email",
+          "moduli": "Product, tour, story"
+        },
+        "moduli": "3D modules"
+      },
+      "orari": {
+        "titolo": "Opening hours",
+        "nota": "Outside these hours, by appointment."
+      },
+      "dove": {
+        "titolo": "Find us",
+        "apri": "Open the map",
+        "osm": "OpenStreetMap",
+        "google": "Google Maps",
+        "nota": "The map opens in a new page: no external service is loaded here."
+      },
+      "galleria": {
+        "titolo": "The winery"
+      },
+      "modulo": {
+        "titolo": "Write to me",
+        "intro": "Tell me in a few lines about your business and what you would like to improve: I usually reply within a day.",
+        "nome": "Your name",
+        "email": "Your email",
+        "messaggio": "Message",
+        "invia": "Send message",
+        "ok": "Thank you, your message is on its way. I will reply soon.",
+        "errore": "I could not send the message. Please try again or write to the email address below.",
+        "invio": "Sending…"
+      },
+      "prenotazione": {
+        "titolo": "Request a booking",
+        "intro": "A request, not a payment: we confirm by email.",
+        "data": "Preferred date",
+        "ospiti": "Number of guests",
+        "messaggio": "Notes (language, dietary needs…)",
+        "invia": "Send the request"
+      },
+      "privacy": {
+        "link": "Privacy",
+        "titolo": "Privacy notice",
+        "titolo2": "Privacy notice",
+        "sintesi": [
+          [
+            "Cookies installed",
+            "0"
+          ],
+          [
+            "Advertising trackers",
+            "0"
+          ],
+          [
+            "External requests on load",
+            "0"
+          ]
+        ],
+        "sintesiTitolo": "At a glance"
+      },
+      "lingua": "Italiano",
+      "salta": "Skip to content",
+      "telefono": "Phone",
+      "email": "Email",
+      "chiuso": "Closed",
+      "servizi": {
+        "titolo": "Basic services",
+        "nota": "We agree on the price together: after a short chat I send a tailored quote, with no obligation. Domain and accounts always stay in your name."
+      },
+      "aDistanza": {
+        "titolo": "Remote work",
+        "descr": "Websites, fixes, small automations and Google Business Profiles for clients who find me from afar: all online, priced before we start.",
+        "intro": "I also work with clients outside the Val di Sieve: we talk by email, I prepare the work and show you the result before we close. No surprises: before we start you get a fixed-price quote.",
+        "serviziTitolo": "What I can do from afar",
+        "comeTitolo": "How it works",
+        "passi": [
+          {
+            "t": "You write",
+            "d": "Tell me what you need, with a link or an example if you have one."
+          },
+          {
+            "t": "Quote",
+            "d": "I reply with what I will do, how long it takes and a fixed price."
+          },
+          {
+            "t": "Work and check",
+            "d": "I do the work and check it with a measurement (speed, links, tests), then show it to you."
+          },
+          {
+            "t": "Delivery",
+            "d": "Domain, accounts and files stay in your name."
+          }
+        ],
+        "nota": "Every job starts from your request and an accepted quote. I do not send unsolicited messages. Software and AI assistants are prepared and tested remotely, with a fixed-price quote.",
+        "prezzoDa": "from",
+        "contatta": "Tell me what you need",
+        "contattaIntro": "A short description is enough: I reply with a quote.",
+        "suPreventivo": "On quote, fixed price, agreed beforehand",
+        "timeline": "Four steps, no surprises"
+      },
+      "home": {
+        "eyebrow": "Pontassieve (FI) · Val di Sieve and remote",
+        "ctaP": "Tell me what you need",
+        "ctaS": "Explore themes for your site",
+        "banco": {
+          "titolo": "The test bench",
+          "nota": "Illustrative examples with invented data.",
+          "etichetta": "Three examples",
+          "tab": [
+            "Fast website",
+            "Stock and orders",
+            "AI switchboard"
+          ],
+          "sito": {
+            "tipico": "Typical heavy website (example)",
+            "mio": "Website built this way",
+            "cookie": [
+              "dozens of cookies",
+              "0 cookies"
+            ],
+            "terzi": [
+              "many third-party scripts",
+              "0 external services on load"
+            ],
+            "nota": "I measure speed on a phone before delivery and show you the result."
+          },
+          "mag": {
+            "codice": "FIL-04E · Oil filter",
+            "giac": "Stock",
+            "min": "minimum 10",
+            "avviso": "Script running: draft supplier order sent on Telegram."
+          },
+          "ai": {
+            "ora": "13:15",
+            "perso": "Call during table service",
+            "dich": "The automatic assistant answered.",
+            "esito": "Booking for 4 at 8:30 pm noted. Customer notified on WhatsApp.",
+            "umano": "Hand over to a person: always available"
+          }
+        },
+        "patto": {
+          "titolo": "How I work",
+          "voci": [
+            {
+              "t": "Fixed price before we start",
+              "d": "No hourly rates that creep up: before we begin you get a clear, fixed quote."
+            },
+            {
+              "t": "Domain and accounts always yours",
+              "d": "Site, mailboxes, archives and accounts are in your business's name from day one."
+            },
+            {
+              "t": "Checked with a measurement",
+              "d": "Before delivery I measure phone speed, form behaviour and errors."
+            },
+            {
+              "t": "No trackers, zero spam",
+              "d": "No pointless external services, no cookie banner, never any unsolicited messages."
+            },
+            {
+              "t": "A reply within a day",
+              "d": "You talk directly to the person doing the work: we meet in Val di Sieve or write to each other."
+            }
+          ]
+        },
+        "siti": {
+          "sopra": "01 · Websites for local businesses",
+          "titolo": "They find you on Google, read clearly on a phone, and write or book without a hitch.",
+          "intro": "Many websites of wineries, restaurants, farm stays, shops and workshops are slow on phones, ten years old, or locked in subscriptions where you do not even own your name. I rebuild them from scratch: essential, fast, in Italian and English.",
+          "ponteTitolo": "Not sure which style to start from? Browse the eight example themes.",
+          "ponteTesto": "Eight live previews, from winery to workshop, to try in light or dark, on phone or desktop. When one looks like you, we start from there.",
+          "ponteBtn": "Open the themes gallery",
+          "chiedi": "Ask about this",
+          "temi": [
+            "Winery",
+            "Restaurant and trattoria",
+            "Workshop and parts",
+            "Craft shop"
+          ]
+        },
+        "gestionali": {
+          "sopra": "02 · Custom software and automation",
+          "titolo": "Fewer scattered sheets and copy-paste: a program tailored to how you actually work.",
+          "intro": "When spreadsheets multiply, part codes get lost, or you only notice a part is missing once it has run out, a generic subscription tool often makes life harder. I write light in-house programs, usable from computer and phone, with only what your business needs.",
+          "blocchi": [
+            {
+              "t": "Stock, parts and spares with low-stock alerts",
+              "d": "Fast in and out of items, batches or vintages with shelf position. Below the minimum you set, it alerts you on Telegram or by email and prepares the reorder list."
+            },
+            {
+              "t": "Orders, suppliers and job status",
+              "d": "Always know which orders wait for a part, which are ready and which are closed, without digging through messages and notes on the bench."
+            },
+            {
+              "t": "Records, pro-formas, delivery notes and reports",
+              "d": "A tidy archive of customers, suppliers and price lists; quotes, delivery notes and pro-formas as PDF in one click; monthly summaries."
+            },
+            {
+              "t": "Scripts against repetitive work",
+              "d": "Small programs that connect the tools you already use: price-list imports, Google Sheets, deadline reminders, automatic alerts and reports."
+            }
+          ],
+          "prezzo": "On quote, fixed price, agreed beforehand",
+          "prezzoNota": "After we look together at how you work.",
+          "cta": "Ask for a software quote",
+          "mock": {
+            "titolo": "Try it with your trade",
+            "nota": "Example with invented data.",
+            "col": [
+              "Code",
+              "Item",
+              "Location",
+              "Stock",
+              "Status"
+            ],
+            "sotto": "Low stock",
+            "ok": "OK",
+            "ordinato": "Order 209 sent",
+            "simula": "Simulate the automatic reorder",
+            "ripristina": "Back to start",
+            "regola": "Active rule",
+            "registro": "Automatic log",
+            "andamento": "Orders in the last 30 days",
+            "sottoscorta": "low stock",
+            "annuncio": "Example shown:",
+            "ordineInviato": "Simulated reorder: order sent to the supplier."
+          }
+        },
+        "ai": {
+          "sopra": "03 · Automatic assistants for messages and calls",
+          "titolo": "Reply at once to whoever writes or calls while your hands are busy working.",
+          "intro": "In the kitchen during service, in the cellar with guests, under a car in the workshop: every missed call or message left for hours risks becoming a customer who goes elsewhere. I set up AI assistants trained only on the real information of your business.",
+          "canali": [
+            {
+              "t": "Messages assistant",
+              "s": "WhatsApp, email and website",
+              "d": "Replies within seconds, in Italian and the main languages, about hours, availability, menu, allergens or order status, collects the details of a request and sends you a tidy summary."
+            },
+            {
+              "t": "Phone assistant",
+              "s": "Answering and routing",
+              "d": "When you cannot pick up, it answers the phone, gives basic information, notes bookings, parts or urgent matters and immediately sends you who called and why, or passes the call to you."
+            }
+          ],
+          "sim": {
+            "titolo": "Messages: try it",
+            "nota": "Simulated conversation.",
+            "a": "Standard question",
+            "b": "Speak to the owner",
+            "cliente": "Hello! Do you have a table for 4 on Saturday evening? We also need gluten-free options.",
+            "ai1": "I am the farm stay's automatic assistant. For Saturday evening we have room for 4 at 8:00 or 8:30 pm, and the menu has gluten-free options. I will prepare the request: which time do you prefer?",
+            "cliente2": "Can I speak with the owner, please?",
+            "ai2": "Of course. I stop here and pass your request straight to the owner's phone.",
+            "scheda": "Card sent to the owner",
+            "scheda1": "English-speaking customer, table for 4, Saturday evening",
+            "scheda2": "Asks to speak with a person",
+            "richiama": "Call back with one tap",
+            "etichettaAi": "Automatic assistant",
+            "etichettaCliente": "Customer"
+          },
+          "voce": {
+            "titolo": "Phone: one call, step by step",
+            "nota": "Invented example.",
+            "passi": [
+              {
+                "o": "13:15",
+                "t": "The phone rings, you are serving tables."
+              },
+              {
+                "o": "13:15",
+                "t": "The automatic assistant answers and introduces itself as such."
+              },
+              {
+                "o": "13:16",
+                "t": "It collects name, time and reason: table for 4 at 8:30 pm."
+              },
+              {
+                "o": "13:16",
+                "t": "The summary reaches you on WhatsApp or Telegram."
+              }
+            ],
+            "umano": "Hand over to a person",
+            "umanoNota": "Available at any moment, with a key press or by voice."
+          },
+          "patto": {
+            "titolo": "The transparency pact on artificial intelligence",
+            "voci": [
+              {
+                "t": "Always declared, never hidden",
+                "d": "The assistant immediately introduces itself as your business's automatic assistant. No deception."
+              },
+              {
+                "t": "A real person is always reachable",
+                "d": "At any moment whoever writes or calls can ask to speak with you or be called back."
+              },
+              {
+                "t": "The data stays yours",
+                "d": "Conversations, contacts and information stay under your control, with precise rules on what the assistant may say and what it must leave to you."
+              }
+            ],
+            "prezzo": "On quote, fixed price, agreed beforehand",
+            "prezzoNota": "Based on the channels (messages, phone or both) and the volume of requests.",
+            "cta": "Let's talk about an assistant for your business"
+          }
+        },
+        "base": {
+          "sopra": "04 · Digital basics in order",
+          "titolo": "Google profile, Wi-Fi, backups and email on your own domain.",
+          "distanzaTitolo": "Not in Val di Sieve? I also work remotely.",
+          "distanzaTesto": "We talk by email, I prepare the work and show it to you before we close.",
+          "distanzaBtn": "How remote work goes"
+        },
+        "contatti": {
+          "promessa": "I usually reply within a day.",
+          "scrivi": "Write directly to",
+          "copia": "Copy the address",
+          "copiato": "Address copied",
+          "argomento": "What is it about?",
+          "chips": [
+            {
+              "id": "sito",
+              "t": "Website",
+              "m": "Hello, I would like a new website for my business. "
+            },
+            {
+              "id": "gestionale",
+              "t": "Software and stock",
+              "m": "Hello, I would like to understand whether custom software (stock, orders, parts) is right for us. "
+            },
+            {
+              "id": "automazione",
+              "t": "Automation or script",
+              "m": "Hello, I have a repetitive task I would like to automate: "
+            },
+            {
+              "id": "ai",
+              "t": "AI assistant for messages or phone",
+              "m": "Hello, I would like to understand how an automatic assistant for messages or calls would work in my business. "
+            },
+            {
+              "id": "scheda",
+              "t": "Google profile or network",
+              "m": "Hello, I need help with my Google profile or office network. "
+            }
+          ],
+          "sigilloPausa": "Antispam protection paused: no external service is loaded until you start writing.",
+          "sigilloAttivo": "Cloudflare antispam check switched on now, because you started writing."
+        }
+      },
+      "piede": {
+        "claim": "Websites, software, automation and AI assistants for businesses in Val di Sieve and remote.",
+        "misure": "No cookies. No external service on load.",
+        "navigazione": "Pages",
+        "contatti": "Contact",
+        "su": "Back to top"
+      },
+      "moduli": {
+        "titolo": "3D modules for your business",
+        "descr": "A product to rotate and place at home, a tour of your spaces, a scroll story: three light 3D modules for businesses in Val di Sieve, with demos to try.",
+        "intro": "Three pieces you can add to a website: try them below with sample objects and places, then I prepare them with your product, your spaces, your photos. Each loads only when needed and, without 3D, the page stays readable.",
+        "moduliTitolo": "The three demos",
+        "apri": "Open the demo",
+        "mostra": "Show it below",
+        "nascondi": "Hide",
+        "perChi": "Who it is for",
+        "demoDi": "The demo uses sample material, not client data.",
+        "voci": [
+          {
+            "id": "oggetto",
+            "nome": "3D object",
+            "tag": "Product viewer",
+            "descr": "Visitors rotate your product with a finger and, where the phone allows it, place it in their own home with \"See it at home\".",
+            "perChi": "Craftspeople, potters, wineries, furniture.",
+            "nota": "It needs a 3D model of the object: we make it together from photos or from a file you already have.",
+            "demo": "Velvet armchair (sample model)",
+            "alt": "Product viewer demo: a 3D armchair to rotate"
+          },
+          {
+            "id": "tour",
+            "nome": "Space tour",
+            "tag": "Panoramas with clickable points",
+            "descr": "360-degree panoramas of your rooms or spaces, with points to tap that open an explanation and lead from one scene to the next.",
+            "perChi": "Farm stays, hotels, restaurants, wineries.",
+            "nota": "It needs 360-degree panoramic photos of the places. Without 3D an image gallery is shown.",
+            "demo": "A room and a sky (sample panoramas)",
+            "alt": "Tour demo: 360-degree panorama with clickable points"
+          },
+          {
+            "id": "racconto",
+            "nome": "Scroll story",
+            "tag": "A story that moves with the page",
+            "descr": "The page tells itself in four or five steps: as you scroll, the 3D scene changes with the text. A careful image for people who find you for the first time.",
+            "perChi": "Hotels, fine wineries.",
+            "nota": "It is meant as an image of the place, not as a promise of more sales: I do not sell it with numbers I cannot guarantee.",
+            "demo": "Forno di Borgo Lievito (an invented business)",
+            "alt": "Scroll story demo: a bakery in four steps"
+          }
+        ],
+        "comeTitolo": "How to start",
+        "comeIntro": "Write to me about what you want to show and I prepare a demo with your product or your space. The quote is agreed beforehand, in writing.",
+        "contatta": "Ask for a demo with your product",
+        "contattaIntro": "Tell me what you would like to show (a product, a venue, your story): I reply with a proposal."
+      }
+    }
+  },
+  "servizi": [
+    {
+      "nome": {
+        "it": "Scheda Google in ordine",
+        "en": "Google Business Profile in order"
+      },
+      "descrizione": {
+        "it": "Creata o rivendicata, con orari giusti, foto, categorie, link e le risposte alle recensioni impostate.",
+        "en": "Created or claimed, with correct hours, photos, categories, links and review replies set up."
+      },
+      "gruppo": "base"
+    },
+    {
+      "nome": {
+        "it": "Sito vetrina",
+        "en": "Showcase website"
+      },
+      "descrizione": {
+        "it": "Da una a quattro pagine, veloce sul telefono, con contatti, mappa che rispetta la privacy e dominio a nome vostro.",
+        "en": "One to four pages, fast on phones, with contacts, a privacy-friendly map and the domain in your name."
+      },
+      "gruppo": "siti"
+    },
+    {
+      "nome": {
+        "it": "Sito con richieste di prenotazione o ordine",
+        "en": "Website with booking or order requests"
+      },
+      "descrizione": {
+        "it": "Per cantine, agriturismi, ristoranti e negozi: in italiano e inglese, con il modulo per chiedere una degustazione, un tavolo, un soggiorno o un ritiro. Nessun pagamento online obbligatorio.",
+        "en": "For wineries, farm stays, restaurants and shops: Italian and English, with a form to request a tasting, a table, a stay or a pickup. No online payment required."
+      },
+      "gruppo": "siti"
+    },
+    {
+      "nome": {
+        "it": "Correzione di un sito esistente",
+        "en": "Fixes to an existing site"
+      },
+      "descrizione": {
+        "it": "Layout rotto sul telefono, lentezza, link che non funzionano, messa in ordine per i motori di ricerca: misuro prima e dopo.",
+        "en": "Broken mobile layout, slowness, dead links, search-engine tidy-up: I measure before and after."
+      },
+      "gruppo": "siti"
+    },
+    {
+      "nome": {
+        "it": "Rete e ufficio",
+        "en": "Network and office"
+      },
+      "descrizione": {
+        "it": "Wi-Fi che copre tutto, rete separata per gli ospiti, backup automatico, email col vostro dominio.",
+        "en": "Wi-Fi that covers everything, a separate guest network, automatic backups, email on your own domain."
+      },
+      "gruppo": "base"
+    },
+    {
+      "nome": {
+        "it": "Piccole automazioni",
+        "en": "Small automations"
+      },
+      "descrizione": {
+        "it": "Moduli e fogli Google, promemoria, avvisi via email o Telegram quando succede qualcosa.",
+        "en": "Google Forms and Sheets, reminders, email or Telegram alerts when something happens."
+      },
+      "gruppo": "base"
+    }
+  ],
+  "serviziRemoti": [
+    {
+      "id": "sito-vetrina",
+      "nome": {
+        "it": "Sito vetrina",
+        "en": "Showcase website"
+      },
+      "descrizione": {
+        "it": "Da una a quattro pagine, veloce sul telefono, con HTTPS, contatti e informativa privacy.",
+        "en": "One to four pages, fast on phones, with HTTPS, contacts and privacy notice."
+      },
+      "prezzo": null
+    },
+    {
+      "id": "correzione-sito",
+      "nome": {
+        "it": "Correzione di un sito esistente",
+        "en": "Fixes to an existing site"
+      },
+      "descrizione": {
+        "it": "Layout su telefono, velocità, link rotti, SEO di base: misuro prima e dopo.",
+        "en": "Mobile layout, speed, broken links, basic SEO: measured before and after."
+      },
+      "prezzo": null
+    },
+    {
+      "id": "script-automazione",
+      "nome": {
+        "it": "Script e piccole automazioni",
+        "en": "Scripts and small automations"
+      },
+      "descrizione": {
+        "it": "Python, fogli Google, promemoria, elaborazione di file, con prove sul tuo caso.",
+        "en": "Python, Google Sheets, reminders, file processing, tested on your case."
+      },
+      "prezzo": null
+    },
+    {
+      "id": "scheda-google",
+      "nome": {
+        "it": "Scheda Google in ordine",
+        "en": "Google Business Profile in order"
+      },
+      "descrizione": {
+        "it": "Orari, foto, categorie e link sistemati e coerenti con il sito.",
+        "en": "Hours, photos, categories and links fixed and consistent with your site."
+      },
+      "prezzo": null
+    },
+    {
+      "id": "gestionale",
+      "nome": {
+        "it": "Gestionale su misura",
+        "en": "Custom management software"
+      },
+      "descrizione": {
+        "it": "Magazzino, ordini e ricambi in un programma web leggero, usabile da computer e da telefono.",
+        "en": "Stock, orders and spare parts in a light web app, usable from computer and phone."
+      },
+      "prezzo": null
+    },
+    {
+      "id": "assistente-ai",
+      "nome": {
+        "it": "Assistente AI per messaggi e telefonate",
+        "en": "AI assistant for messages and calls"
+      },
+      "descrizione": {
+        "it": "Un assistente automatico, sempre dichiarato come tale, con passaggio a una persona in qualsiasi momento.",
+        "en": "An automatic assistant, always declared as such, with a handover to a person at any moment."
+      },
+      "prezzo": null
+    }
+  ],
+  "settori": [
+    {
+      "id": "officina",
+      "nome": {
+        "it": "Officina e ricambi",
+        "en": "Workshop and parts"
+      },
+      "unita": {
+        "it": "pz",
+        "en": "pcs"
+      },
+      "regola": {
+        "it": "Sotto la scorta minima: avviso su Telegram e bozza d'ordine al fornitore.",
+        "en": "Below minimum stock: Telegram alert and a draft order to the supplier."
+      },
+      "kpi": [
+        {
+          "v": "14",
+          "l": {
+            "it": "ordini aperti",
+            "en": "open orders"
+          }
+        },
+        {
+          "v": "6",
+          "l": {
+            "it": "pronti al ritiro",
+            "en": "ready for pickup"
+          }
+        }
+      ],
+      "righe": [
+        {
+          "c": "FIL-04E",
+          "n": {
+            "it": "Filtro olio",
+            "en": "Oil filter"
+          },
+          "p": "B-04",
+          "q": 2,
+          "m": 10,
+          "o": 20
+        },
+        {
+          "c": "PAS-118",
+          "n": {
+            "it": "Pastiglie freno anteriori",
+            "en": "Front brake pads"
+          },
+          "p": "A-11",
+          "q": 14,
+          "m": 6,
+          "o": 0
+        },
+        {
+          "c": "CIN-2204",
+          "n": {
+            "it": "Cinghia di distribuzione",
+            "en": "Timing belt"
+          },
+          "p": "C-02",
+          "q": 9,
+          "m": 4,
+          "o": 0
+        },
+        {
+          "c": "CAN-0912",
+          "n": {
+            "it": "Candela d'accensione",
+            "en": "Spark plug"
+          },
+          "p": "B-07",
+          "q": 31,
+          "m": 12,
+          "o": 0
+        }
+      ],
+      "log": [
+        {
+          "h": "08:00",
+          "t": {
+            "it": "Controllo scorte: 1 ordine al fornitore in bozza",
+            "en": "Stock check: 1 supplier order drafted"
+          }
+        },
+        {
+          "h": "11:42",
+          "t": {
+            "it": "Pro-forma 204 creata in PDF",
+            "en": "Pro-forma 204 created as PDF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cantina",
+      "nome": {
+        "it": "Cantina e annate",
+        "en": "Winery and vintages"
+      },
+      "unita": {
+        "it": "bott.",
+        "en": "btl."
+      },
+      "regola": {
+        "it": "Sotto 48 bottiglie: avviso su Telegram. A fine mese: distinta in PDF per il commercialista.",
+        "en": "Below 48 bottles: Telegram alert. At month end: a PDF summary for the accountant."
+      },
+      "kpi": [
+        {
+          "v": "9",
+          "l": {
+            "it": "ordini aperti",
+            "en": "open orders"
+          }
+        },
+        {
+          "v": "4",
+          "l": {
+            "it": "spedizioni pronte",
+            "en": "shipments ready"
+          }
+        }
+      ],
+      "righe": [
+        {
+          "c": "CHI-21-RIS",
+          "n": {
+            "it": "Chianti Riserva 2021",
+            "en": "Chianti Riserva 2021"
+          },
+          "p": "Cella 2",
+          "q": 36,
+          "m": 48,
+          "o": 120
+        },
+        {
+          "c": "CHI-22-CLA",
+          "n": {
+            "it": "Chianti Classico 2022",
+            "en": "Chianti Classico 2022"
+          },
+          "p": "Cella 1",
+          "q": 210,
+          "m": 60,
+          "o": 0
+        },
+        {
+          "c": "VSA-19",
+          "n": {
+            "it": "Vin Santo 2019",
+            "en": "Vin Santo 2019"
+          },
+          "p": "Cella 3",
+          "q": 58,
+          "m": 24,
+          "o": 0
+        },
+        {
+          "c": "OLI-23-EV",
+          "n": {
+            "it": "Olio nuovo 0,5 l",
+            "en": "New oil 0.5 l"
+          },
+          "p": "Magazzino",
+          "q": 95,
+          "m": 40,
+          "o": 0
+        }
+      ],
+      "log": [
+        {
+          "h": "07:30",
+          "t": {
+            "it": "Giacenze aggiornate dopo la spedizione di ieri",
+            "en": "Stock updated after yesterday's shipment"
+          }
+        },
+        {
+          "h": "10:15",
+          "t": {
+            "it": "DDT 87 generato per il corriere",
+            "en": "Delivery note 87 generated for the courier"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bottega",
+      "nome": {
+        "it": "Bottega e materie prime",
+        "en": "Workshop and raw materials"
+      },
+      "unita": {
+        "it": "kg",
+        "en": "kg"
+      },
+      "regola": {
+        "it": "Quando la materia prima scende sotto il minimo: email al fornitore già scritta, da approvare.",
+        "en": "When a raw material drops below the minimum: a ready-written email to the supplier, for your approval."
+      },
+      "kpi": [
+        {
+          "v": "7",
+          "l": {
+            "it": "lavorazioni in corso",
+            "en": "jobs in progress"
+          }
+        },
+        {
+          "v": "3",
+          "l": {
+            "it": "da consegnare",
+            "en": "to deliver"
+          }
+        }
+      ],
+      "righe": [
+        {
+          "c": "ARG-500",
+          "n": {
+            "it": "Argilla da modellare",
+            "en": "Modelling clay"
+          },
+          "p": "Scaf. 3",
+          "q": 40,
+          "m": 120,
+          "o": 200
+        },
+        {
+          "c": "SMA-ROS",
+          "n": {
+            "it": "Smalto rosso",
+            "en": "Red glaze"
+          },
+          "p": "Scaf. 1",
+          "q": 12,
+          "m": 5,
+          "o": 0
+        },
+        {
+          "c": "SMA-BIA",
+          "n": {
+            "it": "Smalto bianco",
+            "en": "White glaze"
+          },
+          "p": "Scaf. 1",
+          "q": 18,
+          "m": 5,
+          "o": 0
+        },
+        {
+          "c": "COT-LAS",
+          "n": {
+            "it": "Lastre in cotto",
+            "en": "Terracotta tiles"
+          },
+          "p": "Retro",
+          "q": 64,
+          "m": 30,
+          "o": 0
+        }
+      ],
+      "log": [
+        {
+          "h": "08:10",
+          "t": {
+            "it": "Controllo scorte: 1 richiesta al fornitore pronta",
+            "en": "Stock check: 1 supplier request ready"
+          }
+        },
+        {
+          "h": "16:05",
+          "t": {
+            "it": "Riepilogo lavorazioni inviato a fine giornata",
+            "en": "End-of-day jobs summary sent"
+          }
+        }
+      ]
+    }
+  ]
+}

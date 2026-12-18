@@ -1,0 +1,120 @@
+---
+import { TESTI } from "./testi.mjs";
+import { leggiIstantaneaBuild } from "./istantanea-build.mjs";
+import { formattaPercentuale, tuttiSconosciuti } from "./vivo.mjs";
+
+const { lingua, macchine, tagTitolo = "h3", tagSottotitolo = "h4" } = Astro.props;
+const TagTitolo = tagTitolo;
+const t = TESTI[lingua];
+const ti = t.infrastruttura;
+const ist = leggiIstantaneaBuild();
+const ignoto = ist ? tuttiSconosciuti(ist.stato) : false;
+const TagSotto = tagSottotitolo;
+---
+
+<div class="infrastruttura-layout">
+  <div class="infra-blocco">
+    <div class="infra-blocco-testa">
+      <p class="sezione-occhietto" data-area-occhietto="infrastruttura">{ti.topologia}</p>
+      <p class="infra-nota-privacy">{ti.notaPrivacy}</p>
+    </div>
+
+    <div class="nodi-mappa">
+      <svg class="nodi-filamenti-svg" viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true">
+        <path class="filamento-rete" d="M 140 50 Q 300 20 460 50" />
+        <path class="filamento-rete" d="M 140 50 Q 170 115 140 135" />
+        <path class="filamento-rete" d="M 460 50 Q 430 115 460 135" />
+        <path class="filamento-rete" d="M 140 135 Q 300 165 460 135" />
+        <path class="filamento-rete" d="M 140 50 Q 300 95 460 135" />
+      </svg>
+
+      <ul class="nodi-costellazione">
+        {macchine.map((m) => (
+          <li class="nodo-macchina" data-macchina-id={m.id}>
+            <span class="nodo-nucleo" aria-hidden="true"></span>
+            <div class="nodo-testo">
+              <span class="nodo-nome">{m.nome[lingua]}</span>
+              {m.classe && <span class="nodo-classe">{m.classe[lingua]}</span>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <section
+    class="vivo-riquadro"
+    data-vivo-contenitore
+    data-vivo-stato={ist ? "istantanea" : "statico"}
+    data-vivo-endpoint="/api/v1/vivo.json"
+    data-vivo-sottotitolo={tagSottotitolo}
+    data-lingua={lingua}
+    aria-live="polite"
+    aria-labelledby={`vivo-titolo-${lingua}`}
+  >
+    <div class="vivo-testa">
+      <TagTitolo id={`vivo-titolo-${lingua}`} class="vivo-titolo">{ti.datiViviTitolo}</TagTitolo>
+      <span class="vivo-stato-pillola" data-vivo-indicatore>
+        <span class="vivo-stato-punto" aria-hidden="true"></span>
+        <span class="vivo-label-statico">{ti.statoStaticoTitolo}</span>
+        <span class="vivo-label-istantanea">{ti.istantanea}</span>
+        <span class="vivo-label-sconosciuto">{ti.stati.sconosciuto}</span>
+        <span class="vivo-label-caricamento">{ti.caricamentoTesto}</span>
+        <span class="vivo-label-errore">{ti.erroreTitolo}</span>
+      </span>
+    </div>
+
+    <div class="vivo-stato-statico">
+      <p>{ti.statoStaticoTesto}</p>
+    </div>
+
+    <div class="vivo-stato-caricamento" aria-hidden="true">
+      <span class="vivo-scheletro vivo-scheletro-largo"></span>
+      <span class="vivo-scheletro vivo-scheletro-medio"></span>
+      <span class="vivo-scheletro vivo-scheletro-stretto"></span>
+    </div>
+
+    <div class="vivo-stato-errore">
+      <p>{ti.erroreTesto}</p>
+      <button type="button" class="pillola-comando" data-vivo-riprova>{ti.riprova}</button>
+    </div>
+
+    <div class="vivo-dinamico" data-vivo-dinamico>
+      {ist && (
+        <div class="vivo-contenuto" data-vivo-istantanea>
+          <div class="vivo-meta">
+            <span class="vivo-meta-voce">
+              {ti.aggiornatoIl}: <time class="vivo-eta" datetime={ist.stato.generato_il} data-eta>{ist.stato.generato_il.slice(0, 10)}</time>
+            </span>
+          </div>
+          {ignoto ? (
+            <div class="vivo-sconosciuto">
+              <TagSotto class="vivo-sottotitolo">{ti.sconosciutoTitolo}</TagSotto>
+              <p>{ti.sconosciutoTesto}</p>
+            </div>
+          ) : (
+            <ul class="vivo-gruppi">
+              {ist.stato.gruppi.map((g) => (
+                <li class="vivo-gruppo" data-stato-gruppo={g.stato}>
+                  <div class="vivo-gruppo-testa">
+                    <div class="vivo-gruppo-titolo">
+                      <strong class="vivo-gruppo-nome">{g.nome[lingua] ?? g.nome.en}</strong>
+                      {g.su !== null && <span class="vivo-gruppo-conteggio">{`${g.su}/${g.totale} ${ti.nodiSu}`}</span>}
+                    </div>
+                    <span class="vivo-badge" data-stato={g.stato}>{ti.stati[g.stato] ?? g.stato}</span>
+                  </div>
+                  <dl class="vivo-disponibilita">
+                    {[["g7", ti.giorni7], ["g30", ti.giorni30], ["g90", ti.giorni90]].map(([k, label]) => (
+                      <div class="vivo-disp-voce"><dt>{label}</dt><dd>{formattaPercentuale(g.disponibilita[k])}</dd></div>
+                    ))}
+                  </dl>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p class="vivo-nota-istantanea">{ti.istantaneaNota}</p>
+        </div>
+      )}
+    </div>
+  </section>
+</div>

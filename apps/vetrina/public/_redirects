@@ -1,0 +1,14 @@
+# Vecchi indirizzi del sito dei servizi (P-03): ora vivono su servizi.metisnet.dev (D1, P-04). Il primo che combacia vince.
+# `/` e `/en/` NON si reindirizzano: sono la vetrina. Destinazioni da confermare con le pagine di P-04.
+/a-distanza https://servizi.metisnet.dev/it/a-distanza/ 301
+/a-distanza/ https://servizi.metisnet.dev/it/a-distanza/ 301
+/temi https://servizi.metisnet.dev/it/temi/ 301
+/temi/ https://servizi.metisnet.dev/it/temi/ 301
+/privacy https://servizi.metisnet.dev/it/privacy/ 301
+/privacy/ https://servizi.metisnet.dev/it/privacy/ 301
+/en/remote https://servizi.metisnet.dev/en/remote/ 301
+/en/remote/ https://servizi.metisnet.dev/en/remote/ 301
+/en/themes https://servizi.metisnet.dev/en/themes/ 301
+/en/themes/ https://servizi.metisnet.dev/en/themes/ 301
+/en/privacy https://servizi.metisnet.dev/en/privacy/ 301
+/en/privacy/ https://servizi.metisnet.dev/en/privacy/ 301

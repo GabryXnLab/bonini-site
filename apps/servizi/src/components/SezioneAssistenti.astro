@@ -1,0 +1,136 @@
+---
+import Icona from "./Icona.astro";
+import { percorso, t } from "../lib/dati.mjs";
+
+interface Props {
+  lingua: "it" | "en";
+}
+
+const { lingua } = Astro.props;
+const h = t(lingua).home.ai;
+const s = h.sim;
+const home = percorso(lingua, "home");
+---
+
+<section class="sezione" id="assistenti" aria-labelledby="t-ai">
+  <div class="contenitore">
+    <header class="testa-sezione">
+      <p class="etichetta-sezione">{h.sopra}</p>
+      <h2 id="t-ai" class="titolo-sezione">{h.titolo}</h2>
+      <p class="lead">{h.intro}</p>
+    </header>
+
+    <div class="canali-griglia">
+      <article class="canale-blocco">
+        <header class="canale-testa">
+          <span class="canale-icona"><Icona nome="chat" /></span>
+          <div>
+            <h3>{h.canali[0].t}</h3>
+            <p class="canale-sotto">{h.canali[0].s}</p>
+          </div>
+        </header>
+        <p class="tenue">{h.canali[0].d}</p>
+
+        <div class="sim-box" data-chat>
+          <div class="banco-testa">
+            <p class="banco-titolo">{s.titolo}</p>
+            <p class="banco-nota">{s.nota}</p>
+          </div>
+          <div class="settori-bar" role="group" aria-label={s.titolo}>
+            <button type="button" class="settore-btn" data-stato="a" aria-pressed="true">{s.a}</button>
+            <button type="button" class="settore-btn" data-stato="b" aria-pressed="false">{s.b}</button>
+          </div>
+
+          <div class="sim-chat-corpo" aria-live="polite">
+            <div class="stato-chat stato-a">
+              <p class="bolla-msg">
+                <small>{s.etichettaCliente}</small>
+                <span>{s.cliente}</span>
+              </p>
+              <p class="bolla-msg ai">
+                <small><Icona nome="chat" /><span>{s.etichettaAi}</span></small>
+                <span>{s.ai1}</span>
+              </p>
+            </div>
+
+            <div class="stato-chat stato-b" hidden>
+              <p class="bolla-msg">
+                <small>{s.etichettaCliente}</small>
+                <span>{s.cliente2}</span>
+              </p>
+              <p class="bolla-msg ai">
+                <small><Icona nome="chat" /><span>{s.etichettaAi}</span></small>
+                <span>{s.ai2}</span>
+              </p>
+              <div class="scheda-titolare">
+                <strong>{s.scheda}</strong>
+                <p>{s.scheda1}</p>
+                <p>{s.scheda2}</p>
+                <span class="scheda-titolare-btn">
+                  <Icona nome="telefono" />
+                  <span>{s.richiama}</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="canale-blocco">
+        <header class="canale-testa">
+          <span class="canale-icona"><Icona nome="telefono" /></span>
+          <div>
+            <h3>{h.canali[1].t}</h3>
+            <p class="canale-sotto">{h.canali[1].s}</p>
+          </div>
+        </header>
+        <p class="tenue">{h.canali[1].d}</p>
+
+        <div class="sim-box">
+          <div class="banco-testa">
+            <p class="banco-titolo">{h.voce.titolo}</p>
+            <p class="banco-nota">{h.voce.nota}</p>
+          </div>
+
+          <ol class="passi-voce">
+            {h.voce.passi.map((p) => (
+              <li>
+                <time class="tecnico">{p.o}</time>
+                <span>{p.t}</span>
+              </li>
+            ))}
+          </ol>
+
+          <div class="umano-box">
+            <span class="umano-badge">
+              <Icona nome="persona" />
+              <span>{h.voce.umano}</span>
+            </span>
+            <p class="tenue">{h.voce.umanoNota}</p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <aside class="banda-scura" aria-labelledby="t-patto-ai">
+      <h3 id="t-patto-ai">{h.patto.titolo}</h3>
+      <ol class="banda-scura-lista">
+        {h.patto.voci.map((v, i) => (
+          <li>
+            <span class="banda-scura-num tecnico">0{i + 1}</span>
+            <h4>{v.t}</h4>
+            <p>{v.d}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div class="banda-scura-piede">
+        <p class="banda-scura-prezzo">
+          <strong>{h.patto.prezzo}</strong>
+          <span>{h.patto.prezzoNota}</span>
+        </p>
+        <a class="pulsante" href={`${home}?servizio=ai#contatti`}>{h.patto.cta} →</a>
+      </div>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,165 @@
+---
+import Icona from "./Icona.astro";
+import { dati, percorso, t } from "../lib/dati.mjs";
+
+interface Props {
+  lingua: "it" | "en";
+  pagina?: "home" | "a-distanza" | "temi" | "moduli" | "privacy";
+}
+
+const { lingua, pagina = "home" } = Astro.props;
+const x = t(lingua);
+const altraLingua = lingua === "it" ? "en" : "it";
+const home = percorso(lingua, "home");
+
+const voci = [
+  { href: `${home}#siti`, testo: x.menu.siti, sub: x.menu.sub.siti, attivo: false },
+  { href: `${home}#gestionali`, testo: x.menu.gestionali, sub: x.menu.sub.gestionali, attivo: false },
+  { href: `${home}#assistenti`, testo: x.menu.ai, sub: x.menu.sub.ai, attivo: false },
+  { href: percorso(lingua, "temi"), testo: x.menu.temi, sub: x.menu.sub.siti, attivo: pagina === "temi" },
+  { href: percorso(lingua, "moduli"), testo: x.menu.moduli, sub: x.menu.sub.moduli, attivo: pagina === "moduli" },
+  { href: percorso(lingua, "a-distanza"), testo: x.menu.aDistanza, sub: x.menu.sub.aDistanza, attivo: pagina === "a-distanza" },
+];
+---
+
+<header class="testata">
+  <div class="contenitore testata-in">
+    <a class="marchio" href={home}>
+      <span class="marchio-segno" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M3 18v-5a9 9 0 0 1 18 0v5" stroke="var(--accento)" />
+          <path d="M7.5 18v-3a4.5 4.5 0 0 1 9 0v3" stroke="var(--secondario)" />
+          <line x1="2" y1="19.5" x2="22" y2="19.5" />
+        </svg>
+      </span>
+      <span class="marchio-testo">
+        <span class="marchio-nome">{dati.attivita.titolare}</span>
+        <span class="marchio-zona">{dati.attivita.indirizzo.citta} · Val di Sieve</span>
+      </span>
+    </a>
+
+    <nav class="nav-desktop" aria-label={x.menu.principale}>
+      {voci.map((v) => (
+        <a
+          class="nav-link"
+          href={v.href}
+          aria-current={v.attivo ? "page" : undefined}
+        >
+          {v.testo}
+        </a>
+      ))}
+    </nav>
+
+    <div class="testata-azioni">
+      <a
+        class="btn-lingua"
+        href={percorso(altraLingua, pagina)}
+        hreflang={altraLingua}
+        lang={altraLingua}
+      >
+        {x.lingua}
+      </a>
+
+      <button
+        type="button"
+        class="btn-icona"
+        data-toggle-tema
+        aria-label={x.menu.tema}
+        aria-pressed="false"
+      >
+        <span class="ico-sole"><Icona nome="sole" /></span>
+        <span class="ico-luna"><Icona nome="luna" /></span>
+      </button>
+
+      <a class="pulsante btn-preventivo-nav" href={`${home}#contatti`}>
+        {x.menu.contatti}
+      </a>
+
+      <button
+        type="button"
+        class="btn-icona btn-menu-mobile"
+        data-toggle-menu
+        aria-expanded="false"
+        aria-controls="drawer-mobile"
+        aria-label={x.menu.menu}
+        data-label-apri={x.menu.menu}
+        data-label-chiudi={x.menu.chiudi}
+      >
+        <Icona nome="menu" />
+      </button>
+    </div>
+  </div>
+
+  <div id="drawer-mobile" class="drawer-mobile" hidden>
+    <nav aria-label={`${x.menu.principale} (mobile)`}>
+      <ul class="drawer-lista">
+        {voci.map((v) => (
+          <li>
+            <a
+              class="drawer-link"
+              href={v.href}
+              aria-current={v.attivo ? "page" : undefined}
+            >
+              <span>{v.testo}</span>
+              <span class="drawer-sub">{v.sub}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="pulsante drawer-cta" href={`${home}#contatti`}>
+        {x.menu.preventivo}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  :global([data-tema="scuro"]) .ico-luna,
+  :global(:root:not([data-tema="scuro"])) .ico-sole {
+    display: none;
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const radice = document.documentElement;
+    const btnTema = document.querySelector("[data-toggle-tema]");
+    if (btnTema) {
+      const aggiornaTema = (scuro) => {
+        btnTema.setAttribute("aria-pressed", String(scuro));
+      };
+      aggiornaTema(radice.getAttribute("data-tema") === "scuro");
+      btnTema.addEventListener("click", () => {
+        const scuro = radice.getAttribute("data-tema") !== "scuro";
+        radice.setAttribute("data-tema", scuro ? "scuro" : "chiaro");
+        try {
+          localStorage.setItem("servizi-tema", scuro ? "scuro" : "chiaro");
+        } catch {}
+        aggiornaTema(scuro);
+      });
+    }
+
+    const btnMenu = document.querySelector("[data-toggle-menu]");
+    const drawer = document.getElementById("drawer-mobile");
+    if (btnMenu && drawer) {
+      const imposta = (aperto) => {
+        drawer.hidden = !aperto;
+        btnMenu.setAttribute("aria-expanded", String(aperto));
+        btnMenu.setAttribute(
+          "aria-label",
+          aperto ? btnMenu.dataset.labelChiudi : btnMenu.dataset.labelApri,
+        );
+      };
+      btnMenu.addEventListener("click", () => imposta(drawer.hidden));
+      drawer.addEventListener("click", (e) => {
+        if (e.target && e.target.closest("a")) imposta(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !drawer.hidden) {
+          imposta(false);
+          btnMenu.focus();
+        }
+      });
+    }
+  })();
+</script>

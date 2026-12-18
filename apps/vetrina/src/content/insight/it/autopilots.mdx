@@ -1,0 +1,44 @@
+---
+lingua: it
+ordine: 2
+titolo: "Autopiloti: il lavoro che prosegue senza nessuno davanti"
+dettaglio: "Riassunto in italiano. I lavori lunghi girano come catena di sessioni senza persone: tutto ciò che serve per riprendere sta in file su disco, e ci si ferma solo per una decisione che spetta a una persona."
+punti:
+  - "Una cartella di handoff tiene l'obiettivo, le voci con il comando che prova ciascuna, e un file dei prossimi passi che comincia con una riga di stato."
+  - "Ogni sessione riparte da quei file, lavora voce per voce, verifica, fa il commit e riscrive i prossimi passi."
+  - "La riga di stato è una di tre parole: continua, fatto, decisione. Solo decisione chiama una persona, con la domanda già scritta."
+  - "Un processo pianificato fa ripartire gli handoff rimasti su continua: un guasto o un limite di tempo costano minuti, non un giorno."
+riassunto: true
+esposizione: verificata 2026-12-15
+fonti:
+  - testo: "turncost — skill handoff e decisions"
+    url: "https://github.com/GabryXnLab/turncost"
+diagramma:
+  tipo: flusso
+  etichetta: "Un handoff · molte sessioni"
+  passi:
+    - titolo: "Handoff su disco"
+      meta: "obiettivo · voci · prossimi passi"
+      nota: "Ogni voce porta il comando che la prova"
+    - titolo: "Sessione senza persone"
+      meta: "riprendi · lavora · verifica · commit"
+      nota: "Subagenti in background, nessuna attesa attiva"
+    - titolo: "Riga di stato"
+      meta: "continua · fatto · decisione"
+      nota: "Si chiede a una persona solo una scelta vera"
+---
+
+Il piano si scrive prima del lavoro, in una cartella che una sessione nuova legge da zero: obiettivo e vincoli, le
+voci con il loro comando di prova, i prossimi passi e una mappa dei file per la voce successiva. Una voce passa solo
+dopo aver rilanciato la sua prova.
+
+Ogni sessione ha un tempo fisso: delega ricerche e build lunghe a subagenti in background, ne aspetta le notifiche
+e chiude in ordine (verifica verde, commit, push, prossimi passi riscritti). Una scelta che spetta al proprietario
+si annota e si salta; se blocca tutto, lo stato diventa «decisione» e la domanda arriva come messaggio, con le
+opzioni e quella consigliata. Un processo pianificato riprende gli handoff fermi su «continua»; a fase finita una
+sessione scrive l'handoff della fase successiva.
+
+Non decide al posto di una persona: ciò che esce verso un cliente, i pagamenti, le cancellazioni e i servizi
+condivisi aspettano un sì esplicito.
+
+La pagina intera è in inglese.

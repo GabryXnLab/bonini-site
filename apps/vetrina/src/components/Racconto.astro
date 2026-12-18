@@ -1,0 +1,72 @@
+---
+// Le ancore DOM del racconto 3D (storia/storyboard.json): lumi della soglia, nomi dei prodotti accanto alle forme del
+// crepuscolo, titolo della medusa, nomi delle macchine nella notte, email e comandi del fondale. Ogni testo è un link o
+// un bottone vero; con la scena seguono le figure (variabili --etichetta-x/y scritte dai moduli di scena), senza scena
+// la home mostra il flusso di Guscio e queste ancore restano nascoste (styles/racconto.css).
+import { datiShell } from "../dati.mjs";
+import storyboard from "../../../../storia/storyboard.json";
+import nomiPubblici from "../../../../contenuti/nomi-pubblici.json";
+import { disponi } from "../scena/crepuscolo/disposizione.mjs";
+import { quotaContatti } from "../scena/fondale/disposizione.mjs";
+import { ALTEZZA_VH } from "../scena/costruite.mjs";
+import { TESTI } from "./testi.mjs";
+import "../styles/racconto.css";
+
+const { lingua } = Astro.props;
+const { cv, prodotti } = datiShell(lingua);
+const t = TESTI[lingua];
+const corsa = ALTEZZA_VH - 100;
+const quota = (g: number) => `${(g * corsa + 50).toFixed(1)}vh`; // progresso globale → centro del viewport
+// i ripieghi dello storyboard («/#area») restano nella lingua della pagina
+const localizza = (apre: string) => (lingua === "it" ? apre.replace(/^\//, "/it/") : apre);
+const tappa = (id: string) => storyboard.tappe.find((x) => x.id === id)!;
+
+const soglia = tappa("soglia");
+const crep = tappa("crepuscolo");
+const nomi = new Map(prodotti.map((p: { id: string; nome: string }) => [p.id, p.nome]));
+const forme = disponi(crep).map((f) => ({
+  ...f, nome: nomi.get(f.id) ?? f.id, quota: quota(crep.scroll[0] + f.fuoco * (crep.scroll[1] - crep.scroll[0])),
+}));
+const medusa = storyboard.tappe.find((x) => x.firma)!;
+const titoloMedusa = cv.progetti[0];
+const quotaTitolo = quota(medusa.scroll[0] + 0.93 * (medusa.scroll[1] - medusa.scroll[0]));
+// notte: i nomi delle macchine (al più 4 parole) sono i bottoni dell'hotspot «infrastruttura», tutti insieme al punto 0,5
+const notte = tappa("notte");
+const hotspotNotte = notte.hotspot[0];
+const quotaNotte = quota(notte.scroll[0] + 0.5 * (notte.scroll[1] - notte.scroll[0]));
+// fondale: l'email e i due comandi, fermi in basso solo dentro la tappa (fondale-3)
+const fondale = tappa("fondale");
+const hotspotFondale = new Map(fondale.hotspot.map((h) => [h.id, h]));
+const contatti = quotaContatti(fondale, corsa);
+---
+<div class="racconto">
+  <nav class="lumi" aria-label={t.sezioniRacconto.aree}>
+    {soglia.hotspot.map((h) => (
+      <a class="etichetta-lume" data-lume={h.id} href={localizza(h.apre)}>{t.aree[h.id as keyof typeof t.aree]}</a>
+    ))}
+  </nav>
+  <section aria-label={t.sezioniRacconto.prodotti}>
+    {forme.map((f) => (
+      <p class="ancora" style={`top: ${f.quota}`}>
+        <button type="button" class="etichetta-forma" data-forma={f.id} data-apre={localizza(f.apre)}>{f.nome}</button>
+      </p>
+    ))}
+  </section>
+  <h2 class="ancora titolo-tappa" style={`top: ${quotaTitolo}`}><a href="#insight" data-apri-area="insight">{titoloMedusa.titolo}</a></h2>
+  <section aria-label={t.sezioniRacconto.infrastruttura}>
+    <p class="ancora" style={`top: ${quotaNotte}`}>
+      {nomiPubblici.macchine.map((m) => (
+        <button type="button" class="etichetta-nodo" data-macchina={m.id} data-apre={localizza(hotspotNotte.apre)}>{m.nome[lingua as "en" | "it"]}</button>
+      ))}
+    </p>
+  </section>
+  <section aria-label={t.sezioniRacconto.contatti} class="contatti" style={`top: ${contatti.top_vh.toFixed(1)}vh`}>
+    <div class="contatti-riga">
+      <a class="email" href={`mailto:${cv.email}`}>{cv.email}</a>
+      <div class="comandi-fondale">
+        <button type="button" class="pillola" data-fondale data-apre={localizza(hotspotFondale.get("cv")!.apre)}>{t.cv}</button>
+        <button type="button" class="pillola" data-fondale data-risalita data-apre={localizza(hotspotFondale.get("risalita")!.apre)}>{t.risalita}</button>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,151 @@
+---
+import Base from "../layouts/Base.astro";
+import Testata from "./Testata.astro";
+import Piede from "./Piede.astro";
+import { dati, indirizzoUna, t } from "../lib/dati.mjs";
+
+interface Props {
+  lingua: "it" | "en";
+}
+
+const { lingua } = Astro.props;
+const x = t(lingua);
+const a = dati.attivita;
+const it = lingua === "it";
+---
+
+<Base
+  lingua={lingua}
+  pagina="privacy"
+  titolo={`${x.privacy.titolo} — ${a.nome}`}
+  descrizione={x.privacy.titolo2}
+>
+  <Testata lingua={lingua} pagina="privacy" />
+
+  <main id="contenuto">
+    <header class="pagina-testa">
+      <div class="contenitore pagina-testa-in">
+        <p class="etichetta-sezione">
+          <span class="punto-vivo" aria-hidden="true"></span>
+          <span>{x.privacy.link}</span>
+        </p>
+        <h1>{x.privacy.titolo}</h1>
+        <p class="lead">{x.piede.misure}</p>
+      </div>
+    </header>
+
+    <section class="sezione">
+      <div class="contenitore privacy-corpo">
+        <section class="privacy-sintesi" aria-label={x.privacy.sintesiTitolo}>
+          <h2 class="sr-only">{x.privacy.sintesiTitolo}</h2>
+          <dl>
+            {x.privacy.sintesi.map(([k, v]) => (
+              <div>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <div class="testo-legale">
+          {it ? (
+            <>
+              <p>
+                <strong>Titolare del trattamento:</strong> {a.titolare}, {indirizzoUna},{" "}
+                <a href={`mailto:${a.email}`}>{a.email}</a>.
+              </p>
+
+              <h2>Navigazione</h2>
+              <p>
+                Questo sito non usa cookie, né di analisi né di profilazione, e non carica contenuti da
+                servizi esterni: per questo non c'è un banner. Se usi l'interruttore del tema chiaro o scuro,
+                la scelta è salvata solo nel tuo browser (localStorage) e non viene inviata a nessuno. Il
+                fornitore dell'hosting registra i dati tecnici di ogni richiesta (ad esempio l'indirizzo IP)
+                per far funzionare e proteggere il servizio.
+              </p>
+
+              <h2>Modulo di contatto</h2>
+              <p>
+                Se scrivi dal modulo, usiamo nome, email e messaggio solo per risponderti: base giuridica, le
+                misure precontrattuali richieste da te (art. 6.1.b GDPR). Il modulo non conserva i dati: li
+                inoltra alla nostra casella email, dove restano il tempo necessario a seguire la richiesta.
+                Quando tocchi il modulo si carica Turnstile di Cloudflare, che verifica che tu non sia un
+                programma automatico e tratta dati tecnici del browser (legittimo interesse alla sicurezza,
+                art. 6.1.f).
+              </p>
+
+              <h2>Fornitori</h2>
+              <ul>
+                {dati.fornitori.map((f) => (
+                  <li>
+                    <strong>{f.nome}</strong>: {f.it}.
+                  </li>
+                ))}
+              </ul>
+              <p>
+                Alcuni fornitori possono trattare dati fuori dall'Unione europea, con le garanzie previste dal
+                GDPR (Data Privacy Framework o clausole contrattuali standard).
+              </p>
+
+              <h2>I tuoi diritti</h2>
+              <p>
+                Puoi chiedere accesso, rettifica, cancellazione, limitazione, opposizione e portabilità
+                scrivendo a <a href={`mailto:${a.email}`}>{a.email}</a>. Hai diritto di reclamo al Garante
+                per la protezione dei dati personali ({" "}
+                <a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>).
+              </p>
+            </>
+          ) : (
+            <>
+              <p>
+                <strong>Data controller:</strong> {a.titolare}, {indirizzoUna}, Italy,{" "}
+                <a href={`mailto:${a.email}`}>{a.email}</a>.
+              </p>
+
+              <h2>Browsing</h2>
+              <p>
+                This site uses no cookies, neither analytics nor profiling, and loads nothing from external
+                services, so there is no cookie banner. If you use the light or dark theme switch, your choice
+                is saved only in your browser (localStorage) and is sent to nobody. The hosting provider logs
+                technical data of each request (for example the IP address) to run and protect the service.
+              </p>
+
+              <h2>Contact form</h2>
+              <p>
+                If you write through the form, we use your name, email and message only to reply: legal
+                basis, pre-contractual steps requested by you (Art. 6.1.b GDPR). The form does not store the
+                data: it forwards it to our mailbox, where it stays as long as needed to follow up. When you
+                touch the form, Cloudflare Turnstile loads to check you are not an automated program and
+                processes technical browser data (legitimate interest in security, Art. 6.1.f).
+              </p>
+
+              <h2>Providers</h2>
+              <ul>
+                {dati.fornitori.map((f) => (
+                  <li>
+                    <strong>{f.nome}</strong>: {f.en}.
+                  </li>
+                ))}
+              </ul>
+              <p>
+                Some providers may process data outside the European Union, with the safeguards required by
+                the GDPR (Data Privacy Framework or standard contractual clauses).
+              </p>
+
+              <h2>Your rights</h2>
+              <p>
+                You may ask for access, rectification, erasure, restriction, objection and portability by
+                writing to <a href={`mailto:${a.email}`}>{a.email}</a>. You may lodge a complaint with the
+                Italian data protection authority ({" "}
+                <a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>).
+              </p>
+            </>
+          )}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Piede lingua={lingua} />
+</Base>

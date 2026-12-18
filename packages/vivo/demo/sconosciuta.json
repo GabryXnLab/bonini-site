@@ -1,0 +1,98 @@
+{
+  "stato": {
+    "v": 1,
+    "generato_il": "2026-12-13T10:15:00Z",
+    "ritardo_min": 15,
+    "gruppi": [
+      {
+        "id": "servizi-web",
+        "nome": {
+          "en": "Web services",
+          "it": "Servizi web"
+        },
+        "stato": "sconosciuto",
+        "su": null,
+        "totale": 4,
+        "disponibilita": {
+          "g7": null,
+          "g30": null,
+          "g90": null
+        },
+        "giorni90": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+      },
+      {
+        "id": "posta",
+        "nome": {
+          "en": "Mail",
+          "it": "Posta"
+        },
+        "stato": "sconosciuto",
+        "su": null,
+        "totale": 2,
+        "disponibilita": {
+          "g7": null,
+          "g30": null,
+          "g90": null
+        },
+        "giorni90": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+      }
+    ],
+    "incidenti": []
+  },
+  "lento": {
+    "v": 1,
+    "generato_il": "2026-12-13T10:15:00Z",
+    "attivita": {
+      "settimane": []
+    },
+    "prodotti": [
+      {
+        "id": "kagami",
+        "repo": "GabryXnLab/kagami",
+        "descrizione": "Strumento di esempio per la demo.",
+        "linguaggio": "Rust",
+        "in_vetrina": true,
+        "ultimo_rilascio": {
+          "tag": "v1.2.0",
+          "data": "2026-11-20"
+        },
+        "aggiornato_il": "2026-12-12",
+        "stelle": 42,
+        "ci": {
+          "esito_30g": "ok"
+        },
+        "misure": [
+          {
+            "id": "kagami",
+            "valore": null,
+            "unita": "test",
+            "fonte": "https://github.com/GabryXnLab/kagami",
+            "misurato_il": "2026-12-12",
+            "esito": "non_misurato"
+          }
+        ]
+      },
+      {
+        "id": "build-kit",
+        "repo": "GabryXnLab/build-kit",
+        "descrizione": "Libreria di esempio senza rilasci.",
+        "linguaggio": null,
+        "in_vetrina": false,
+        "ultimo_rilascio": null,
+        "aggiornato_il": "2026-12-12",
+        "stelle": null,
+        "ci": null,
+        "misure": []
+      }
+    ],
+    "ora": [
+      {
+        "data": "2026-12-10",
+        "testo": {
+          "en": "Working on the first public release.",
+          "it": "Lavoro alla prima uscita pubblica."
+        }
+      }
+    ]
+  }
+}

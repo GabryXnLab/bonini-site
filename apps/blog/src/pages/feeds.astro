@@ -1,0 +1,68 @@
+---
+import Base from "../layouts/Base.astro";
+import "../styles/schermate.css";
+import { SITO } from "../lib/sito.mjs";
+import { urlAssoluto } from "../lib/posts.mjs";
+
+const rssUrl = urlAssoluto("/rss.xml", SITO);
+const jsonUrl = urlAssoluto("/feed.json", SITO);
+---
+<Base
+  titolo="Feeds & Subscription"
+  descrizione="Subscribe to Gabriele Bonini's engineering blog using RSS 2.0 or JSON Feed 1.1. Static, full metadata, zero tracking."
+  canonical={urlAssoluto("/feeds/", SITO)}
+>
+  <div class="contenitore contenitore-indice">
+    <header class="tavolo-feed-apertura">
+      <p class="occhietto">Syndication desk</p>
+      <h1 class="tavolo-feed-titolo">Subscribe without an inbox</h1>
+      <p class="tavolo-feed-intro">
+        Every published dispatch is syndicated in both RSS 2.0 and JSON Feed 1.1. Paste either URL into your feed
+        reader — NetNewsWire, Miniflux, Feedbin, Thunderbird, or a custom script.
+      </p>
+    </header>
+
+    <section class="tavolo-feed-corsie" aria-label="Feed endpoints">
+      <div class="corsia-feed">
+        <p class="occhietto">XML · RSS 2.0</p>
+        <h2>RSS Feed</h2>
+        <p>
+          Standard RSS 2.0 with Atom self-link, canonical GUIDs, publication dates, topic categories, and optional
+          discussion links. Works in every feed reader.
+        </p>
+        <p class="feed-endpoint"><code>{rssUrl}</code></p>
+        <div class="corsia-feed-azioni">
+          <a class="pillola-azione" href="/rss.xml">Open rss.xml →</a>
+        </div>
+      </div>
+
+      <div class="corsia-feed corsia-feed-json">
+        <p class="occhietto occhietto-viola">JSON · Feed 1.1</p>
+        <h2>JSON Feed</h2>
+        <p>
+          Machine-friendly JSON Feed 1.1 with ISO-8601 dates, update timestamps, Open Graph preview images, tags, and
+          optional external discussion URLs.
+        </p>
+        <p class="feed-endpoint"><code>{jsonUrl}</code></p>
+        <div class="corsia-feed-azioni">
+          <a class="pillola-azione" href="/feed.json">Open feed.json →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="tavolo-feed-nota" aria-labelledby="feed-policy-heading">
+      <h2 id="feed-policy-heading">What to expect</h2>
+      <dl>
+        <dt>Auto-discovery</dt>
+        <dd>
+          Pointing any reader at <code>{urlAssoluto("/", SITO)}</code> automatically advertises both feeds via{" "}
+          <code>&lt;link rel="alternate"&gt;</code>.
+        </dd>
+        <dt>No tracking</dt>
+        <dd>No tracking pixels, redirect wrappers, or analytics parameters are added to feed URLs.</dd>
+        <dt>Draft isolation</dt>
+        <dd>Work-in-progress drafts never enter the production build or either syndication feed.</dd>
+      </dl>
+    </section>
+  </div>
+</Base>

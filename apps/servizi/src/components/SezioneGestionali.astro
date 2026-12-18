@@ -1,0 +1,178 @@
+---
+import Icona from "./Icona.astro";
+import { dati, percorso, t } from "../lib/dati.mjs";
+
+interface Props {
+  lingua: "it" | "en";
+}
+
+const { lingua } = Astro.props;
+const h = t(lingua).home.gestionali;
+const k = h.mock;
+const home = percorso(lingua, "home");
+const spark = "0,22 10,18 20,20 30,12 40,15 50,9 60,13 70,6 80,10 90,4 100,8 110,3 120,5";
+---
+
+<section class="sezione sezione-superficie" id="gestionali" aria-labelledby="t-gestionali">
+  <div class="contenitore gestionali-griglia">
+    <div>
+      <p class="etichetta-sezione">{h.sopra}</p>
+      <h2 id="t-gestionali" class="titolo-sezione">{h.titolo}</h2>
+      <p class="lead" style="margin-top: 0.75rem;">{h.intro}</p>
+
+      <ul class="blocchi-gest">
+        {h.blocchi.map((b, i) => (
+          <li>
+            <span class="indice-num tecnico">0{i + 1}</span>
+            <div>
+              <h3>{b.t}</h3>
+              <p>{b.d}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="prezzo-fisso-box">
+        <strong>{h.prezzo}</strong>
+        <span>{h.prezzoNota}</span>
+      </div>
+
+      <a class="pulsante" href={`${home}?servizio=gestionale#contatti`}>{h.cta} →</a>
+    </div>
+
+    <div
+      class="mock-gestionale"
+      data-gestionale
+      data-simula={k.simula}
+      data-ripristina={k.ripristina}
+      data-annuncio={k.ordineInviato}
+    >
+      <div class="banco-testa">
+        <p class="banco-titolo">
+          <span class="punto-vivo" aria-hidden="true"></span>
+          <span>{k.titolo}</span>
+        </p>
+        <p class="banco-nota">{k.nota}</p>
+      </div>
+
+      <div class="settori-bar" role="group" aria-label={k.titolo}>
+        {dati.settori.map((s, i) => (
+          <button
+            type="button"
+            class="settore-btn"
+            data-settore={s.id}
+            aria-pressed={i === 0 ? "true" : "false"}
+          >
+            {s.nome[lingua]}
+          </button>
+        ))}
+      </div>
+
+      {dati.settori.map((s, i) => {
+        const sotto = s.righe.filter((r) => r.q < r.m).length;
+        return (
+          <div class="gest-vista" data-vista={s.id} hidden={i !== 0}>
+            <dl class="kpi-striscia">
+              <div class="kpi-cella">
+                <dt>{k.sottoscorta}</dt>
+                <dd class="tecnico">
+                  <span class="prima">{sotto}</span>
+                  <span class="dopo">0</span>
+                </dd>
+              </div>
+              {s.kpi.map((p) => (
+                <div class="kpi-cella">
+                  <dt>{p.l[lingua]}</dt>
+                  <dd class="tecnico">{p.v}</dd>
+                </div>
+              ))}
+              <div class="kpi-cella kpi-spark">
+                <dt>{k.andamento}</dt>
+                <dd>
+                  <svg viewBox="0 0 120 26" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                    <polyline points={spark} />
+                  </svg>
+                </dd>
+              </div>
+            </dl>
+
+            <div class="tab-wrap" tabindex="0" role="region" aria-label={s.nome[lingua]}>
+              <table class="tab-mag">
+                <thead>
+                  <tr>
+                    <th scope="col">{k.col[0]}</th>
+                    <th scope="col">{k.col[1]}</th>
+                    <th scope="col" class="c-pos">{k.col[2]}</th>
+                    <th scope="col">{k.col[3]}</th>
+                    <th scope="col">{k.col[4]}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {s.righe.map((r) => {
+                    const basso = r.q < r.m;
+                    return (
+                      <tr class={basso ? "allarme" : undefined}>
+                        <td class="tecnico">{r.c}</td>
+                        <td>{r.n[lingua]}</td>
+                        <td class="c-pos tecnico">{r.p}</td>
+                        <td class="tecnico">
+                          {basso ? (
+                            <>
+                              <span class="prima">{r.q}</span>
+                              <span class="dopo">{r.q + r.o}</span>
+                            </>
+                          ) : (
+                            r.q
+                          )}{" "}
+                          / {r.m} {s.unita[lingua]}
+                        </td>
+                        <td>
+                          {basso ? (
+                            <>
+                              <span class="badge-stato sotto prima">
+                                <Icona nome="avviso" />
+                                <span>{k.sotto}</span>
+                              </span>
+                              <span class="badge-stato fatto dopo">
+                                <Icona nome="spunta" />
+                                <span>{k.ordinato}</span>
+                              </span>
+                            </>
+                          ) : (
+                            <span class="badge-stato ok">{k.ok}</span>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="regola-log">
+              <p class="regola-testo">
+                <strong>{k.regola}</strong>
+                <span>{s.regola[lingua]}</span>
+              </p>
+              <ol class="registro-log" aria-label={k.registro}>
+                {s.log.map((l) => (
+                  <li>
+                    <time class="tecnico">{l.h}</time>
+                    <span>{l.t[lingua]}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        );
+      })}
+
+      <div class="mock-piede">
+        <button type="button" class="pulsante" data-simula-btn aria-pressed="false">
+          {k.simula}
+        </button>
+      </div>
+      <p class="sr-only" role="status" aria-live="polite" data-annuncio></p>
+    </div>
+  </div>
+</section>

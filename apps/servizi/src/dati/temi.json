@@ -1,0 +1,1292 @@
+{
+ "pagina": {
+  "it": {
+   "titolo": "Temi",
+   "meta": "Otto temi di partenza per il sito della tua attività: provali in versione chiara e scura, su computer e su telefono, poi dimmi quale ti somiglia.",
+   "h1": "Come potrebbe essere il tuo sito",
+   "intro": "Otto punti di partenza, uno per tipo di attività. Sono anteprime vive, costruite con lo stesso codice dei siti veri: cambia aspetto, schermo e tema e dimmi quale ti somiglia. Il tuo sito avrà i tuoi colori, i tuoi testi e le tue foto.",
+   "elenco": "Scegli un tema",
+   "categorie": "Filtra per categoria",
+   "tutti": "Tutti",
+   "aspetto": "Aspetto",
+   "chiaro": "Chiaro",
+   "scuro": "Scuro",
+   "schermo": "Schermo",
+   "desktop": "Computer",
+   "telefono": "Telefono",
+   "apri": "Schermo intero",
+   "chiudi": "Chiudi",
+   "prec": "Tema precedente",
+   "succ": "Tema successivo",
+   "mipiace": "Mi piace questo tema",
+   "mipiaceDialog": "Mi piace questo tema: vai al modulo",
+   "caratteri": "Caratteri",
+   "palette": "Palette",
+   "idealeper": "Ideale per",
+   "contrastoLabel": "Contrasto minimo del testo",
+   "esempio": "Anteprima di esempio: nomi, luoghi e prezzi sono inventati.",
+   "tastiera": "Scorciatoie",
+   "kbdTema": "tema precedente o successivo",
+   "kbdT": "telefono o computer",
+   "kbdS": "chiaro o scuro",
+   "kbdF": "schermo intero",
+   "annuncio": "Tema attivo: {tema}, versione {modo}, vista {schermo}",
+   "breadcrumb": "Home",
+   "vuoto": "Nessun tema in questa categoria.",
+   "categorieNomi": {
+    "ospitalita": "Ospitalità",
+    "bottega": "Botteghe e negozi",
+    "tecnico": "Officine e studi"
+   }
+  },
+  "en": {
+   "titolo": "Themes",
+   "meta": "Eight starting themes for your business website: try them in light and dark, on desktop and phone, then tell me which one feels like you.",
+   "h1": "What your website could look like",
+   "intro": "Eight starting points, one per kind of business. They are live previews, built with the same code as real sites: change the look, the screen and the theme and tell me which one feels like you. Your site will have your own colours, words and photos.",
+   "elenco": "Pick a theme",
+   "categorie": "Filter by category",
+   "tutti": "All",
+   "aspetto": "Look",
+   "chiaro": "Light",
+   "scuro": "Dark",
+   "schermo": "Screen",
+   "desktop": "Desktop",
+   "telefono": "Phone",
+   "apri": "Full screen",
+   "chiudi": "Close",
+   "prec": "Previous theme",
+   "succ": "Next theme",
+   "mipiace": "I like this theme",
+   "mipiaceDialog": "I like this theme: go to the form",
+   "caratteri": "Typefaces",
+   "palette": "Palette",
+   "idealeper": "Best for",
+   "contrastoLabel": "Lowest text contrast",
+   "esempio": "Sample preview: names, places and prices are made up.",
+   "tastiera": "Shortcuts",
+   "kbdTema": "previous or next theme",
+   "kbdT": "phone or desktop",
+   "kbdS": "light or dark",
+   "kbdF": "full screen",
+   "annuncio": "Active theme: {tema}, {modo} version, {schermo} view",
+   "breadcrumb": "Home",
+   "vuoto": "No theme in this category.",
+   "categorieNomi": {
+    "ospitalita": "Hospitality",
+    "bottega": "Shops and workshops",
+    "tecnico": "Garages and offices"
+   }
+  }
+ },
+ "modulo": {
+  "it": {
+   "chip": "Tema scelto",
+   "togli": "Togli il tema scelto"
+  },
+  "en": {
+   "chip": "Chosen theme",
+   "togli": "Remove the chosen theme"
+  }
+ },
+ "temi": [
+  {
+   "id": "cantina",
+   "numero": "01",
+   "archetipo": "editoriale-centrato",
+   "categoria": "ospitalita",
+   "nome": {
+    "it": "Cantina & Vino",
+    "en": "Winery & Wine"
+   },
+   "settore": {
+    "it": "Cantine, frantoi, aziende agricole",
+    "en": "Wineries, olive mills, farms"
+   },
+   "ideale": {
+    "it": "Cantine, frantoi e aziende agricole con vendita diretta.",
+    "en": "Wineries, olive mills and farms selling direct."
+   },
+   "atmosfera": {
+    "it": "Carta d'etichetta e rosso Sangiovese: solenne, da annata.",
+    "en": "Label paper and Sangiovese red: solemn, vintage-like."
+   },
+   "token": {
+    "fontTitoli": "serif",
+    "fontCodici": "sans",
+    "pesoTitoli": 400,
+    "raggio": "2px",
+    "ritmo": "ampio",
+    "chiaro": {
+     "fondo": "#FBF8F3",
+     "superficie": "#F2ECE1",
+     "testo": "#231815",
+     "tenue": "#5C4942",
+     "accento": "#6E1A28",
+     "accentoTesto": "#FFFFFF",
+     "secondario": "#82653A",
+     "bordo": "#DFD3C3"
+    },
+    "scuro": {
+     "fondo": "#161112",
+     "superficie": "#221A1B",
+     "testo": "#F5EDE6",
+     "tenue": "#C2B0A5",
+     "accento": "#E57383",
+     "accentoTesto": "#161112",
+     "secondario": "#D4B475",
+     "bordo": "#382B2D"
+    }
+   },
+   "anteprima": {
+    "marchio": "Fattoria Poggio al Vento",
+    "luogo": "Rufina",
+    "dominio": "poggioalvento.example",
+    "vociMenu": {
+     "it": [
+      "Vini",
+      "Visite",
+      "Contatti"
+     ],
+     "en": [
+      "Wines",
+      "Visits",
+      "Contact"
+     ]
+    },
+    "etichetta": {
+     "it": "Degustazioni e vendita diretta",
+     "en": "Tastings and direct sales"
+    },
+    "titolo": {
+     "it": "Vini di collina, fermentati in cemento e affinati in rovere grande.",
+     "en": "Hillside wines, fermented in concrete and aged in large oak."
+    },
+    "sottotitolo": {
+     "it": "Dalla vigna alla bottiglia, senza intermediari.",
+     "en": "From vineyard to bottle, no middlemen."
+    },
+    "ctaPrimaria": {
+     "it": "Richiedi una degustazione",
+     "en": "Request a tasting"
+    },
+    "ctaSecondaria": {
+     "it": "I nostri vini",
+     "en": "Our wines"
+    },
+    "nastro": null,
+    "blocco": {
+     "titolo": {
+      "it": "Prenota una visita in cantina",
+      "en": "Book a cellar visit"
+     },
+     "tipo": "degustazione",
+     "elementi": [
+      {
+       "titolo": {
+        "it": "Classica",
+        "en": "Classic"
+       },
+       "dettaglio": {
+        "it": "3 calici della casa",
+        "en": "3 house glasses"
+       },
+       "valore": {
+        "it": "18 € a persona",
+        "en": "€18 per person"
+       },
+       "stato": "ok"
+      },
+      {
+       "titolo": {
+        "it": "Verticale Riserva",
+        "en": "Reserve vertical"
+       },
+       "dettaglio": {
+        "it": "4 annate a confronto",
+        "en": "4 vintages side by side"
+       },
+       "valore": {
+        "it": "32 € a persona",
+        "en": "€32 per person"
+       },
+       "stato": "evidenza"
+      },
+      {
+       "titolo": {
+        "it": "Visita e tagliere",
+        "en": "Visit and platter"
+       },
+       "dettaglio": {
+        "it": "Giro in cantina e tagliere toscano",
+        "en": "Cellar tour and Tuscan platter"
+       },
+       "valore": {
+        "it": "25 € a persona",
+        "en": "€25 per person"
+       }
+      }
+     ],
+     "riepilogo": null
+    }
+   },
+   "contrasto": {
+    "chiaro": 4.61,
+    "scuro": 5.77
+   }
+  },
+  {
+   "id": "agriturismo",
+   "numero": "02",
+   "archetipo": "split-asimmetrico",
+   "categoria": "ospitalita",
+   "nome": {
+    "it": "Agriturismo & Ospitalità",
+    "en": "Farmstay & Hospitality"
+   },
+   "settore": {
+    "it": "Agriturismi, B&B, case vacanza",
+    "en": "Farmstays, B&Bs, holiday homes"
+   },
+   "ideale": {
+    "it": "Agriturismi, B&B e case vacanza che vogliono prenotazioni dirette.",
+    "en": "Farmstays, B&Bs and holiday homes that want direct bookings."
+   },
+   "atmosfera": {
+    "it": "Calce, salvia e pietra serena: morbido e accogliente.",
+    "en": "Limewash, sage and pietra serena: soft and welcoming."
+   },
+   "token": {
+    "fontTitoli": "serif",
+    "fontCodici": "sans",
+    "pesoTitoli": 450,
+    "raggio": "10px",
+    "ritmo": "ampio",
+    "chiaro": {
+     "fondo": "#F6F7F2",
+     "superficie": "#EAECE2",
+     "testo": "#1E241E",
+     "tenue": "#4A554A",
+     "accento": "#2C5E43",
+     "accentoTesto": "#FFFFFF",
+     "secondario": "#98583A",
+     "bordo": "#CFD5C4"
+    },
+    "scuro": {
+     "fondo": "#131814",
+     "superficie": "#1C241E",
+     "testo": "#EEF2EC",
+     "tenue": "#A8B8AA",
+     "accento": "#6FCF97",
+     "accentoTesto": "#101712",
+     "secondario": "#E0916D",
+     "bordo": "#2B372E"
+    }
+   },
+   "anteprima": {
+    "marchio": "Podere Le Ginestre",
+    "luogo": "Pelago",
+    "dominio": "leginestre.example",
+    "vociMenu": {
+     "it": [
+      "Camere",
+      "Il podere",
+      "Contatti"
+     ],
+     "en": [
+      "Rooms",
+      "The farm",
+      "Contact"
+     ]
+    },
+    "etichetta": {
+     "it": "Ospitalità in campagna",
+     "en": "Country hospitality"
+    },
+    "titolo": {
+     "it": "Silenzio, piscina tra gli olivi e colazione fatta in casa a trenta minuti da Firenze.",
+     "en": "Quiet, a pool among the olive trees and homemade breakfast thirty minutes from Florence."
+    },
+    "sottotitolo": {
+     "it": "Chiedi disponibilità direttamente a noi: nessuna commissione ai portali.",
+     "en": "Ask us directly for availability: no portal commissions."
+    },
+    "ctaPrimaria": {
+     "it": "Chiedi disponibilità",
+     "en": "Check availability"
+    },
+    "ctaSecondaria": {
+     "it": "Vedi le camere",
+     "en": "See the rooms"
+    },
+    "nastro": null,
+    "blocco": {
+     "titolo": {
+      "it": "Camere e appartamenti",
+      "en": "Rooms and apartments"
+     },
+     "tipo": "camere",
+     "elementi": [
+      {
+       "titolo": {
+        "it": "Camera La Loggia",
+        "en": "La Loggia room"
+       },
+       "dettaglio": {
+        "it": "2 ospiti",
+        "en": "2 guests"
+       },
+       "valore": {
+        "it": "da 95 € a notte",
+        "en": "from €95 a night"
+       }
+      },
+      {
+       "titolo": {
+        "it": "Appartamento Il Granaio",
+        "en": "Il Granaio apartment"
+       },
+       "dettaglio": {
+        "it": "4 ospiti",
+        "en": "4 guests"
+       },
+       "valore": {
+        "it": "da 140 € a notte",
+        "en": "from €140 a night"
+       },
+       "stato": "evidenza"
+      },
+      {
+       "titolo": {
+        "it": "Suite Il Frantoio",
+        "en": "Il Frantoio suite"
+       },
+       "dettaglio": {
+        "it": "2 adulti + 1 bambino",
+        "en": "2 adults + 1 child"
+       },
+       "valore": {
+        "it": "da 115 € a notte",
+        "en": "from €115 a night"
+       }
+      }
+     ],
+     "riepilogo": null
+    }
+   },
+   "contrasto": {
+    "chiaro": 4.64,
+    "scuro": 6.39
+   }
+  },
+  {
+   "id": "ristorante",
+   "numero": "03",
+   "archetipo": "griglia-menu",
+   "categoria": "ospitalita",
+   "nome": {
+    "it": "Ristorante & Trattoria",
+    "en": "Restaurant & Trattoria"
+   },
+   "settore": {
+    "it": "Ristoranti, trattorie, osterie",
+    "en": "Restaurants, trattorias, osterie"
+   },
+   "ideale": {
+    "it": "Ristoranti, trattorie e osterie con menu che cambia e tavoli da prenotare.",
+    "en": "Restaurants, trattorias and osterie with a changing menu and tables to book."
+   },
+   "atmosfera": {
+    "it": "Carta da menu pesante, zafferano e pepe nero.",
+    "en": "Heavy menu paper, saffron and black pepper."
+   },
+   "token": {
+    "fontTitoli": "serif",
+    "fontCodici": "sans",
+    "pesoTitoli": 600,
+    "raggio": "4px",
+    "ritmo": "equilibrato",
+    "chiaro": {
+     "fondo": "#FAF5EC",
+     "superficie": "#F0E6D5",
+     "testo": "#1C1613",
+     "tenue": "#594A40",
+     "accento": "#9E3316",
+     "accentoTesto": "#FFFFFF",
+     "secondario": "#8A5A00",
+     "bordo": "#DCCBB4"
+    },
+    "scuro": {
+     "fondo": "#171311",
+     "superficie": "#241D1A",
+     "testo": "#F8F1E7",
+     "tenue": "#C4B3A3",
+     "accento": "#F5825E",
+     "accentoTesto": "#171311",
+     "secondario": "#F2C94C",
+     "bordo": "#3B2F2A"
+    }
+   },
+   "anteprima": {
+    "marchio": "Osteria del Ponte Vecchio",
+    "luogo": "Pontassieve",
+    "dominio": "osteriadelponte.example",
+    "vociMenu": {
+     "it": [
+      "Menu",
+      "Orari",
+      "Prenota"
+     ],
+     "en": [
+      "Menu",
+      "Hours",
+      "Book"
+     ]
+    },
+    "etichetta": {
+     "it": "Cucina di stagione",
+     "en": "Seasonal cooking"
+    },
+    "titolo": {
+     "it": "Cucina toscana di mercato, pasta tirata a mano ogni mattina e vini della Val di Sieve.",
+     "en": "Tuscan market cooking, hand-rolled pasta every morning and Val di Sieve wines."
+    },
+    "sottotitolo": {
+     "it": "Chiedi un tavolo in tre tocchi.",
+     "en": "Request a table in three taps."
+    },
+    "ctaPrimaria": {
+     "it": "Prenota un tavolo",
+     "en": "Book a table"
+    },
+    "ctaSecondaria": {
+     "it": "Il menu della settimana",
+     "en": "This week's menu"
+    },
+    "nastro": {
+     "it": "Oggi aperto: 12:00–14:30 · 19:30–22:30",
+     "en": "Open today: 12:00–14:30 · 19:30–22:30"
+    },
+    "blocco": {
+     "titolo": {
+      "it": "Menu della settimana",
+      "en": "This week's menu"
+     },
+     "tipo": "menu-giorno",
+     "elementi": [
+      {
+       "titolo": {
+        "it": "Tortelli di patate al ragù di cortile",
+        "en": "Potato tortelli with farmyard ragù"
+       },
+       "dettaglio": {
+        "it": "Primo",
+        "en": "First course"
+       },
+       "valore": {
+        "it": "13 €",
+        "en": "€13"
+       }
+      },
+      {
+       "titolo": {
+        "it": "Peposo con fagioli zolfini",
+        "en": "Peposo with zolfini beans"
+       },
+       "dettaglio": {
+        "it": "Secondo",
+        "en": "Main course"
+       },
+       "valore": {
+        "it": "16 €",
+        "en": "€16"
+       },
+       "stato": "evidenza"
+      },
+      {
+       "titolo": {
+        "it": "Torta di mele tiepida e crema",
+        "en": "Warm apple cake and custard"
+       },
+       "dettaglio": {
+        "it": "Dolce",
+        "en": "Dessert"
+       },
+       "valore": {
+        "it": "6 €",
+        "en": "€6"
+       }
+      }
+     ],
+     "riepilogo": null
+    }
+   },
+   "contrasto": {
+    "chiaro": 4.79,
+    "scuro": 6.51
+   }
+  },
+  {
+   "id": "bottega",
+   "numero": "04",
+   "archetipo": "catalogo-materia",
+   "categoria": "bottega",
+   "nome": {
+    "it": "Bottega Artigiana",
+    "en": "Artisan Workshop"
+   },
+   "settore": {
+    "it": "Ceramisti, falegnami, pellettieri, fabbri",
+    "en": "Potters, carpenters, leather and metal workers"
+   },
+   "ideale": {
+    "it": "Botteghe che lavorano su commissione: legno, ferro, ceramica, pelle.",
+    "en": "Workshops working to commission: wood, iron, ceramics, leather."
+   },
+   "atmosfera": {
+    "it": "Argilla cruda e grafite: angoli vivi, come un foglio tagliato a mano.",
+    "en": "Raw clay and graphite: sharp corners, like hand-cut paper."
+   },
+   "token": {
+    "fontTitoli": "serif",
+    "fontCodici": "sans",
+    "pesoTitoli": 500,
+    "raggio": "0px",
+    "ritmo": "ampio",
+    "chiaro": {
+     "fondo": "#F4EFEA",
+     "superficie": "#E8DFD5",
+     "testo": "#1F1B18",
+     "tenue": "#574D45",
+     "accento": "#7C3F23",
+     "accentoTesto": "#FFFFFF",
+     "secondario": "#2B4C59",
+     "bordo": "#CFC2B4"
+    },
+    "scuro": {
+     "fondo": "#181615",
+     "superficie": "#23201E",
+     "testo": "#F2ECE4",
+     "tenue": "#B8ACA0",
+     "accento": "#E89973",
+     "accentoTesto": "#181615",
+     "secondario": "#73B3C9",
+     "bordo": "#38332F"
+    }
+   },
+   "anteprima": {
+    "marchio": "Laboratorio Legno e Ferro",
+    "luogo": "Dicomano",
+    "dominio": "legnoeferro.example",
+    "vociMenu": {
+     "it": [
+      "Lavori",
+      "Materiali",
+      "Commissioni"
+     ],
+     "en": [
+      "Work",
+      "Materials",
+      "Commissions"
+     ]
+    },
+    "etichetta": {
+     "it": "Su misura, dal disegno alla consegna",
+     "en": "Made to measure, from sketch to delivery"
+    },
+    "titolo": {
+     "it": "Tavoli in massello di castagno locale e strutture in ferro battuto su misura.",
+     "en": "Tables in solid local chestnut and wrought-iron frames made to measure."
+    },
+    "sottotitolo": {
+     "it": "Ogni pezzo nasce da un disegno concordato con te.",
+     "en": "Every piece starts from a drawing agreed with you."
+    },
+    "ctaPrimaria": {
+     "it": "Chiedi un pezzo su commissione",
+     "en": "Ask for a commissioned piece"
+    },
+    "ctaSecondaria": {
+     "it": "Vedi i materiali",
+     "en": "See the materials"
+    },
+    "nastro": null,
+    "blocco": {
+     "titolo": {
+      "it": "Lavorazioni",
+      "en": "Workmanship"
+     },
+     "tipo": "pezzi-unici",
+     "elementi": [
+      {
+       "titolo": {
+        "it": "Tavolo refettorio",
+        "en": "Refectory table"
+       },
+       "dettaglio": {
+        "it": "Castagno stagionato 5 cm",
+        "en": "Seasoned chestnut, 5 cm"
+       },
+       "valore": {
+        "it": "Consegna in 4 settimane",
+        "en": "Delivery in 4 weeks"
+       },
+       "codice": "N. 01",
+       "stato": "evidenza"
+      },
+      {
+       "titolo": {
+        "it": "Libreria a parete",
+        "en": "Wall bookcase"
+       },
+       "dettaglio": {
+        "it": "Ferro cerato, disegno su progetto",
+        "en": "Waxed iron, made to your plan"
+       },
+       "valore": {
+        "it": "Su progetto",
+        "en": "To your plan"
+       },
+       "codice": "N. 02"
+      },
+      {
+       "titolo": {
+        "it": "Restauro di infissi e portoni",
+        "en": "Restoration of windows and doors"
+       },
+       "dettaglio": {
+        "it": "Interventi sul posto o in bottega",
+        "en": "On site or in the workshop"
+       },
+       "valore": {
+        "it": "Sopralluogo gratuito",
+        "en": "Free survey"
+       },
+       "codice": "N. 03"
+      }
+     ],
+     "riepilogo": null
+    }
+   },
+   "contrasto": {
+    "chiaro": 6.15,
+    "scuro": 6.96
+   }
+  },
+  {
+   "id": "officina",
+   "numero": "05",
+   "archetipo": "scheda-tecnica",
+   "categoria": "tecnico",
+   "nome": {
+    "it": "Officina & Ricambi",
+    "en": "Garage & Parts"
+   },
+   "settore": {
+    "it": "Officine, ricambisti, rivenditori",
+    "en": "Garages, parts dealers, resellers"
+   },
+   "ideale": {
+    "it": "Officine e ricambisti: ricerca per codice, orari chiari, prenotazione del tagliando.",
+    "en": "Garages and parts dealers: search by code, clear hours, service booking."
+   },
+   "atmosfera": {
+    "it": "Alluminio anodizzato e blu meccanico: cifre allineate, nessun fronzolo.",
+    "en": "Anodised aluminium and mechanic blue: aligned figures, no frills."
+   },
+   "token": {
+    "fontTitoli": "sans",
+    "fontCodici": "mono",
+    "pesoTitoli": 700,
+    "raggio": "4px",
+    "ritmo": "compatto",
+    "chiaro": {
+     "fondo": "#F2F4F7",
+     "superficie": "#E4E8EE",
+     "testo": "#111827",
+     "tenue": "#374151",
+     "accento": "#0F4C81",
+     "accentoTesto": "#FFFFFF",
+     "secondario": "#B83D0B",
+     "bordo": "#C6D0DC"
+    },
+    "scuro": {
+     "fondo": "#0F141C",
+     "superficie": "#18202C",
+     "testo": "#F3F6FA",
+     "tenue": "#9CA8BA",
+     "accento": "#60A5FA",
+     "accentoTesto": "#0F141C",
+     "secondario": "#FB923C",
+     "bordo": "#2A3648"
+    }
+   },
+   "anteprima": {
+    "marchio": "Officina Valdisieve",
+    "luogo": "Pontassieve",
+    "dominio": "officinavaldisieve.example",
+    "vociMenu": {
+     "it": [
+      "Ricambi",
+      "Tagliando",
+      "Orari"
+     ],
+     "en": [
+      "Parts",
+      "Service",
+      "Hours"
+     ]
+    },
+    "etichetta": {
+     "it": "Officina e magazzino ricambi",
+     "en": "Workshop and parts store"
+    },
+    "titolo": {
+     "it": "Tagliandi, diagnosi elettronica e magazzino ricambi agricoli e auto con ricerca per codice.",
+     "en": "Servicing, electronic diagnostics and a car and farm parts store searchable by code."
+    },
+    "sottotitolo": {
+     "it": "Cerca il codice, vedi subito se è a banco.",
+     "en": "Search the code and see at once if it is in stock."
+    },
+    "ctaPrimaria": {
+     "it": "Prenota un tagliando",
+     "en": "Book a service"
+    },
+    "ctaSecondaria": {
+     "it": "Scrivi su WhatsApp",
+     "en": "Message on WhatsApp"
+    },
+    "nastro": {
+     "it": "Lun–Ven 8:00–12:30 · 14:30–18:30",
+     "en": "Mon–Fri 8:00–12:30 · 14:30–18:30"
+    },
+    "blocco": {
+     "titolo": {
+      "it": "Ricerca ricambi e stato interventi",
+      "en": "Parts search and job status"
+     },
+     "tipo": "ricerca-ricambio",
+     "elementi": [
+      {
+       "titolo": {
+        "it": "Kit distribuzione",
+        "en": "Timing belt kit"
+       },
+       "dettaglio": {
+        "it": "Disponibile a banco, 4 pz",
+        "en": "In stock at the counter, 4 pcs"
+       },
+       "valore": {
+        "it": "118 €",
+        "en": "€118"
+       },
+       "codice": "RIC-4082",
+       "stato": "ok"
+      },
+      {
+       "titolo": {
+        "it": "Filtro idraulico trattore",
+        "en": "Tractor hydraulic filter"
+       },
+       "dettaglio": {
+        "it": "In arrivo domani ore 09:00",
+        "en": "Arriving tomorrow at 09:00"
+       },
+       "valore": {
+        "it": "42 €",
+        "en": "€42"
+       },
+       "codice": "AGR-119",
+       "stato": "avviso"
+      },
+      {
+       "titolo": {
+        "it": "Revisione e cambio gomme",
+        "en": "Inspection and tyre change"
+       },
+       "dettaglio": {
+        "it": "Prenotazione con data",
+        "en": "Booking by date"
+       },
+       "valore": {
+        "it": "Scegli il giorno",
+        "en": "Pick a day"
+       },
+       "codice": "SRV-01"
+      }
+     ],
+     "riepilogo": null
+    }
+   },
+   "contrasto": {
+    "chiaro": 4.6,
+    "scuro": 6.44
+   }
+  },
+  {
+   "id": "studio",
+   "numero": "06",
+   "archetipo": "studio-svizzero",
+   "categoria": "tecnico",
+   "nome": {
+    "it": "Studio Professionale",
+    "en": "Professional Practice"
+   },
+   "settore": {
+    "it": "Geometri, architetti, commercialisti, consulenti",
+    "en": "Surveyors, architects, accountants, consultants"
+   },
+   "ideale": {
+    "it": "Studi tecnici e di consulenza: ambiti, metodo, documenti da portare.",
+    "en": "Technical and consulting practices: scope, method, documents to bring."
+   },
+   "atmosfera": {
+    "it": "Carta bollata e blu stilografica: rigore tipografico.",
+    "en": "Stamped paper and fountain-pen blue: typographic rigour."
+   },
+   "token": {
+    "fontTitoli": "serif",
+    "fontCodici": "sans",
+    "pesoTitoli": 500,
+    "raggio": "2px",
+    "ritmo": "equilibrato",
+    "chiaro": {
+     "fondo": "#F8F8F6",
+     "superficie": "#ECECE8",
+     "testo": "#16181D",
+     "tenue": "#464B57",
+     "accento": "#1A3A54",
+     "accentoTesto": "#FFFFFF",
+     "secondario": "#0D6E5B",
+     "bordo": "#D2D4CC"
+    },
+    "scuro": {
+     "fondo": "#12151A",
+     "superficie": "#1B2028",
+     "testo": "#F0F2F5",
+     "tenue": "#A5AEBD",
+     "accento": "#7CC2F5",
+     "accentoTesto": "#12151A",
+     "secondario": "#5EEAD4",
+     "bordo": "#2C3440"
+    }
+   },
+   "anteprima": {
+    "marchio": "Studio Tecnico Associato",
+    "luogo": "Pontassieve e Firenze",
+    "dominio": "studiotecnico.example",
+    "vociMenu": {
+     "it": [
+      "Ambiti",
+      "Metodo",
+      "Documenti"
+     ],
+     "en": [
+      "Scope",
+      "Method",
+      "Documents"
+     ]
+    },
+    "etichetta": {
+     "it": "Pratiche e consulenza tecnica",
+     "en": "Technical practice and consulting"
+    },
+    "titolo": {
+     "it": "Pratiche catastali, direzione lavori, perizie tecniche e consulenza energetica con tempi certi.",
+     "en": "Land registry filings, site supervision, technical appraisals and energy consulting with fixed timelines."
+    },
+    "sottotitolo": {
+     "it": "Dici di cosa hai bisogno, ti diciamo quali documenti servono.",
+     "en": "Tell us what you need, we tell you which documents to bring."
+    },
+    "ctaPrimaria": {
+     "it": "Richiedi un appuntamento",
+     "en": "Request an appointment"
+    },
+    "ctaSecondaria": {
+     "it": "Elenco documenti",
+     "en": "Document list"
+    },
+    "nastro": null,
+    "blocco": {
+     "titolo": {
+      "it": "Prestazioni",
+      "en": "Services"
+     },
+     "tipo": "ambiti-consulenza",
+     "elementi": [
+      {
+       "titolo": {
+        "it": "Pratiche edilizie CILA e SCIA",
+        "en": "Building permits (CILA, SCIA)"
+       },
+       "dettaglio": {
+        "it": "Lista documenti allegata",
+        "en": "Document checklist included"
+       },
+       "valore": {
+        "it": "Tempi certi",
+        "en": "Fixed timelines"
+       },
+       "codice": "01"
+      },
+      {
+       "titolo": {
+        "it": "Rilievi e accatastamenti",
+        "en": "Surveys and land registry"
+       },
+       "dettaglio": {
+        "it": "Sopralluogo e restituzione grafica",
+        "en": "Site visit and drawings"
+       },
+       "valore": {
+        "it": "Preventivo scritto",
+        "en": "Written quote"
+       },
+       "codice": "02"
+      },
+      {
+       "titolo": {
+        "it": "Appuntamento in studio o in videochiamata",
+        "en": "Appointment in person or by video call"
+       },
+       "dettaglio": {
+        "it": "Scegli il momento",
+        "en": "Pick a time"
+       },
+       "valore": {
+        "it": "Prenota",
+        "en": "Book"
+       },
+       "codice": "03",
+       "stato": "evidenza"
+      }
+     ],
+     "riepilogo": null
+    }
+   },
+   "contrasto": {
+    "chiaro": 5.22,
+    "scuro": 7.31
+   }
+  },
+  {
+   "id": "negozio",
+   "numero": "07",
+   "archetipo": "banco-ordini",
+   "categoria": "bottega",
+   "nome": {
+    "it": "Negozio con Ordini & Ritiro",
+    "en": "Shop with Orders & Pickup"
+   },
+   "settore": {
+    "it": "Forni, fattorie, gastronomie, macellerie",
+    "en": "Bakeries, farms, delis, butchers"
+   },
+   "ideale": {
+    "it": "Forni, fattorie e gastronomie che prendono ordini con ritiro o consegna locale.",
+    "en": "Bakeries, farms and delis taking orders with pickup or local delivery."
+   },
+   "atmosfera": {
+    "it": "Crosta di pane e verde mercato: caldo, compatto, pratico.",
+    "en": "Bread crust and market green: warm, compact, practical."
+   },
+   "token": {
+    "fontTitoli": "serif",
+    "fontCodici": "sans",
+    "pesoTitoli": 600,
+    "raggio": "12px",
+    "ritmo": "compatto",
+    "chiaro": {
+     "fondo": "#FBF7F0",
+     "superficie": "#F2E9DA",
+     "testo": "#211A14",
+     "tenue": "#5A4B3C",
+     "accento": "#1F5E3B",
+     "accentoTesto": "#FFFFFF",
+     "secondario": "#A94E08",
+     "bordo": "#DFD1BC"
+    },
+    "scuro": {
+     "fondo": "#161411",
+     "superficie": "#221E19",
+     "testo": "#F7F0E4",
+     "tenue": "#C2B39E",
+     "accento": "#5DD39E",
+     "accentoTesto": "#161411",
+     "secondario": "#FBBF24",
+     "bordo": "#383129"
+    }
+   },
+   "anteprima": {
+    "marchio": "Forno e Dispensa Agricola",
+    "luogo": "Londa",
+    "dominio": "fornoedispensa.example",
+    "vociMenu": {
+     "it": [
+      "Prodotti",
+      "Ritiro",
+      "Contatti"
+     ],
+     "en": [
+      "Products",
+      "Pickup",
+      "Contact"
+     ]
+    },
+    "etichetta": {
+     "it": "Ordini con ritiro in bottega",
+     "en": "Orders with in-shop pickup"
+    },
+    "titolo": {
+     "it": "Ordina entro il giovedì sera, ritira il venerdì in bottega senza fila, o consegna in Val di Sieve.",
+     "en": "Order by Thursday evening, pick up on Friday with no queue, or local delivery in the Val di Sieve."
+    },
+    "sottotitolo": {
+     "it": "Nessuna commissione alle app di consegna.",
+     "en": "No commission to delivery apps."
+    },
+    "ctaPrimaria": {
+     "it": "Invia l'ordine",
+     "en": "Send the order"
+    },
+    "ctaSecondaria": {
+     "it": "Come si ritira",
+     "en": "How pickup works"
+    },
+    "nastro": null,
+    "blocco": {
+     "titolo": {
+      "it": "La tua cassetta",
+      "en": "Your order"
+     },
+     "tipo": "cassetta-ordini",
+     "elementi": [
+      {
+       "titolo": {
+        "it": "Pane di grani antichi",
+        "en": "Ancient-grain bread"
+       },
+       "dettaglio": {
+        "it": "Lievitazione naturale, 1 kg",
+        "en": "Natural leavening, 1 kg"
+       },
+       "valore": {
+        "it": "5,50 €",
+        "en": "€5.50"
+       },
+       "stato": "ok"
+      },
+      {
+       "titolo": {
+        "it": "Cassetta verdura di stagione",
+        "en": "Seasonal vegetable box"
+       },
+       "dettaglio": {
+        "it": "5 kg",
+        "en": "5 kg"
+       },
+       "valore": {
+        "it": "14,00 €",
+        "en": "€14.00"
+       }
+      },
+      {
+       "titolo": {
+        "it": "Pecorino a latte crudo",
+        "en": "Raw-milk pecorino"
+       },
+       "dettaglio": {
+        "it": "400 g",
+        "en": "400 g"
+       },
+       "valore": {
+        "it": "8,50 €",
+        "en": "€8.50"
+       }
+      }
+     ],
+     "riepilogo": {
+      "it": "3 articoli · 28,00 € · Paghi al ritiro",
+      "en": "3 items · €28.00 · Pay at pickup"
+     }
+    }
+   },
+   "contrasto": {
+    "chiaro": 4.61,
+    "scuro": 8.07
+   }
+  },
+  {
+   "id": "gestionale",
+   "numero": "08",
+   "archetipo": "cruscotto-operativo",
+   "categoria": "tecnico",
+   "nome": {
+    "it": "Gestionale & Area Riservata",
+    "en": "Back office & Private Area"
+   },
+   "settore": {
+    "it": "Magazzino, ordini, documenti interni",
+    "en": "Stock, orders, internal documents"
+   },
+   "ideale": {
+    "it": "Aziende che vogliono un gestionale su misura: magazzino, ordini, documenti.",
+    "en": "Businesses wanting a custom back office: stock, orders, documents."
+   },
+   "atmosfera": {
+    "it": "Carta tecnica e ottanio: densità utile, zero fronzoli.",
+    "en": "Technical paper and teal: useful density, no frills."
+   },
+   "token": {
+    "fontTitoli": "sans",
+    "fontCodici": "mono",
+    "pesoTitoli": 650,
+    "raggio": "6px",
+    "ritmo": "compatto",
+    "chiaro": {
+     "fondo": "#F4F5F6",
+     "superficie": "#FFFFFF",
+     "testo": "#14181A",
+     "tenue": "#475259",
+     "accento": "#0D4F5C",
+     "accentoTesto": "#FFFFFF",
+     "secondario": "#B03E1A",
+     "bordo": "#D5DCE0"
+    },
+    "scuro": {
+     "fondo": "#0E1214",
+     "superficie": "#171D20",
+     "testo": "#EDF2F4",
+     "tenue": "#9BA8AE",
+     "accento": "#52C4D4",
+     "accentoTesto": "#0E1214",
+     "secondario": "#F27D52",
+     "bordo": "#283237"
+    }
+   },
+   "anteprima": {
+    "marchio": "Gestionale interno",
+    "luogo": "Area riservata",
+    "dominio": "area-riservata.example",
+    "vociMenu": {
+     "it": [
+      "Magazzino",
+      "Ordini",
+      "Pro-forma",
+      "Automazioni"
+     ],
+     "en": [
+      "Stock",
+      "Orders",
+      "Pro-forma",
+      "Automations"
+     ]
+    },
+    "etichetta": {
+     "it": "Stato del magazzino",
+     "en": "Stock status"
+    },
+    "titolo": {
+     "it": "Stato magazzino in tempo reale",
+     "en": "Live stock status"
+    },
+    "sottotitolo": {
+     "it": "Ultima sincronizzazione automatica: oggi ore 08:00",
+     "en": "Last automatic sync: today at 08:00"
+    },
+    "ctaPrimaria": {
+     "it": "Genera pro-forma PDF",
+     "en": "Generate pro-forma PDF"
+    },
+    "ctaSecondaria": {
+     "it": "Avviso Telegram: attivo",
+     "en": "Telegram alert: on"
+    },
+    "nastro": {
+     "it": "Su preventivo a prezzo fisso, concordato prima",
+     "en": "Quoted at a fixed price, agreed beforehand"
+    },
+    "blocco": {
+     "titolo": {
+      "it": "Articoli sotto controllo",
+      "en": "Items under watch"
+     },
+     "tipo": "tabella-scorte",
+     "elementi": [
+      {
+       "titolo": {
+        "it": "Filtro olio",
+        "en": "Oil filter"
+       },
+       "dettaglio": {
+        "it": "Soglia 10 pz",
+        "en": "Threshold 10 pcs"
+       },
+       "valore": {
+        "it": "24 pz",
+        "en": "24 pcs"
+       },
+       "codice": "FIL-04E",
+       "stato": "ok"
+      },
+      {
+       "titolo": {
+        "it": "Cinghia di servizio",
+        "en": "Serpentine belt"
+       },
+       "dettaglio": {
+        "it": "Soglia 8 pz",
+        "en": "Threshold 8 pcs"
+       },
+       "valore": {
+        "it": "3 pz, sotto scorta",
+        "en": "3 pcs, low stock"
+       },
+       "codice": "CIN-210",
+       "stato": "avviso"
+      },
+      {
+       "titolo": {
+        "it": "Pastiglie freno",
+        "en": "Brake pads"
+       },
+       "dettaglio": {
+        "it": "Soglia 6 pz",
+        "en": "Threshold 6 pcs"
+       },
+       "valore": {
+        "it": "12 pz",
+        "en": "12 pcs"
+       },
+       "codice": "FRE-118",
+       "stato": "ok"
+      },
+      {
+       "titolo": {
+        "it": "Guarnizione testata",
+        "en": "Head gasket"
+       },
+       "dettaglio": {
+        "it": "Soglia 4 pz",
+        "en": "Threshold 4 pcs"
+       },
+       "valore": {
+        "it": "1 pz, sotto scorta",
+        "en": "1 pc, low stock"
+       },
+       "codice": "GUA-077",
+       "stato": "avviso"
+      }
+     ],
+     "riepilogo": null
+    }
+   },
+   "contrasto": {
+    "chiaro": 5.42,
+    "scuro": 6.35
+   }
+  }
+ ]
+}

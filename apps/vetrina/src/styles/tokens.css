@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Design tokens — «Sotto la superficie» (apps/vetrina)
+   Fonte: apps/vetrina/DESIGN.md §1, §2, §4
+   Token espliciti e riusabili per shell, pannelli e pagine statiche.
+   ========================================================================== */
+
+:root {
+  /* 1.1 Gradiente di profondità (acqua, nebbia, abisso) */
+  --acqua-soglia-alto: #155e75;
+  --acqua-soglia-basso: #062030;
+  --acqua-soglia-nebbia: #0c3d52;
+  --acqua-crepuscolo-alto: #072033;
+  --acqua-crepuscolo-basso: #030d18;
+  --acqua-medusa-alto: #020813;
+  --acqua-medusa-basso: #01040a;
+  --acqua-notte-alto: #02050b;
+  --acqua-notte-basso: #040c17;
+  --acqua-fondale: #030810;
+
+  /* 1.2 Bioluminescenza, accenti di luce e sedimento */
+  --luce-sole: #fff8e7;
+  --luce-cresta: #d9f6f4;
+  --luce-raggi: #99e2e8;
+
+  --bio-ciano-nucleo: #7ee8fa;
+  --bio-ciano-alone: #22d3ee;
+  --bio-ciano-impulso: #a5f3fc;
+  --bio-viola-chiaro: #a78bfa;
+  --bio-viola-nucleo: #8b5cf6;
+
+  --notte-caldo-centro: #fff1d6;
+  --notte-caldo-alone: #ffb86b;
+  --fondale-caldo-centro: #fff3dc;
+  --fondale-caldo-alone: #ffd599;
+  --sedimento-cresta: #4a3b28;
+  --sedimento-ombra: #2a241c;
+
+  /* 1.3 Interfaccia HTML: testo, superfici e bordi hairline */
+  --testo-primario: #ecf8fc;
+  --testo-primario-fondale: #f5efe6;
+  --testo-secondario: #b8d8e6;
+  --testo-secondario-notte: #dceff7;
+  --testo-attenuato: #7fa7b8; /* calibrato per contrasto >= 4.6:1 su superficie pannello */
+  --testo-attenuato-scena: #6f96a8;
+
+  --superficie-pannello: rgba(4, 15, 28, 0.78);
+  --superficie-pannello-forte: rgba(3, 12, 24, 0.88);
+  --superficie-pillola: rgba(4, 15, 28, 0.56);
+  --superficie-pillola-hover: rgba(7, 28, 46, 0.76);
+  --superficie-sezione: rgba(3, 13, 25, 0.58);
+  --superficie-misura: rgba(126, 232, 250, 0.055);
+  --superficie-fondale: rgba(24, 18, 12, 0.52);
+
+  --velo-pannello: rgba(1, 6, 14, 0.56);
+  --sfocatura-pannello: 18px;
+  --sfocatura-pillola: 14px;
+
+  --bordo-hairline: rgba(165, 243, 252, 0.24);
+  --bordo-hairline-tenue: rgba(165, 243, 252, 0.14);
+  --bordo-hairline-hover: rgba(126, 232, 250, 0.55);
+  --bordo-viola: rgba(167, 139, 250, 0.34);
+  --bordo-caldo: rgba(255, 213, 153, 0.28);
+  --bordo-caldo-hover: rgba(255, 213, 153, 0.58);
+
+  --ombra-testo-scena: 0 1px 12px rgba(2, 8, 19, 0.82), 0 0 28px rgba(2, 8, 19, 0.55);
+  --ombra-pannello: 0 24px 64px rgba(1, 5, 12, 0.65), inset 0 1px 0 rgba(165, 243, 252, 0.14);
+
+  /* Focus accessibile ad alto contrasto */
+  --focus-anello: #7ee8fa;
+  --focus-alone: rgba(126, 232, 250, 0.28);
+
+  /* 2. Tipografia (stack locali senza host esterni; DESIGN.md §2) */
+  --font-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --testo-nome: clamp(1.4rem, 2.2vw, 1.85rem);
+  --testo-titolo-sezione: clamp(1.75rem, 3.2vw, 2.5rem);
+  --testo-titolo-pannello: clamp(1.55rem, 2.2vw, 1.85rem);
+  --testo-titolo-voce: clamp(1.2rem, 1.6vw, 1.45rem);
+  --testo-corpo: 0.9375rem;
+  --testo-etichetta: 0.875rem;
+  --testo-comando: 0.8125rem;
+  --testo-meta: 0.75rem;
+
+  --tracking-nome: 0.01em;
+  --tracking-comando: 0.02em;
+  --tracking-etichetta: 0.015em;
+  --tracking-meta: 0.08em;
+
+  /* 3. Ritmo, raggi e dimensioni minime accessibili */
+  --spazio-1: 0.25rem;
+  --spazio-2: 0.5rem;
+  --spazio-3: 0.75rem;
+  --spazio-4: 1rem;
+  --spazio-5: 1.5rem;
+  --spazio-6: 2rem;
+  --spazio-7: 3rem;
+  --spazio-8: 4.5rem;
+
+  --raggio-pillola: 999px;
+  --raggio-card: 16px;
+  --raggio-pannello: 20px;
+  --raggio-misura: 12px;
+
+  --target-min: 44px;
+  --larghezza-contenuto: 68rem;
+  --larghezza-colonna: 44rem;
+  --larghezza-pannello: 36rem;
+
+  /* 4. Movimento e livelli (solo transform e opacity) */
+  --durata-rapida: 180ms;
+  --durata-media: 340ms;
+  --durata-lenta: 520ms;
+  --curva-acqua: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --ciclo-lume: 4s;
+  --ciclo-contatto: 5s;
+  --ciclo-caustica: 11s;
+  --ciclo-deriva: 8s;
+
+  --z-scena: -1;
+  --z-caustica: 0;
+  --z-contenuto: 10;
+  --z-chrome: 40;
+  --z-nav: 50;
+  --z-caricamento: 60;
+  --z-velo: 70;
+  --z-pannello: 80;
+  --z-progresso: 90;
+
+  /* 5. Stati telemetrici, form, reticolo e stampa (P-02) */
+  --stato-ok: #5eead4;
+  --stato-ok-sfondo: rgba(94, 234, 212, 0.12);
+  --stato-ok-bordo: rgba(94, 234, 212, 0.38);
+  --stato-avviso: #fbbf24;
+  --stato-avviso-sfondo: rgba(251, 191, 36, 0.12);
+  --stato-avviso-bordo: rgba(251, 191, 36, 0.4);
+  --stato-errore: #fda4af;
+  --stato-errore-sfondo: rgba(244, 63, 94, 0.14);
+  --stato-errore-bordo: rgba(253, 164, 175, 0.45);
+  --stato-ignoto: #64748b;
+  --stato-ignoto-sfondo: rgba(100, 116, 139, 0.18);
+
+  --superficie-campo: rgba(2, 10, 20, 0.72);
+  --superficie-campo-focus: rgba(4, 18, 34, 0.92);
+  --superficie-diagramma: rgba(2, 9, 19, 0.76);
+  --griglia-batimetrica: rgba(165, 243, 252, 0.06);
+
+  --larghezza-pannello-ampio: 42rem;
+  --larghezza-pannello-medio: 38rem;
+
+  /* Registro di stampa per il CV (@media print) */
+  --stampa-sfondo: #ffffff;
+  --stampa-testo: #111827;
+  --stampa-secondario: #374151;
+  --stampa-bordo: #d1d5db;
+  --stampa-accento: #0e4a5e;
+}

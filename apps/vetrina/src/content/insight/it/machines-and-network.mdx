@@ -1,0 +1,43 @@
+---
+lingua: it
+ordine: 3
+titolo: "Le macchine e la rete"
+dettaglio: "Riassunto in italiano. Una piccola flotta che lavora davvero: un server in cloud condiviso da servizi e agenti, una postazione a casa, il router di casa e una rete privata a maglia che li unisce. Di proposito, solo ruoli e classi."
+punti:
+  - "Il server in cloud è una macchina ARM64 a 4 core: ospita i servizi e insieme fa lavorare gli agenti."
+  - "La postazione di casa è un PC desktop x86-64 a 4 core, per il lavoro al desktop, gli emulatori e le build di quell'architettura."
+  - "Una VPN privata a maglia unisce le macchine: nulla di amministrativo è raggiungibile da internet."
+  - "I servizi girano in container; i backup sono cifrati e stanno fuori dalla macchina che proteggono."
+riassunto: true
+esposizione: verificata 2026-12-15
+fonti:
+  - testo: "Questo sito — pagina dell'infrastruttura"
+    url: "https://bonini.metisnet.dev/it/infrastruttura/"
+  - testo: "Headscale"
+    url: "https://github.com/juanfont/headscale"
+diagramma:
+  tipo: mappa
+  etichetta: "Tre macchine · una rete privata"
+  radice: "la rete privata a maglia"
+  nodi:
+    - nome: "il server in cloud"
+      meta: "ARM64 · 4 core"
+      nota: "Servizi e agenti sulla stessa macchina"
+    - nome: "la postazione di casa"
+      meta: "x86-64 · 4 core"
+      nota: "Desktop, emulatori, build x86"
+    - nome: "il router di casa"
+      meta: "confine della rete di casa"
+      nota: "Il confine fra casa e internet"
+---
+
+Le macchine hanno nomi pubblici che dicono il ruolo; hostname, indirizzi, porte e la posizione dei servizi restano
+fuori dal sito, perché una mappa di dove gira cosa è la prima cosa che cerca chi vuole un punto debole.
+
+Il server in cloud fa due lavori insieme, servizi e agenti, e questo dà le regole agli agenti: un solo browser per
+volta, analisi pesanti rinviate con poca memoria libera, controllo del disco prima di cominciare, build e prove
+lunghe in background. L'amministrazione passa solo dalla rete privata a maglia, con il server di coordinamento
+gestito in proprio; questo sito è servito da una CDN, non dalla rete di casa. Servizi in container, backup cifrati
+e tenuti altrove, sorveglianza e avvisi da Iris.
+
+La pagina intera è in inglese.

@@ -1,0 +1,19 @@
+---
+import { BLOG, GITHUB_AUTORE, SITO_PERSONALE } from "../lib/sito.mjs";
+---
+<footer class="piede-sito">
+  <div class="contenitore piede-interno">
+    <p class="piede-colophon">
+      <strong>{BLOG.autore}</strong> — technical writing on build systems, CI, emulation, and tools for AI coding
+      agents. Static HTML, local fonts, zero tracking.
+    </p>
+
+    <ul class="piede-link" aria-label="Syndication and links">
+      <li><a href="/rss.xml">RSS</a></li>
+      <li><a href="/feed.json">JSON Feed</a></li>
+      <li><a href="/feeds/">Feeds guide</a></li>
+      <li><a href={SITO_PERSONALE} rel="noopener">Personal site ↗</a></li>
+      <li><a href={GITHUB_AUTORE} rel="noopener">GitHub ↗</a></li>
+    </ul>
+  </div>
+</footer>

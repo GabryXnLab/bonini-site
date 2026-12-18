@@ -1,0 +1,24 @@
+---
+import { urlTag } from "../lib/posts.mjs";
+
+const { tag = [], tagAttivo = null, compatto = false, etichetta = "Topics" } = Astro.props;
+---
+{tag.length > 0 && (
+  <ul class={`tag-elenco ${compatto ? "tag-elenco-compatto" : ""}`.trim()} aria-label={etichetta}>
+    {tag.map((t) => {
+      const nome = typeof t === "string" ? t : t.tag;
+      const conteggio = typeof t === "string" ? null : t.conteggio;
+      return (
+        <li>
+          <a
+            class="tag-voce"
+            href={urlTag(nome)}
+            aria-current={tagAttivo === nome ? "page" : undefined}
+          >
+            #{nome}{conteggio !== null ? ` (${conteggio})` : ""}
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+)}

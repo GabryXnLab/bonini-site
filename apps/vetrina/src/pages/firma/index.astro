@@ -1,0 +1,51 @@
+---
+import { datiShell } from "../../dati.mjs";
+// Pagina di lavoro del cancello S3: la tappa firma (medusa) da sola, con una shell minima coi token di DESIGN.md §1.3-§2.
+// La shell vera la fa F-04. Il titolo della tappa è HTML e compare solo in fondo allo scroll (criterio medusa-2: dopo 0,85).
+const { cv } = datiShell("en");
+const tappa = cv.progetti[0];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{cv.nome}: {tappa.titolo}</title>
+    <link rel="icon" href="data:," />
+    <style is:global>
+      html { background: #020813; color: #ecf8fc; }
+      body { margin: 0; font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif; }
+      skene-scena { display: block; position: relative; height: 700vh; }
+      .skene-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
+      progress[data-skene-progresso] { position: fixed; top: 0; left: 0; width: 100%; height: 2px; border: 0; }
+      .shell { position: fixed; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: baseline;
+        padding: 1.1rem 1.5rem; z-index: 1; }
+      .nome { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400; font-size: clamp(1.35rem, 1.8vw, 1.75rem);
+        letter-spacing: 0.01em; margin: 0; }
+      .comandi { display: flex; gap: 1.4rem; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em; }
+      a { color: #b8d8e6; text-decoration: none; }
+      a:hover, a:focus-visible { color: #ecf8fc; }
+      .titolo-tappa { position: absolute; left: 0; right: 0; top: 660vh; /* entra a 0,93 dello scroll, a fine corsa sta al 60 % */ text-align: center; }
+      .titolo-tappa a { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.75rem; color: #ecf8fc;
+        text-shadow: 0 1px 10px rgba(2, 8, 19, 0.75); }
+    </style>
+  </head>
+  <body>
+    <skene-scena src="/firma/storyboard.json">
+      <progress data-skene-progresso max="1" value="0" hidden></progress>
+      <header class="shell">
+        <p class="nome">{cv.nome}</p>
+        <nav class="comandi" aria-label="shell">
+          <a href="/#vista-rapida">Quick view</a>
+          <a href="/#cv">CV</a>
+        </nav>
+      </header>
+      <h1 class="titolo-tappa"><a href="/#insight">{tappa.titolo}</a></h1>
+    </skene-scena>
+    <script>
+      import { avvia } from "skene/caricatore";
+      avvia({ carica: () => import("../../scena/firma.mjs") });
+    </script>
+  </body>
+</html>

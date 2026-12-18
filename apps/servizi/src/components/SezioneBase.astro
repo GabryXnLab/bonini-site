@@ -1,0 +1,46 @@
+---
+import { dati, percorso, t } from "../lib/dati.mjs";
+
+interface Props {
+  lingua: "it" | "en";
+}
+
+const { lingua } = Astro.props;
+const x = t(lingua);
+const h = x.home.base;
+const voci = dati.servizi.filter((v) => v.gruppo === "base");
+---
+
+<section class="sezione" id="servizi" aria-labelledby="t-base">
+  <div class="contenitore">
+    <header class="testa-sezione">
+      <p class="etichetta-sezione">{h.sopra}</p>
+      <h2 id="t-base" class="titolo-sezione">{h.titolo}</h2>
+    </header>
+
+    <ul class="base-colonne">
+      {voci.map((v) => (
+        <li class="base-colonna">
+          <h3>{v.nome[lingua]}</h3>
+          <p>{v.descrizione[lingua]}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="nota-fissa">
+      <p>{x.servizi.nota}</p>
+    </div>
+
+    {dati.sezioni.aDistanza && (
+      <div class="ponte-distanza">
+        <div>
+          <h3>{h.distanzaTitolo}</h3>
+          <p>{h.distanzaTesto}</p>
+        </div>
+        <a class="pulsante secondario" href={percorso(lingua, "a-distanza")}>
+          {h.distanzaBtn} →
+        </a>
+      </div>
+    )}
+  </div>
+</section>

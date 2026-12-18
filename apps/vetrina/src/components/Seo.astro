@@ -1,0 +1,12 @@
+---
+import { SITO, jsonLd, linkLingue } from "../seo.mjs";
+
+// `percorsoEn` / `percorsoIt`: la stessa pagina nelle due lingue. `tipo`: "home" | "cv" | "pagina".
+const { lingua, cv, ruolo, percorsoEn, percorsoIt, tipo = "pagina" } = Astro.props;
+const canonico = new URL(lingua === "it" ? percorsoIt : percorsoEn, SITO).href;
+const link = linkLingue({ percorsoEn, percorsoIt, home: tipo === "home" });
+const dati = tipo === "pagina" ? null : jsonLd({ cv, ruolo, lingua, tipo, urlPagina: canonico });
+---
+<link rel="canonical" href={canonico} />
+{link.map((l) => <link rel="alternate" hreflang={l.hreflang} href={l.href} />)}
+{dati && <script type="application/ld+json" set:html={JSON.stringify(dati)} />}

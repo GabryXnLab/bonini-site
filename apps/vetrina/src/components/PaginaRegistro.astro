@@ -1,0 +1,22 @@
+---
+import registro from "../../../../contenuti/registro.json";
+import PaginaArea from "./PaginaArea.astro";
+
+const { lingua } = Astro.props;
+const voci = [...registro].sort((a, b) => b.data.localeCompare(a.data));
+---
+
+<PaginaArea
+  lingua={lingua}
+  area="cv"
+  titoloPagina={lingua === "en" ? "Now" : "Ora"}
+  occhietto={lingua === "en" ? "What I am building" : "Cosa sto costruendo"}
+  descrizione={lingua === "en" ? "A hand-written log of the work in progress, newest first." : "Un registro scritto a mano del lavoro in corso, dal più recente."}
+  hrefAltra={lingua === "en" ? "/it/ora/" : "/en/now/"}
+>
+  <ul class="registro-voci">
+    {voci.map((v) => (
+      <li><time datetime={v.data}>{v.data}</time> <span>{v.testo[lingua]}</span></li>
+    ))}
+  </ul>
+</PaginaArea>

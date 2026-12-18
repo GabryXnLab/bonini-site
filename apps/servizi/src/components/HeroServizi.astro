@@ -1,0 +1,132 @@
+---
+import Icona from "./Icona.astro";
+import { dati, percorso, t } from "../lib/dati.mjs";
+
+interface Props {
+  lingua: "it" | "en";
+}
+
+const { lingua } = Astro.props;
+const x = t(lingua);
+const h = x.home;
+const b = h.banco;
+---
+
+<section class="hero-servizi" aria-labelledby="t-hero">
+  <div class="contenitore hero-griglia">
+    <div>
+      <p class="etichetta-sezione">
+        <span class="punto-vivo" aria-hidden="true"></span>
+        <span>{h.eyebrow}</span>
+      </p>
+      <h1 id="t-hero" class="titolo-display hero-titolo">{x.titolo}</h1>
+      <p class="lead">{x.sottotitolo}</p>
+      <div class="hero-azioni">
+        {dati.sezioni.modulo && (
+          <a class="pulsante" href="#contatti">{h.ctaP} →</a>
+        )}
+        <a class="pulsante secondario" href={percorso(lingua, "temi")}>{h.ctaS}</a>
+      </div>
+    </div>
+
+    <div class="banco-prova" data-banco>
+      <div class="banco-testa">
+        <p class="banco-titolo">
+          <span class="punto-vivo" aria-hidden="true"></span>
+          <span>{b.titolo}</span>
+        </p>
+        <p class="banco-nota">{b.nota}</p>
+      </div>
+
+      <div class="banco-tabs" role="tablist" aria-label={b.etichetta}>
+        {b.tab.map((nome, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`banco-tab-${i}`}
+            class="banco-tab"
+            aria-selected={i === 0 ? "true" : "false"}
+            aria-controls={`banco-panel-${i}`}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            <span class="banco-tab-num">0{i + 1}</span>
+            <span>{nome}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="banco-pannelli">
+        <div
+          id="banco-panel-0"
+          role="tabpanel"
+          aria-labelledby="banco-tab-0"
+          class="banco-pannello"
+        >
+          <div class="confronto-riga">
+            <p class="confronto-nome">{b.sito.tipico}</p>
+            <div class="barra-metrica" aria-hidden="true"><i class="lenta"></i></div>
+            <ul class="confronto-lista">
+              <li>{b.sito.cookie[0]}</li>
+              <li>{b.sito.terzi[0]}</li>
+            </ul>
+          </div>
+
+          <div class="confronto-riga buono">
+            <p class="confronto-nome">
+              <Icona nome="spunta" />
+              <span>{b.sito.mio}</span>
+            </p>
+            <div class="barra-metrica" aria-hidden="true"><i class="svelta"></i></div>
+            <ul class="confronto-lista">
+              <li>{b.sito.cookie[1]}</li>
+              <li>{b.sito.terzi[1]}</li>
+            </ul>
+          </div>
+
+          <p class="banco-piede">{b.sito.nota}</p>
+        </div>
+
+        <div
+          id="banco-panel-1"
+          role="tabpanel"
+          aria-labelledby="banco-tab-1"
+          class="banco-pannello"
+          hidden
+        >
+          <p class="banco-mag-codice tecnico">{b.mag.codice}</p>
+          <p class="banco-mag-giac">
+            <span>{b.mag.giac}</span>
+            <strong class="tecnico">1</strong>
+            <span class="tenue">{b.mag.min}</span>
+          </p>
+          <p class="banco-notifica">
+            <Icona nome="avviso" />
+            <span>{b.mag.avviso}</span>
+          </p>
+        </div>
+
+        <div
+          id="banco-panel-2"
+          role="tabpanel"
+          aria-labelledby="banco-tab-2"
+          class="banco-pannello"
+          hidden
+        >
+          <p class="banco-ai-ora">
+            <strong class="tecnico">{b.ai.ora}</strong>
+            <span class="tenue">{b.ai.perso}</span>
+          </p>
+          <p class="banco-notifica ai">
+            <Icona nome="chat" />
+            <span>{b.ai.dich}</span>
+          </p>
+          <p class="banco-ai-esito">{b.ai.esito}</p>
+          <p class="banco-ai-umano">
+            <Icona nome="persona" />
+            <span>{b.ai.umano}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

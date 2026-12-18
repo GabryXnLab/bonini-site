@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nomi-pubblici.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["macchine"],
+  "properties": {
+    "macchine": {
+      "type": "array", "minItems": 1, "maxItems": 12,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "nome"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]{1,32}$" },
+          "nome": { "$ref": "#/$defs/bilingue" },
+          "classe": { "$ref": "#/$defs/bilingue" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "bilingue": {
+      "type": "object", "additionalProperties": false, "required": ["en", "it"],
+      "properties": { "en": { "type": "string", "minLength": 1, "maxLength": 200 }, "it": { "type": "string", "minLength": 1, "maxLength": 200 } }
+    }
+  }
+}

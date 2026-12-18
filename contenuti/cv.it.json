@@ -1,0 +1,79 @@
+{
+  "lingua": "it",
+  "nome": "Gabriele Bonini",
+  "zona": "Pontassieve (FI)",
+  "email": "gabriele.bonini@metisnet.dev",
+  "sito": "https://bonini.metisnet.dev",
+  "github": "https://github.com/GabryXnLab",
+  "sintesi": "Studente al primo anno di Ingegneria Meccanica all'Università di Firenze. Nel 2026 ho realizzato una serie di progetti software personali dirigendo agenti di programmazione AI (Claude Code): circa 18.000 commit in 39 repository, in Rust, Python e TypeScript. La parte principale del mio lavoro è giudicare ciò che producono i modelli: leggere le loro modifiche, trovare dove sbagliano, scrivere i test che lo dimostrano e riscrivere le regole e i prompt con cui lavorano. Python lo scrivo a mano; Rust e TypeScript soprattutto li leggo, li rivedo e li correggo.",
+  "competenze": [
+    { "area": "Programmazione", "testo": "Python (buono, uso quotidiano), Bash (buono); Rust, TypeScript (lettura, revisione e correzione di codice scritto da agenti); C, Kotlin, Dart (occasionale, un progetto ciascuno)." },
+    { "area": "AI e modelli linguistici", "testo": "programmazione con più agenti in Claude Code (subagenti, hook, skill, file di passaggio di consegne); revisione e correzione di codice generato dai modelli; scrittura di prompt, regole e istruzioni di lavoro; set di valutazione etichettati con misura di accuratezza, log-loss e latenza; modelli locali (llama.cpp, GGUF, llama-swap)." },
+    { "area": "Test e qualità", "testo": "pytest, cargo test, validazione con JSON Schema, shellcheck, CI con GitHub Actions (anche runner ARM64 propri), script di verifica prima di ogni commit." },
+    { "area": "Sistemi", "testo": "Linux (Ubuntu, NixOS) ogni giorno, Git, Docker e Podman, systemd, Oracle Cloud, Google Cloud, Cloudflare Workers, VPN WireGuard e Tailscale." },
+    { "area": "Web", "testo": "Astro, HTML, CSS." },
+    { "area": "Progettazione", "testo": "AutoCAD (GD&T, disegno tecnico), Autodesk Inventor." }
+  ],
+  "progetti": [
+    {
+      "titolo": "Metodo di lavoro per agenti di programmazione AI",
+      "dettaglio": "lug 2026 – oggi",
+      "punti": [
+        "Scrivo e mantengo un insieme condiviso di regole e skill (Bash, Python; 320 commit) usato da tutti i progetti: come si istruiscono gli agenti, quale modello fa quale compito, hook che bloccano i comandi pericolosi e controlli da superare prima di un commit.",
+        "Una regola cambia solo dopo una misura sulle trascrizioni delle sessioni. Esempio: dai dati di costo è emerso che gran parte della spesa di un progetto veniva da modelli di fascia alta su compiti già definiti, che sono quindi passati a un modello più economico.",
+        "Le modifiche dei modelli esterni si rileggono prima di unirle; un lavoro è finito solo quando un test o una misura dimostra che funziona."
+      ]
+    },
+    {
+      "titolo": "ai-stack: server di modelli linguistici locali per decisioni automatiche",
+      "dettaglio": "Python, Docker",
+      "punti": [
+        "Esegue modelli aperti (Qwen 3.5, GGUF) su un server ARM condiviso a 4 core, con API compatibili OpenAI e Anthropic e un endpoint che restituisce probabilità calibrate per risposte sì/no e a scelta multipla.",
+        "Ho costruito un set di prova etichettato (40 casi, 88 decisioni in inglese e italiano). Un motore di decisione nativo ha portato la latenza mediana da 5,1 s a 0,73 s, con l'accuratezza passata da 80/88 a 81/88."
+      ]
+    },
+    {
+      "titolo": "Hestia e Kosmos",
+      "dettaglio": "Rust",
+      "punti": [
+        "Hestia: piattaforma dati in self-hosting con API compatibili Supabase (Postgres, autenticazione, archivio file) per le mie altre applicazioni; circa 490 test.",
+        "Kosmos: libreria di componenti d'interfaccia per le mie applicazioni desktop native (GPUI); circa 690 test."
+      ]
+    },
+    {
+      "titolo": "Ergon: strumenti per un'attività di servizi web",
+      "dettaglio": "Python, Astro",
+      "punti": [
+        "Script che trovano attività locali, misurano i loro siti (velocità, resa sul telefono, HTTPS) e li ordinano per priorità; 190 test pytest e dati validati da schema. Ogni messaggio in uscita passa un controllo di conformità al Codice privacy.",
+        "Il mio sito (bonini.metisnet.dev): Astro su Cloudflare Workers, modulo di contatto con protezione dallo spam, controlli automatici prima di ogni pubblicazione."
+      ]
+    },
+    {
+      "titolo": "Repository pubblici",
+      "dettaglio": "github.com/GabryXnLab",
+      "punti": [
+        "aic8800-wifi-bt-driver (C): driver USB Wi-Fi 6 e Bluetooth esterno al kernel, corretto per i kernel Linux recenti: compila dal 7.0 al 7.2, provato su Ubuntu con il 7.0.",
+        "brother-monitor (Python, PyQt6): applicazione Linux nell'area di notifica per i livelli di toner e tamburo delle stampanti, via USB o SNMP, con CI.",
+        "Remote-VibeCoder (TypeScript): usare Claude Code dal browser del telefono tramite una piccola VM nel cloud."
+      ]
+    }
+  ],
+  "esperienze": [
+    {
+      "titolo": "Tirocinio di assemblaggio trasformatori, Fashion Lamp S.r.l. (PCTO)",
+      "dettaglio": "mag 2025 – giu 2025",
+      "punti": [
+        "Avvolgimento al tornio di bobine di rame di precisione, montaggio di nuclei ferromagnetici e cablaggio di componenti elettrici in linea di produzione."
+      ]
+    }
+  ],
+  "istruzione": [
+    { "titolo": "Laurea triennale in Ingegneria Meccanica, Università degli Studi di Firenze", "dettaglio": "2026 – oggi" },
+    {
+      "titolo": "Diploma tecnico in Meccanica e Meccatronica, ITI Leonardo da Vinci, Firenze",
+      "dettaglio": "2021 – 2026",
+      "note": "Voto: 91/100. Materie principali: disegno e progettazione industriale, sistemi e automazione, meccanica applicata, tecnologie meccaniche."
+    }
+  ],
+  "lingue": "Italiano: madrelingua. Inglese: lettura avanzata (C1 in un test di prova Cambridge), scrittura buona, parlato intermedio."
+}

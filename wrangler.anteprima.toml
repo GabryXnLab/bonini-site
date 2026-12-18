@@ -1,0 +1,20 @@
+# Worker `vetrina-anteprima`: il sito di apps/vetrina più /storia/ e /storyboard/ (cancelli S1-S4), non indicizzato.
+# La cartella si genera con scripts/assembla-storia.sh (dist-anteprima/, ignorata da git): rilanciarlo prima del deploy.
+# Si aggiorna solo con la conferma del proprietario (Ergon, handoff/vetrina, Q3); nessun deploy automatico.
+name = "vetrina-anteprima"
+compatibility_date = "2026-08-01"
+workers_dev = false
+# Worker solo per /api/v1/vivo.json (V3-04, Q8): gli asset non lo attraversano.
+main = "packages/vivo/worker/src/index.ts"
+
+[assets]
+directory = "./dist-anteprima"
+
+[[routes]]
+pattern = "vetrina-anteprima.metisnet.dev"
+custom_domain = true
+
+# KV gratuito `vivo-anteprima` (Q8, 2026-12-15), riempito da scripts/riempi-vivo-anteprima.sh col compositore a secco.
+[[kv_namespaces]]
+binding = "VIVO"
+id = "7391465539b548f7b7f41d636718b448"

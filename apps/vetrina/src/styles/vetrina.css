@@ -1,0 +1,1843 @@
+/* ==========================================================================
+   Stili della shell e dei contenuti — «Sotto la superficie» (apps/vetrina)
+   Mobile-first, fluido, accessibile (AA, focus visibile, target >= 44px).
+   Animazioni continue solo su transform/opacity; ferme in reduced-motion.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  background-color: var(--acqua-fondale);
+  /* Gradiente di profondità coerente con DESIGN.md §1.1:
+     visibile senza JS, in modalità statica e sotto il canvas trasparente di prova.
+     Non copre mai il canvas WebGL (il canvas sta sopra lo sfondo di html). */
+  background-image: linear-gradient(
+    180deg,
+    var(--acqua-soglia-alto) 0%,
+    var(--acqua-soglia-nebbia) 8%,
+    var(--acqua-soglia-basso) 18%,
+    var(--acqua-crepuscolo-alto) 30%,
+    var(--acqua-crepuscolo-basso) 46%,
+    var(--acqua-medusa-alto) 62%,
+    var(--acqua-notte-alto) 78%,
+    var(--acqua-fondale) 100%
+  );
+  background-attachment: scroll;
+  color: var(--testo-primario);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: transparent;
+  color: inherit;
+  overflow-x: clip;
+}
+
+a {
+  color: var(--bio-ciano-nucleo);
+  text-decoration-color: rgba(126, 232, 250, 0.4);
+  text-underline-offset: 0.22em;
+  transition: color var(--durata-rapida) ease, text-decoration-color var(--durata-rapida) ease;
+}
+
+a:hover {
+  color: var(--luce-cresta);
+  text-decoration-color: var(--bio-ciano-nucleo);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-anello);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--focus-alone);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Link salta al contenuto per tastiera */
+.salta-contenuto {
+  position: fixed;
+  top: var(--spazio-3);
+  left: var(--spazio-3);
+  z-index: 120;
+  padding: 0.65rem 1rem;
+  min-height: var(--target-min);
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--raggio-pillola);
+  background: var(--superficie-pannello-forte);
+  border: 1px solid var(--bordo-hairline-hover);
+  color: var(--testo-primario);
+  font-size: var(--testo-comando);
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform var(--durata-rapida) var(--curva-acqua);
+}
+
+.salta-contenuto:focus-visible {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Runtime <skene-scena> e canvas WebGL fisso
+   ========================================================================== */
+
+skene-scena {
+  display: block;
+  position: relative;
+  min-height: 100svh;
+  /* Nessun fondo pieno: lascia respirare il canvas WebGL dietro */
+  background: transparent;
+}
+
+.skene-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: var(--z-scena);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Atmosfera viva a scroll e mouse fermi (solo transform & opacity)
+   ========================================================================== */
+
+.caustiche-shell {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 52vh;
+  z-index: var(--z-caustica);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.caustiche-shell::before,
+.caustiche-shell::after {
+  content: "";
+  position: absolute;
+  inset: -35% -15% 15% -15%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.caustiche-shell::before {
+  background: radial-gradient(
+    55% 65% at 50% 8%,
+    rgba(217, 246, 244, 0.16) 0%,
+    rgba(153, 226, 232, 0.08) 38%,
+    transparent 74%
+  );
+  animation: caustica-respiro var(--ciclo-caustica) ease-in-out infinite;
+}
+
+.caustiche-shell::after {
+  background: radial-gradient(
+    42% 50% at 32% 12%,
+    rgba(126, 232, 250, 0.1) 0%,
+    transparent 65%
+  ),
+  radial-gradient(
+    36% 48% at 72% 16%,
+    rgba(255, 248, 231, 0.09) 0%,
+    transparent 62%
+  );
+  animation: caustica-deriva 15s ease-in-out infinite alternate;
+}
+
+/* Quando la scena WebGL è attiva, attenua leggermente il velo caustico CSS
+   per non competere con i raggi reali del canvas ma mantenere il tremolio vivo */
+skene-scena[data-scena-pronta] .caustiche-shell::before {
+  opacity: 0.55;
+}
+
+/* ==========================================================================
+   2. UI del caricamento (guidata solo dai segnali del runtime skene)
+   Senza JS <progress hidden> resta nascosto → zero UI di caricamento.
+   ========================================================================== */
+
+progress[data-skene-progresso] {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: var(--z-progresso);
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: rgba(126, 232, 250, 0.12);
+  pointer-events: none;
+}
+
+progress[data-skene-progresso]::-webkit-progress-bar {
+  background: rgba(126, 232, 250, 0.12);
+}
+
+progress[data-skene-progresso]::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--bio-ciano-alone), var(--bio-ciano-nucleo), var(--luce-sole));
+  box-shadow: 0 0 14px rgba(126, 232, 250, 0.75);
+  transition: width 160ms linear;
+}
+
+progress[data-skene-progresso]::-moz-progress-bar {
+  background: linear-gradient(90deg, var(--bio-ciano-alone), var(--bio-ciano-nucleo), var(--luce-sole));
+  box-shadow: 0 0 14px rgba(126, 232, 250, 0.75);
+}
+
+/* Capsula di stato caricamento: nascosta per default e senza JS */
+.caricamento-ui {
+  position: fixed;
+  left: 50%;
+  bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-caricamento);
+  width: min(24rem, calc(100vw - 2rem));
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--raggio-card);
+  background: var(--superficie-pannello);
+  backdrop-filter: blur(var(--sfocatura-pannello));
+  -webkit-backdrop-filter: blur(var(--sfocatura-pannello));
+  border: 1px solid var(--bordo-hairline);
+  box-shadow: var(--ombra-pannello);
+  display: none;
+  flex-direction: column;
+  gap: 0.65rem;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+/* Visibile SOLO mentre <progress data-skene-progresso> non è hidden,
+   oppure quando il runtime propone la vista rapida (> 10 s senza primo frame) */
+progress[data-skene-progresso]:not([hidden]) ~ .caricamento-ui,
+skene-scena[data-proponi-vista-rapida]:not([data-scena-pronta]):not([data-livello="statico"]) .caricamento-ui {
+  display: flex;
+  animation: comparsa-dolce var(--durata-media) var(--curva-acqua) both;
+}
+
+.caricamento-riga {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.caricamento-onda {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.caricamento-onda::before,
+.caricamento-onda::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--bio-ciano-nucleo);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: onda-espansione 2.6s var(--curva-acqua) infinite;
+}
+
+.caricamento-onda::after {
+  animation-delay: 1.3s;
+}
+
+.caricamento-nucleo {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bio-ciano-nucleo);
+  box-shadow: 0 0 10px var(--bio-ciano-alone);
+  will-change: transform, opacity;
+  animation: lume-respiro 2.2s ease-in-out infinite;
+}
+
+.caricamento-testo {
+  margin: 0;
+  font-size: var(--testo-comando);
+  letter-spacing: var(--tracking-comando);
+  color: var(--testo-primario);
+}
+
+.caricamento-traccia {
+  position: relative;
+  height: 3px;
+  width: 100%;
+  border-radius: var(--raggio-pillola);
+  background: rgba(165, 243, 252, 0.14);
+  overflow: hidden;
+}
+
+.caricamento-riempimento {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform: scaleX(var(--skene-caricamento, 0.08));
+  background: linear-gradient(90deg, var(--bio-ciano-alone), var(--bio-ciano-nucleo), var(--luce-sole));
+  transition: transform 180ms linear;
+  will-change: transform;
+}
+
+.caricamento-riflesso {
+  position: absolute;
+  inset: 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, rgba(255, 248, 231, 0.72), transparent);
+  will-change: transform, opacity;
+  animation: riflesso-scorrimento 2.2s ease-in-out infinite;
+}
+
+/* Suggerimento vista rapida dopo 10 s (data-proponi-vista-rapida) */
+.caricamento-lento {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--bordo-hairline-tenue);
+  font-size: var(--testo-meta);
+  color: var(--testo-secondario);
+}
+
+skene-scena[data-proponi-vista-rapida] .caricamento-lento {
+  display: flex;
+}
+
+.caricamento-lento a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding: 0 0.85rem;
+  border-radius: var(--raggio-pillola);
+  border: 1px solid var(--bordo-hairline-hover);
+  background: rgba(126, 232, 250, 0.12);
+  color: var(--testo-primario);
+  font-size: var(--testo-comando);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.caricamento-lento a:hover {
+  background: rgba(126, 232, 250, 0.22);
+}
+
+/* Nota discreta quando il runtime rinuncia alla scena 3D (statico) */
+.stato-statico {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: var(--spazio-4);
+  font-family: var(--font-mono);
+  font-size: var(--testo-meta);
+  letter-spacing: var(--tracking-meta);
+  color: var(--testo-secondario);
+}
+
+.stato-statico-punto {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fondale-caldo-alone);
+  flex: none;
+}
+
+skene-scena[data-livello="statico"] .stato-statico {
+  display: inline-flex;
+}
+
+/* ==========================================================================
+   1. Barra comandi fissa (in alto) + Shell d'ingresso (soglia)
+   ========================================================================== */
+
+.barra-superiore {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-chrome);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spazio-3);
+  padding: calc(0.75rem + env(safe-area-inset-top, 0px)) clamp(1rem, 3.2vw, 2.5rem) 0.75rem;
+  pointer-events: none;
+}
+
+/* Sfumatura superiore leggerissima per garantire contrasto AA sopra la luce di soglia */
+.barra-superiore::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -2rem 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(3, 18, 30, 0.62) 0%, rgba(3, 18, 30, 0.18) 65%, transparent 100%);
+  pointer-events: none;
+}
+
+.marchio-shell {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: var(--target-min);
+  min-width: var(--target-min);
+  padding: 0 0.35rem;
+  border-radius: var(--raggio-pillola);
+  color: var(--testo-primario);
+  text-decoration: none;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-nome);
+  text-shadow: var(--ombra-testo-scena);
+  white-space: nowrap;
+}
+
+.marchio-faro {
+  border: 1px solid var(--bordo-hairline);
+  background: var(--superficie-pillola);
+  backdrop-filter: blur(var(--sfocatura-pillola));
+  -webkit-backdrop-filter: blur(var(--sfocatura-pillola));
+  padding: 0;
+  transition: border-color var(--durata-rapida) ease, background-color var(--durata-rapida) ease;
+}
+
+.marchio-faro:hover {
+  border-color: var(--bordo-hairline-hover);
+  background: var(--superficie-pillola-hover);
+}
+
+.marchio-lume {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bio-ciano-nucleo);
+  box-shadow: 0 0 12px var(--bio-ciano-alone), 0 0 22px rgba(34, 211, 238, 0.45);
+  will-change: transform, opacity;
+  animation: lume-respiro var(--ciclo-lume) ease-in-out infinite;
+}
+
+.comandi-shell {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: nowrap;
+}
+
+.pillola-comando {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: var(--target-min);
+  min-width: var(--target-min);
+  padding: 0 0.85rem;
+  border-radius: var(--raggio-pillola);
+  border: 1px solid var(--bordo-hairline);
+  background: var(--superficie-pillola);
+  backdrop-filter: blur(var(--sfocatura-pillola));
+  -webkit-backdrop-filter: blur(var(--sfocatura-pillola));
+  color: var(--testo-primario);
+  font-family: var(--font-sans);
+  font-size: var(--testo-comando);
+  font-weight: 500;
+  letter-spacing: var(--tracking-comando);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--durata-rapida) ease,
+    border-color var(--durata-rapida) ease,
+    transform var(--durata-rapida) var(--curva-acqua);
+}
+
+.pillola-comando:hover {
+  background: var(--superficie-pillola-hover);
+  border-color: var(--bordo-hairline-hover);
+  color: var(--luce-sole);
+  transform: translateY(-1px);
+}
+
+.pillola-comando:active {
+  transform: translateY(0);
+}
+
+.pillola-lingua {
+  min-width: var(--target-min);
+  padding: 0 0.7rem;
+  font-family: var(--font-mono);
+  font-size: var(--testo-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+/* 3. Interruttore audio (nascosto con hidden finché data-audio-disponibile non appare) */
+.comando-audio {
+  min-width: var(--target-min);
+  padding: 0 0.65rem;
+}
+
+.comando-audio[hidden] {
+  display: none;
+}
+
+.comando-audio svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.comando-audio .audio-onde {
+  opacity: 0;
+  transform: scale(0.85);
+  transform-origin: center;
+  transition: opacity var(--durata-rapida) ease, transform var(--durata-rapida) var(--curva-acqua);
+}
+
+.comando-audio .audio-muto {
+  opacity: 1;
+  transition: opacity var(--durata-rapida) ease;
+}
+
+.comando-audio[aria-pressed="true"] {
+  border-color: var(--bordo-hairline-hover);
+  background: rgba(34, 211, 238, 0.16);
+}
+
+.comando-audio[aria-pressed="true"] .audio-onde {
+  opacity: 1;
+  transform: scale(1);
+  animation: lume-respiro 2.8s ease-in-out infinite;
+}
+
+.comando-audio[aria-pressed="true"] .audio-muto {
+  opacity: 0;
+}
+
+/* Rivelato automaticamente quando chi implementa WebAudio imposta data-audio-disponibile */
+skene-scena[data-audio-disponibile] [data-skene-audio][hidden] {
+  display: inline-flex;
+}
+
+/* Su schermi stretti (390 px) tieni la barra pulita senza traboccare */
+@media (max-width: 520px) {
+  .marchio-testo {
+    display: none;
+  }
+
+  .pillola-comando {
+    padding: 0 0.72rem;
+    font-size: 0.78rem;
+  }
+}
+
+/* Header d'ingresso (Soglia): arioso, editoriale, lascia spazio al 3D */
+.soglia-ingresso {
+  position: relative;
+  z-index: var(--z-contenuto);
+  min-height: 100svh;
+  max-width: var(--larghezza-contenuto);
+  margin: 0 auto;
+  padding: clamp(5.5rem, 13vh, 8.2rem) clamp(1.15rem, 4vw, 2.5rem) clamp(5.5rem, 11vh, 7.2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--spazio-6);
+}
+
+.soglia-identita {
+  max-width: 34rem;
+}
+
+.soglia-identita h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4.4vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: var(--tracking-nome);
+  color: var(--testo-primario);
+  text-shadow: var(--ombra-testo-scena);
+}
+
+.soglia-identita .ruolo {
+  margin: var(--spazio-3) 0 0;
+  font-size: clamp(0.95rem, 1.3vw, 1.0625rem);
+  font-weight: 500;
+  color: var(--luce-cresta);
+  letter-spacing: 0.005em;
+  text-shadow: var(--ombra-testo-scena);
+}
+
+.soglia-identita .riga {
+  margin: var(--spazio-2) 0 0;
+  max-width: 48ch;
+  font-size: var(--testo-corpo);
+  color: var(--testo-secondario);
+  text-shadow: var(--ombra-testo-scena);
+}
+
+.soglia-azioni {
+  margin-top: var(--spazio-5);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.azione-soglia {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--target-min);
+  padding: 0 1.05rem;
+  border-radius: var(--raggio-pillola);
+  border: 1px solid var(--bordo-hairline);
+  background: var(--superficie-pillola);
+  backdrop-filter: blur(var(--sfocatura-pillola));
+  -webkit-backdrop-filter: blur(var(--sfocatura-pillola));
+  color: var(--testo-primario);
+  font-size: var(--testo-comando);
+  font-weight: 500;
+  letter-spacing: var(--tracking-comando);
+  text-decoration: none;
+  transition:
+    border-color var(--durata-rapida) ease,
+    background-color var(--durata-rapida) ease,
+    transform var(--durata-rapida) var(--curva-acqua);
+}
+
+.azione-soglia:hover {
+  border-color: var(--bordo-hairline-hover);
+  background: var(--superficie-pillola-hover);
+  color: var(--luce-sole);
+  transform: translateY(-1px);
+}
+
+.azione-soglia-primaria {
+  border-color: rgba(126, 232, 250, 0.42);
+  background: rgba(12, 61, 82, 0.54);
+}
+
+/* Segnale di discesa vivo (tremolio/goccia verticale) */
+.invito-discesa {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding-bottom: var(--spazio-4);
+  color: var(--testo-secondario);
+  text-shadow: var(--ombra-testo-scena);
+  pointer-events: none;
+}
+
+.invito-filo {
+  position: relative;
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(180deg, rgba(217, 246, 244, 0.65), rgba(126, 232, 250, 0.1));
+  overflow: hidden;
+}
+
+.invito-filo::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: -1px;
+  width: 3px;
+  height: 14px;
+  border-radius: var(--raggio-pillola);
+  background: var(--bio-ciano-nucleo);
+  will-change: transform, opacity;
+  animation: goccia-discesa 3.2s var(--curva-acqua) infinite;
+}
+
+.invito-testo {
+  padding: 0.22rem 0.72rem;
+  border-radius: var(--raggio-pillola);
+  background: rgba(3, 13, 25, 0.56);
+  border: 1px solid var(--bordo-hairline-tenue);
+  font-size: var(--testo-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+  color: var(--testo-primario);
+  will-change: opacity, transform;
+  animation: deriva-leggera var(--ciclo-deriva) ease-in-out infinite;
+}
+
+progress[data-skene-progresso]:not([hidden]) ~ header .invito-discesa,
+skene-scena[data-proponi-vista-rapida]:not([data-scena-pronta]) .invito-discesa {
+  opacity: 0;
+}
+
+/* ==========================================================================
+   Percorso rapido sempre raggiungibile (<nav class="vista-rapida" id="vista-rapida">)
+   ========================================================================== */
+
+nav.vista-rapida {
+  position: fixed;
+  left: 50%;
+  bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: var(--z-nav);
+  width: min(38rem, calc(100vw - 1rem));
+  padding: 0.25rem;
+  border-radius: var(--raggio-pillola);
+  border: 1px solid var(--bordo-hairline);
+  background: var(--superficie-pannello);
+  backdrop-filter: blur(var(--sfocatura-pannello));
+  -webkit-backdrop-filter: blur(var(--sfocatura-pannello));
+  box-shadow: 0 12px 36px rgba(1, 6, 14, 0.58), inset 0 1px 0 rgba(165, 243, 252, 0.14);
+  transition: border-color var(--durata-media) ease, box-shadow var(--durata-media) ease;
+}
+
+skene-scena[data-proponi-vista-rapida] nav.vista-rapida {
+  border-color: var(--bordo-hairline-hover);
+  box-shadow: 0 0 0 3px rgba(126, 232, 250, 0.2), 0 14px 40px rgba(1, 6, 14, 0.65);
+}
+
+nav.vista-rapida ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.15rem;
+}
+
+nav.vista-rapida li {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+nav.vista-rapida a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: var(--target-min);
+  padding: 0 0.45rem;
+  border-radius: var(--raggio-pillola);
+  color: var(--testo-secondario);
+  font-size: var(--testo-comando);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    color var(--durata-rapida) ease,
+    background-color var(--durata-rapida) ease;
+}
+
+nav.vista-rapida a:hover,
+nav.vista-rapida a:focus-visible {
+  color: var(--testo-primario);
+  background: rgba(126, 232, 250, 0.12);
+}
+
+.lume-nav {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--bio-ciano-nucleo);
+  box-shadow: 0 0 8px var(--bio-ciano-alone);
+  will-change: transform, opacity;
+  animation: lume-respiro var(--ciclo-lume) ease-in-out infinite;
+}
+
+nav.vista-rapida li:nth-child(2) .lume-nav {
+  background: var(--bio-viola-chiaro);
+  box-shadow: 0 0 8px var(--bio-viola-nucleo);
+  animation-delay: -0.8s;
+}
+
+nav.vista-rapida li:nth-child(3) .lume-nav {
+  background: var(--notte-caldo-alone);
+  box-shadow: 0 0 8px var(--notte-caldo-alone);
+  animation-delay: -1.6s;
+}
+
+nav.vista-rapida li:nth-child(4) .lume-nav {
+  background: var(--fondale-caldo-centro);
+  box-shadow: 0 0 8px var(--fondale-caldo-alone);
+  animation-delay: -2.4s;
+}
+
+nav.vista-rapida li:nth-child(5) .lume-nav {
+  background: var(--luce-sole);
+  box-shadow: 0 0 8px var(--fondale-caldo-alone);
+  animation-delay: -3.2s;
+}
+
+@media (max-width: 440px) {
+  nav.vista-rapida a {
+    font-size: 0.7rem;
+    gap: 0.22rem;
+    padding: 0 0.25rem;
+  }
+
+  .lume-nav {
+    width: 4px;
+    height: 4px;
+  }
+}
+
+/* ==========================================================================
+   Contenuto principale (<main>) — 4 tappe con forme distinte
+   Nessun fondo pieno che copra il canvas WebGL durante lo scroll.
+   ========================================================================== */
+
+.flusso-profondita {
+  position: relative;
+  /* Nessuno z-index qui: evita di creare uno stacking context che intrappoli
+     section#prodotti (pannello fisso z-index 80) sotto velo/barra/nav */
+  max-width: var(--larghezza-contenuto);
+  margin: 0 auto;
+  padding: 0 clamp(1.15rem, 4vw, 2.5rem) calc(7.5rem + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5rem, 14vh, 9.5rem);
+}
+
+.sezione-testata {
+  margin-bottom: var(--spazio-5);
+  max-width: var(--larghezza-colonna);
+}
+
+.sezione-occhietto {
+  margin: 0 0 var(--spazio-2);
+  font-family: var(--font-mono);
+  font-size: var(--testo-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--bio-ciano-nucleo);
+  text-shadow: var(--ombra-testo-scena);
+}
+
+.sezione-testata h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--testo-titolo-sezione);
+  line-height: 1.12;
+  letter-spacing: var(--tracking-nome);
+  color: var(--testo-primario);
+  text-shadow: var(--ombra-testo-scena);
+}
+
+.sezione-sottotitolo {
+  margin: var(--spazio-2) 0 0;
+  font-size: var(--testo-corpo);
+  color: var(--testo-secondario);
+  text-shadow: var(--ombra-testo-scena);
+}
+
+/* Segnaposto silenzioso per il capitolo prodotti quando in JS lo mostra il pannello */
+.capitolo-prodotti-invito {
+  display: none;
+  max-width: 28rem;
+  padding: var(--spazio-5) 0;
+}
+
+skene-scena[data-pannello-pronto]:not([data-livello="statico"]) .capitolo-prodotti-invito {
+  display: block;
+}
+
+.capitolo-prodotti-invito p {
+  margin: var(--spazio-2) 0 var(--spazio-4);
+  font-size: var(--testo-corpo);
+  color: var(--testo-secondario);
+  text-shadow: var(--ombra-testo-scena);
+}
+
+/* ==========================================================================
+   4. Sezione / Pannello PRODOTTI (stesso contenuto di /{en,it}/open-source/)
+   ========================================================================== */
+
+/* Velo dietro al pannello aperto */
+.velo-pannello {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-velo);
+  background: var(--velo-pannello);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--durata-media) var(--curva-acqua);
+}
+
+skene-scena[data-pannello-aperto] .velo-pannello {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* In modalità senza JS o statica: <section id="prodotti"> sta nel flusso normale */
+section#prodotti {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Barra superiore del pannello: nascosta senza JS (nessun pulsante Chiudi finto) */
+.pannello-testa {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spazio-4);
+  margin-bottom: var(--spazio-5);
+}
+
+.pannello-testa h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--testo-titolo-sezione);
+  line-height: 1.12;
+  color: var(--testo-primario);
+  text-shadow: var(--ombra-testo-scena);
+}
+
+.pulsante-chiudi {
+  flex: none;
+  width: var(--target-min);
+  height: var(--target-min);
+  border-radius: 50%;
+  border: 1px solid var(--bordo-hairline);
+  background: var(--superficie-pillola);
+  color: var(--testo-primario);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color var(--durata-rapida) ease,
+    border-color var(--durata-rapida) ease,
+    transform var(--durata-rapida) var(--curva-acqua);
+}
+
+.pulsante-chiudi[hidden] {
+  display: none;
+}
+
+.pulsante-chiudi:hover {
+  background: rgba(126, 232, 250, 0.14);
+  border-color: var(--bordo-hairline-hover);
+  transform: rotate(90deg);
+}
+
+.pulsante-chiudi svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+/* Quando il JS attiva la modalità pannello (scena WebGL non statica),
+   <section id="prodotti"> diventa il pannello vitreo scorrevole a destra */
+skene-scena[data-pannello-pronto]:not([data-livello="statico"]) section#prodotti {
+  position: fixed;
+  top: clamp(0.75rem, 2vh, 1.5rem);
+  right: clamp(0.75rem, 2vw, 1.75rem);
+  bottom: clamp(0.75rem, 2vh, 1.5rem);
+  z-index: var(--z-pannello);
+  width: min(var(--larghezza-pannello), calc(100vw - 1.5rem));
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--raggio-pannello);
+  border: 1px solid var(--bordo-hairline);
+  background: var(--superficie-pannello-forte);
+  backdrop-filter: blur(var(--sfocatura-pannello));
+  -webkit-backdrop-filter: blur(var(--sfocatura-pannello));
+  box-shadow: var(--ombra-pannello);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(28px, 0, 0);
+  transition:
+    opacity var(--durata-media) var(--curva-acqua),
+    transform var(--durata-media) var(--curva-acqua),
+    visibility 0s linear var(--durata-media);
+}
+
+skene-scena[data-pannello-pronto]:not([data-livello="statico"]) section#prodotti::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--bio-ciano-nucleo), transparent);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+skene-scena[data-pannello-pronto]:not([data-livello="statico"]) section#prodotti[data-aperto] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity var(--durata-media) var(--curva-acqua),
+    transform var(--durata-media) var(--curva-acqua),
+    visibility 0s linear 0s;
+}
+
+skene-scena[data-pannello-pronto]:not([data-livello="statico"]) section#prodotti .pannello-testa {
+  margin: 0;
+  padding: 1.25rem 1.35rem 1rem;
+  border-bottom: 1px solid var(--bordo-hairline-tenue);
+  background: rgba(2, 10, 20, 0.45);
+}
+
+skene-scena[data-pannello-pronto]:not([data-livello="statico"]) section#prodotti .pannello-testa h2 {
+  font-size: var(--testo-titolo-pannello);
+  text-shadow: none;
+}
+
+skene-scena[data-pannello-pronto]:not([data-livello="statico"]) section#prodotti .pannello-corpo {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.15rem 1.35rem 1.5rem;
+  flex: 1 1 auto;
+}
+
+/* Griglia prodotti: 1 colonna nel pannello, 2 colonne su pagina dedicata / flusso desktop */
+.prodotti-lista {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+}
+
+@media (min-width: 820px) {
+  .pagina-open-source .prodotti-lista,
+  skene-scena:not([data-pannello-pronto]) .prodotti-lista,
+  skene-scena[data-livello="statico"] .prodotti-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+}
+
+.prodotto-scheda {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.25rem 1.3rem;
+  border-radius: var(--raggio-card);
+  border: 1px solid var(--bordo-hairline);
+  background: var(--superficie-pannello);
+  backdrop-filter: blur(var(--sfocatura-pannello));
+  -webkit-backdrop-filter: blur(var(--sfocatura-pannello));
+  transition:
+    border-color var(--durata-rapida) ease,
+    transform var(--durata-rapida) var(--curva-acqua);
+}
+
+.prodotto-scheda:hover {
+  border-color: var(--bordo-hairline-hover);
+}
+
+/* Evidenziazione del prodotto specifico cliccato dalla scena 3D */
+.prodotto-scheda[data-selezionato] {
+  border-color: var(--bio-ciano-nucleo);
+  box-shadow: 0 0 0 1px rgba(126, 232, 250, 0.35), 0 10px 30px rgba(34, 211, 238, 0.14);
+}
+
+.prodotto-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.prodotto-indice {
+  font-family: var(--font-mono);
+  font-size: var(--testo-meta);
+  letter-spacing: var(--tracking-meta);
+  font-variant-numeric: tabular-nums;
+  color: var(--bio-ciano-nucleo);
+}
+
+.prodotto-repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 36px;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--raggio-pillola);
+  border: 1px solid var(--bordo-hairline-tenue);
+  background: rgba(126, 232, 250, 0.05);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--testo-secondario);
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.prodotto-repo:hover {
+  border-color: var(--bordo-hairline-hover);
+  color: var(--testo-primario);
+}
+
+.prodotto-scheda h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: var(--testo-titolo-voce);
+  line-height: 1.2;
+}
+
+.prodotto-scheda h3 a {
+  color: var(--testo-primario);
+  text-decoration: none;
+}
+
+.prodotto-scheda h3 a:hover {
+  color: var(--bio-ciano-nucleo);
+}
+
+.prodotto-testo {
+  margin: 0;
+  font-size: var(--testo-corpo);
+  line-height: 1.6;
+  color: var(--testo-secondario);
+}
+
+.prodotto-misure {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.misura-blocco {
+  padding: 0.85rem 0.95rem;
+  border-radius: var(--raggio-misura);
+  border: 1px solid var(--bordo-hairline-tenue);
+  background: var(--superficie-misura);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.misura-valore {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--bio-ciano-nucleo);
+}
+
+.misura-descrizione {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--testo-primario);
+}
+
+.misura-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--bordo-hairline-tenue);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--testo-attenuato);
+}
+
+.misura-fonte {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 36px;
+  color: var(--bio-ciano-impulso);
+  text-decoration: none;
+}
+
+.misura-fonte:hover {
+  color: var(--luce-sole);
+  text-decoration: underline;
+}
+
+.pannello-piede {
+  margin-top: var(--spazio-5);
+  padding-top: var(--spazio-4);
+  border-top: 1px solid var(--bordo-hairline-tenue);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spazio-3);
+  flex-wrap: wrap;
+}
+
+.link-pagina-prodotti {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: var(--target-min);
+  padding: 0 0.95rem;
+  border-radius: var(--raggio-pillola);
+  border: 1px solid var(--bordo-hairline);
+  background: rgba(126, 232, 250, 0.06);
+  color: var(--testo-primario);
+  font-size: var(--testo-comando);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.link-pagina-prodotti:hover {
+  border-color: var(--bordo-hairline-hover);
+  background: rgba(126, 232, 250, 0.14);
+}
+
+/* ==========================================================================
+   Sezione INSIGHT (Medusa — filo verticale bioluminescente ciano/viola)
+   ========================================================================== */
+
+section#insight {
+  scroll-margin-top: 5.5rem;
+  max-width: var(--larghezza-colonna);
+}
+
+section#insight .sezione-occhietto {
+  color: var(--bio-viola-chiaro);
+}
+
+.filamento-lista {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spazio-6);
+  padding-left: clamp(1.2rem, 3vw, 2rem);
+}
+
+.filamento-lista::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    var(--bio-ciano-nucleo) 0%,
+    var(--bio-viola-chiaro) 55%,
+    rgba(139, 92, 246, 0.12) 100%
+  );
+}
+
+.filamento-voce {
+  position: relative;
+  padding: 1.2rem 1.35rem;
+  border-radius: var(--raggio-card);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  background: var(--superficie-sezione);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.filamento-voce::before {
+  content: "";
+  position: absolute;
+  top: 1.55rem;
+  left: calc(-1 * clamp(1.2rem, 3vw, 2rem) - 3.5px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bio-viola-chiaro);
+  box-shadow: 0 0 12px var(--bio-viola-nucleo);
+}
+
+.filamento-testa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.filamento-voce h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: var(--testo-titolo-voce);
+  color: var(--testo-primario);
+}
+
+.filamento-dettaglio {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--testo-meta);
+  letter-spacing: var(--tracking-meta);
+  color: var(--bio-viola-chiaro);
+}
+
+.filamento-punti {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.filamento-punti li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: var(--testo-corpo);
+  color: var(--testo-secondario);
+}
+
+.filamento-punti li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 5px;
+  height: 1px;
+  background: var(--bio-ciano-nucleo);
+}
+
+/* ==========================================================================
+   Sezione INFRASTRUTTURA (Notte — costellazione di 4 nodi caldi)
+   ========================================================================== */
+
+section#infrastruttura {
+  scroll-margin-top: 5.5rem;
+}
+
+section#infrastruttura .sezione-occhietto {
+  color: var(--notte-caldo-alone);
+}
+
+.nodi-costellazione {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 720px) {
+  .nodi-costellazione {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.nodo-macchina {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--raggio-card);
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  background: rgba(3, 10, 22, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.nodo-macchina::after {
+  content: "";
+  position: absolute;
+  inset: auto 1.35rem 0 1.35rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.35), transparent);
+}
+
+.nodo-nucleo {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  margin-top: 0.2rem;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.nodo-nucleo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 184, 107, 0.42);
+  will-change: transform, opacity;
+  animation: onda-calda var(--ciclo-contatto) ease-in-out infinite;
+}
+
+.nodo-nucleo::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--notte-caldo-centro);
+  box-shadow: 0 0 14px var(--notte-caldo-alone);
+  will-change: transform, opacity;
+  animation: lume-respiro var(--ciclo-contatto) ease-in-out infinite;
+}
+
+.nodo-macchina:nth-child(2) .nodo-nucleo::before,
+.nodo-macchina:nth-child(2) .nodo-nucleo::after {
+  animation-delay: -1.25s;
+}
+
+.nodo-macchina:nth-child(3) .nodo-nucleo::before,
+.nodo-macchina:nth-child(3) .nodo-nucleo::after {
+  animation-delay: -2.5s;
+}
+
+.nodo-macchina:nth-child(4) .nodo-nucleo::before,
+.nodo-macchina:nth-child(4) .nodo-nucleo::after {
+  animation-delay: -3.75s;
+}
+
+.nodo-testo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nodo-nome {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--testo-secondario-notte);
+  line-height: 1.2;
+}
+
+.nodo-classe {
+  font-size: var(--testo-etichetta);
+  color: var(--testo-secondario);
+}
+
+/* ==========================================================================
+   Sezione CV (Fondale — chiusura calda su registro editoriale)
+   ========================================================================== */
+
+section#cv {
+  scroll-margin-top: 5.5rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: var(--raggio-pannello);
+  border: 1px solid var(--bordo-caldo);
+  background:
+    radial-gradient(65% 45% at 50% 0%, rgba(255, 213, 153, 0.09) 0%, transparent 72%),
+    rgba(6, 12, 20, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--testo-primario-fondale);
+}
+
+section#cv .sezione-occhietto {
+  color: var(--fondale-caldo-alone);
+}
+
+section#cv .sezione-testata h2 {
+  color: var(--testo-primario-fondale);
+}
+
+.cv-sintesi {
+  margin: 0 0 var(--spazio-6);
+  max-width: 62ch;
+  font-size: clamp(0.98rem, 1.3vw, 1.0625rem);
+  line-height: 1.7;
+  color: var(--testo-primario-fondale);
+}
+
+/* Registro competenze a due colonne (niente card ripetute) */
+.cv-competenze {
+  margin: 0 0 var(--spazio-6);
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--bordo-caldo);
+}
+
+.cv-competenza-riga {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.25rem 1.5rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(255, 213, 153, 0.14);
+}
+
+@media (min-width: 680px) {
+  .cv-competenza-riga {
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+.cv-competenze dt {
+  font-family: var(--font-mono);
+  font-size: var(--testo-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--fondale-caldo-alone);
+}
+
+.cv-competenze dd {
+  margin: 0;
+  font-size: var(--testo-corpo);
+  color: rgba(245, 239, 230, 0.9);
+}
+
+.cv-percorso {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spazio-5);
+  margin-bottom: var(--spazio-6);
+}
+
+@media (min-width: 760px) {
+  .cv-percorso {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cv-voce {
+  padding-top: var(--spazio-3);
+  border-top: 1px solid rgba(255, 213, 153, 0.2);
+}
+
+.cv-voce h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.25rem;
+  color: var(--testo-primario-fondale);
+}
+
+.cv-dettaglio {
+  margin: 0.25rem 0 0.55rem;
+  font-family: var(--font-mono);
+  font-size: var(--testo-meta);
+  letter-spacing: var(--tracking-meta);
+  color: var(--fondale-caldo-alone);
+}
+
+.cv-voce ul {
+  margin: 0.45rem 0 0;
+  padding-left: 1.1rem;
+  color: rgba(245, 239, 230, 0.88);
+  font-size: var(--testo-corpo);
+}
+
+.cv-nota,
+.cv-lingue {
+  margin: 0.45rem 0 0;
+  font-size: var(--testo-corpo);
+  color: rgba(245, 239, 230, 0.86);
+}
+
+.cv-contatti {
+  margin-top: var(--spazio-5);
+  padding-top: var(--spazio-5);
+  border-top: 1px solid var(--bordo-caldo);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spazio-3);
+}
+
+.cv-contatti-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.faro-contatto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: var(--target-min);
+  padding: 0 1.05rem;
+  border-radius: var(--raggio-pillola);
+  border: 1px solid var(--bordo-caldo);
+  background: rgba(255, 213, 153, 0.08);
+  color: var(--fondale-caldo-centro);
+  font-size: var(--testo-comando);
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color var(--durata-rapida) ease, background-color var(--durata-rapida) ease;
+}
+
+.faro-contatto:hover {
+  border-color: var(--bordo-caldo-hover);
+  background: rgba(255, 213, 153, 0.16);
+  color: var(--luce-sole);
+}
+
+.faro-punto {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--fondale-caldo-centro);
+  box-shadow: 0 0 12px var(--fondale-caldo-alone);
+  will-change: opacity, transform;
+  animation: contatto-respiro var(--ciclo-contatto) ease-in-out infinite;
+}
+
+.cv-zona {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--testo-meta);
+  letter-spacing: var(--tracking-meta);
+  color: rgba(245, 239, 230, 0.72);
+}
+
+/* ==========================================================================
+   Pagine dedicate /{en,it}/open-source/ (zero JS, stesso linguaggio)
+   ========================================================================== */
+
+.pagina-open-source {
+  position: relative;
+  min-height: 100svh;
+  max-width: var(--larghezza-contenuto);
+  margin: 0 auto;
+  padding: clamp(5.5rem, 11vh, 7.5rem) clamp(1.15rem, 4vw, 2.5rem) var(--spazio-8);
+}
+
+.pagina-open-source .testata-pagina {
+  max-width: var(--larghezza-colonna);
+  margin-bottom: var(--spazio-6);
+}
+
+.pagina-open-source .testata-pagina h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  color: var(--testo-primario);
+  text-shadow: var(--ombra-testo-scena);
+}
+
+.pagina-open-source .testata-pagina p {
+  margin: var(--spazio-3) 0 0;
+  font-size: var(--testo-corpo);
+  color: var(--testo-secondario);
+}
+
+/* ==========================================================================
+   Keyframes (esclusivamente transform e opacity)
+   ========================================================================== */
+
+@keyframes caustica-respiro {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, 1.5%, 0) scale(1.04);
+  }
+}
+
+@keyframes caustica-deriva {
+  0% {
+    opacity: 0.55;
+    transform: translate3d(-2.5%, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0.9;
+    transform: translate3d(2.5%, 2%, 0) scale(1.03);
+  }
+}
+
+@keyframes lume-respiro {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes contatto-respiro {
+  0%,
+  100% {
+    opacity: 0.84;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes onda-espansione {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes onda-calda {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 0.68;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes riflesso-scorrimento {
+  0% {
+    opacity: 0;
+    transform: translate3d(-120%, 0, 0);
+  }
+  40%,
+  60% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(340%, 0, 0);
+  }
+}
+
+@keyframes goccia-discesa {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 48px, 0);
+  }
+}
+
+@keyframes deriva-leggera {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, 2px, 0);
+  }
+}
+
+@keyframes comparsa-dolce {
+  from {
+    opacity: 0;
+    transform: translate3d(-50%, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ==========================================================================
+   Accessibilità: prefers-reduced-motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .caustiche-shell::before,
+  .caustiche-shell::after,
+  .marchio-lume,
+  .lume-nav,
+  .invito-filo::after,
+  .invito-testo,
+  .caricamento-onda::before,
+  .caricamento-onda::after,
+  .caricamento-nucleo,
+  .caricamento-riflesso,
+  .nodo-nucleo::before,
+  .nodo-nucleo::after,
+  .faro-punto {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Racconto 3D (components/Racconto.astro, styles/racconto.css)
+   Con la scena la pagina è lunga quanto lo storyboard e le ancore seguono le figure; senza scena (statico,
+   niente JS) restano i capitoli del flusso. Il livello è scritto prima dello ScrollTrigger: l'altezza è già giusta.
+   ========================================================================== */
+
+.racconto { display: none; }
+
+skene-scena[data-livello]:not([data-livello="statico"]) { height: var(--altezza-racconto); }
+
+skene-scena[data-livello]:not([data-livello="statico"]) .racconto { display: block; }
+
+skene-scena[data-livello]:not([data-livello="statico"]) .capitolo-invito,
+skene-scena[data-livello]:not([data-livello="statico"]) .capitolo-prodotti-invito { display: none; }

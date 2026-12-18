@@ -1,0 +1,81 @@
+---
+import { dati, percorso, t, temi } from "../lib/dati.mjs";
+
+interface Props {
+  lingua: "it" | "en";
+}
+
+const { lingua } = Astro.props;
+const h = t(lingua).home.siti;
+const servizi = dati.servizi.filter((v) => v.gruppo === "siti");
+const home = percorso(lingua, "home");
+const temiPath = percorso(lingua, "temi");
+const anteprimeIds = ["cantina", "ristorante", "officina", "bottega"];
+const campioni = anteprimeIds.map((id, i) => {
+  const trovato = temi.temi.find((v) => v.id === id) ?? temi.temi[i];
+  return {
+    id: trovato.id,
+    nome: h.temi[i] ?? trovato.nome[lingua],
+    c: trovato.token.chiaro,
+  };
+});
+---
+
+<section class="sezione" id="siti" aria-labelledby="t-siti">
+  <div class="contenitore">
+    <header class="testa-sezione">
+      <p class="etichetta-sezione">{h.sopra}</p>
+      <h2 id="t-siti" class="titolo-sezione">{h.titolo}</h2>
+      <p class="lead">{h.intro}</p>
+    </header>
+
+    <ul class="indice-siti">
+      {servizi.map((v, i) => (
+        <li class="indice-siti-riga">
+          <span class="indice-num tecnico">0{i + 1}</span>
+          <h3>{v.nome[lingua]}</h3>
+          <p class="tenue">{v.descrizione[lingua]}</p>
+          <div>
+            <a class="link-freccia" href={`${home}?servizio=sito#contatti`}>
+              {h.chiedi}
+              <span class="sr-only"> — {v.nome[lingua]}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="ponte-temi">
+      <div>
+        <h3>{h.ponteTitolo}</h3>
+        <p>{h.ponteTesto}</p>
+        <a class="pulsante" href={temiPath}>{h.ponteBtn} →</a>
+      </div>
+
+      <ul class="mini-temi" aria-label={h.ponteBtn}>
+        {campioni.map((m, i) => (
+          <li>
+            <a
+              class="mini-tema-link"
+              href={`${temiPath}#${m.id}`}
+              style={`--m-fondo:${m.c.fondo};--m-testo:${m.c.testo};--m-acc:${m.c.accento};--m-sec:${m.c.secondario};--m-bordo:${m.c.bordo}`}
+            >
+              <span class="mini-telaio" aria-hidden="true">
+                <i class="mini-barra"></i>
+                <i class="mini-titolo"></i>
+                <i class="mini-riga"></i>
+                <i class="mini-riga corta"></i>
+                <i class="mini-pill"></i>
+              </span>
+              <span class="mini-nome">
+                <span class="tecnico">0{i + 1}</span>
+                <span>{m.nome}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

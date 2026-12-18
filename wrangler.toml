@@ -1,0 +1,18 @@
+# Sito statico su Workers (static assets), dominio bonini.metisnet.dev. Deploy: pnpm build && pnpm exec wrangler deploy
+name = "sito-bonini"
+compatibility_date = "2026-08-01"
+workers_dev = false
+# Worker solo per /api/v1/vivo.json (V3-01); gli asset statici non lo attraversano (run_worker_first spento)
+main = "packages/vivo/worker/src/index.ts"
+
+[assets]
+directory = "./dist"
+
+[[routes]]
+pattern = "bonini.metisnet.dev"
+custom_domain = true
+
+# Namespace KV `vivo` di produzione, creato il 2026-12-15 (decisione KV di V5-02, README §Decisioni dell'handoff in Ergon).
+[[kv_namespaces]]
+binding = "VIVO"
+id = "c964829eec2048d58f165a53838fcce8"

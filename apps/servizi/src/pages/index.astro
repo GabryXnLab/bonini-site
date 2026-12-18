@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/Base.astro";
+import { dati, percorso, t } from "../lib/dati.mjs";
+
+const it = t("it");
+const en = t("en");
+const a = dati.attivita;
+---
+
+<Base
+  lingua="it"
+  pagina="home"
+  isGateway={true}
+  titolo={`${a.nome} — ${a.categoria.it}`}
+  descrizione={it.descrizione}
+>
+  <div class="gateway">
+    <main id="contenuto" class="gateway-main">
+      <div class="contenitore">
+        <div class="gateway-box">
+          <p class="etichetta-sezione">
+            <span class="punto-vivo" aria-hidden="true"></span>
+            <span>{it.home.eyebrow}</span>
+          </p>
+          <h1 class="titolo-display" style="font-size: clamp(2rem, 4.5vw, 3.2rem); margin-bottom: 1rem;">
+            {a.nome}
+          </h1>
+          <p class="lead">{a.categoria.it} · {a.categoria.en}</p>
+
+          <div class="gateway-scelte">
+            <a class="gateway-carta" href={percorso("it", "home")} hreflang="it" lang="it">
+              <strong>Italiano</strong>
+              <span>{it.titolo}</span>
+              <em>Vai al sito in italiano →</em>
+            </a>
+
+            <a class="gateway-carta" href={percorso("en", "home")} hreflang="en" lang="en">
+              <strong>English</strong>
+              <span>{en.titolo}</span>
+              <em>Open the English site →</em>
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="gateway-piede">
+      <div class="contenitore gateway-piede-in">
+        <p>{it.piede.misure}</p>
+        <nav class="gateway-privacy-links" aria-label="Privacy">
+          <a class="piede-link" href={percorso("it", "privacy")} hreflang="it" lang="it">
+            {it.privacy.titolo}
+          </a>
+          <a class="piede-link" href={percorso("en", "privacy")} hreflang="en" lang="en">
+            {en.privacy.titolo}
+          </a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+</Base>

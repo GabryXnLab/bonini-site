@@ -1,0 +1,100 @@
+---
+import { AREE, datiShell, percorsoArea } from "../dati.mjs";
+import { TESTI } from "./testi.mjs";
+import Seo from "./Seo.astro";
+import "../styles/tokens.css";
+import "../styles/vetrina.css";
+import "../styles/pannelli.css";
+
+const {
+  lingua,
+  area,
+  titoloPagina,
+  occhietto,
+  descrizione,
+  sottotitolo = null,
+  hrefAltra = null,
+  tipoSeo = "pagina",
+  classeExtra = "",
+} = Astro.props;
+
+const { cv, ruolo } = datiShell(lingua);
+const t = TESTI[lingua];
+const altra = lingua === "en" ? "it" : "en";
+const hrefHome = lingua === "en" ? "/en/" : "/it/";
+const hrefCv = percorsoArea(lingua, "cv");
+const urlAltra = hrefAltra ?? percorsoArea(altra, area);
+---
+<!doctype html>
+<html lang={lingua}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titoloPagina} — {cv.nome}</title>
+    <link rel="icon" href="data:," />
+    <meta name="description" content={descrizione ?? ruolo} />
+    <Seo
+      lingua={lingua}
+      cv={cv}
+      ruolo={ruolo}
+      percorsoEn={lingua === "en" ? Astro.url.pathname : urlAltra}
+      percorsoIt={lingua === "it" ? Astro.url.pathname : urlAltra}
+      tipo={tipoSeo}
+    />
+  </head>
+  <body id="top">
+    <a class="salta-contenuto" href="#contenuto">{t.salta}</a>
+    <div class="caustiche-shell" aria-hidden="true"></div>
+
+    <header class="barra-superiore">
+      <a class="marchio-shell" href={hrefHome} aria-label={`${cv.nome} — ${t.tornaHome}`}>
+        <span class="marchio-lume" aria-hidden="true"></span>
+        <span class="marchio-testo">{cv.nome}</span>
+      </a>
+      <nav class="comandi-shell" aria-label={t.comandiPrincipali}>
+        <a class="pillola-comando" href={hrefHome}>
+          <span aria-hidden="true">←</span>
+          <span>{t.tornaHome}</span>
+        </a>
+        <a class="pillola-comando" href={hrefCv}>{t.cv}</a>
+        <a
+          class="pillola-comando pillola-lingua"
+          href={urlAltra}
+          hreflang={altra}
+          lang={altra}
+          aria-label={t.linguaNome}
+        >
+          {t.linguaSigla}
+        </a>
+      </nav>
+    </header>
+
+    <main class={`pagina-area pagina-${area} ${classeExtra}`.trim()} id="contenuto">
+      <nav class="nav-aree-pagina" aria-label={t.navAree}>
+        <ul>
+          {AREE.map((a) => (
+            <li>
+              <a
+                href={percorsoArea(lingua, a)}
+                aria-current={a === area ? "page" : undefined}
+              >
+                <span class="nav-area-punto" data-area-punto={a} aria-hidden="true"></span>
+                <span>{t.aree[a]}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <slot name="prima-testata" />
+
+      <div class="testata-pagina">
+        <p class="sezione-occhietto" data-area-occhietto={area}>{occhietto}</p>
+        <h1>{titoloPagina}</h1>
+        {sottotitolo && <p>{sottotitolo}</p>}
+      </div>
+
+      <slot />
+    </main>
+  </body>
+</html>

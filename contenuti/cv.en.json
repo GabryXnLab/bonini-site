@@ -1,0 +1,79 @@
+{
+  "lingua": "en",
+  "nome": "Gabriele Bonini",
+  "zona": "Pontassieve (Florence), Italy",
+  "email": "gabriele.bonini@metisnet.dev",
+  "sito": "https://bonini.metisnet.dev",
+  "github": "https://github.com/GabryXnLab",
+  "sintesi": "First-year Mechanical Engineering student at the University of Florence. In 2026 I built a large set of personal software projects by directing AI coding agents (Claude Code), with about 18,000 commits across 39 repositories in Rust, Python and TypeScript. Most of my work is judging what the models produce: reading their diffs, finding where they are wrong, writing the tests that prove it, and rewriting the rules and prompts they work under. Python is the language I write by hand; Rust and TypeScript I mostly read, review and correct.",
+  "competenze": [
+    { "area": "Programming", "testo": "Python (good, daily use), Bash (good); Rust, TypeScript (reading, reviewing and fixing agent-written code); C, Kotlin, Dart (occasional, one project each)." },
+    { "area": "AI and LLM work", "testo": "multi-agent coding with Claude Code (subagents, hooks, skills, handoff files); reviewing and correcting model-generated code; writing prompts, rules and task briefs; building labeled evaluation sets and measuring accuracy, log-loss and latency; running local models (llama.cpp, GGUF, llama-swap)." },
+    { "area": "Testing and quality", "testo": "pytest, cargo test, JSON Schema validation, shellcheck, GitHub Actions CI (including self-hosted ARM64 runners), pre-commit verification scripts." },
+    { "area": "Systems", "testo": "Linux (Ubuntu, NixOS) daily, Git, Docker and Podman, systemd, Oracle Cloud, Google Cloud, Cloudflare Workers, WireGuard and Tailscale VPN." },
+    { "area": "Web", "testo": "Astro, HTML, CSS." },
+    { "area": "Engineering", "testo": "AutoCAD (GD&T, technical drawing), Autodesk Inventor." }
+  ],
+  "progetti": [
+    {
+      "titolo": "Workflow for AI coding agents",
+      "dettaglio": "Jul 2026 – present",
+      "punti": [
+        "Wrote and maintain a shared rulebook and skill library (Bash, Python; 320 commits) used by every project: how agents get briefed, which model handles which task, hooks that block unsafe commands, and checks that must pass before a commit.",
+        "Rules are changed only after a measurement on session transcripts. Example: cost data showed most of one project's spend came from top-tier models doing already-specified tasks, so those tasks moved to a cheaper model.",
+        "Diffs from external coding models are reviewed before they are merged; a change counts as done only when a test or a measurement shows it works."
+      ]
+    },
+    {
+      "titolo": "ai-stack: local LLM server for automated decisions",
+      "dettaglio": "Python, Docker",
+      "punti": [
+        "Serves open models (Qwen 3.5, GGUF) on a shared 4-core ARM CPU server, with OpenAI- and Anthropic-compatible APIs and an endpoint that returns calibrated yes/no and multiple-choice probabilities.",
+        "Built a labeled test set (40 cases, 88 decisions in English and Italian). A native decision engine cut median latency from 5.1 s to 0.73 s while accuracy went from 80/88 to 81/88."
+      ]
+    },
+    {
+      "titolo": "Hestia and Kosmos",
+      "dettaglio": "Rust",
+      "punti": [
+        "Hestia: self-hosted data platform with Supabase-compatible APIs (Postgres, auth, file storage) for my other apps; about 490 tests.",
+        "Kosmos: shared UI component library for my native desktop apps (GPUI); about 690 tests."
+      ]
+    },
+    {
+      "titolo": "Ergon: tools for a small web services business",
+      "dettaglio": "Python, Astro",
+      "punti": [
+        "Scripts that find local businesses, measure their websites (speed, mobile layout, HTTPS) and rank them; 190 pytest tests and schema-validated data. Every outgoing message passes a compliance check (Italian privacy law).",
+        "My own site (bonini.metisnet.dev): Astro on Cloudflare Workers, contact form with spam protection, automated checks before each release."
+      ]
+    },
+    {
+      "titolo": "Public repositories",
+      "dettaglio": "github.com/GabryXnLab",
+      "punti": [
+        "aic8800-wifi-bt-driver (C): patched an out-of-tree Wi-Fi 6 and Bluetooth USB driver for recent Linux kernels: builds on 7.0 to 7.2, tested on Ubuntu with 7.0.",
+        "brother-monitor (Python, PyQt6): Linux tray app for printer toner and drum levels over USB or SNMP, with CI.",
+        "Remote-VibeCoder (TypeScript): use Claude Code from a phone browser through a small cloud VM."
+      ]
+    }
+  ],
+  "esperienze": [
+    {
+      "titolo": "Transformer assembly intern, Fashion Lamp S.r.l. (school work placement)",
+      "dettaglio": "May 2025 – Jun 2025",
+      "punti": [
+        "Wound precision copper coils on a lathe, assembled ferromagnetic cores and wired electrical components in a production line."
+      ]
+    }
+  ],
+  "istruzione": [
+    { "titolo": "B.Sc. in Mechanical Engineering, University of Florence", "dettaglio": "2026 – present" },
+    {
+      "titolo": "Technical diploma in Mechanics and Mechatronics, ITI Leonardo da Vinci, Florence",
+      "dettaglio": "2021 – 2026",
+      "note": "Final grade: 91/100. Main subjects: industrial design, systems and automation, applied mechanics, manufacturing technology."
+    }
+  ],
+  "lingue": "Italian: native. English: advanced reading (C1 on a Cambridge practice test), good writing, intermediate speaking. I write the READMEs of my public projects in English."
+}

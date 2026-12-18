@@ -1,0 +1,8 @@
+# Solo per i test del Worker (vitest-pool-workers). Il deploy usa il wrangler.toml del sito.
+name = "sito-bonini-vivo-test"
+main = "src/index.ts"
+compatibility_date = "2026-08-01"
+
+[[kv_namespaces]]
+binding = "VIVO"
+id = "00000000000000000000000000000000"

@@ -1,0 +1,143 @@
+{
+  "vetrina": [
+    {
+      "id": "kagami",
+      "repo": "GabryXnLab/kagami",
+      "nome": "Kagami",
+      "testo": {
+        "en": "A manga, manhwa and webtoon reader for Android. The library can live in a phone folder, on Google Drive (read as a stream) or both, merged into one. Very tall webtoon panels are decoded in thin strips, so the reader does not stutter. It hosts no content: it reads what is in your folder. GPL-3.0; the interface is in Italian.",
+        "it": "Un lettore di manga, manhwa e webtoon per Android. La libreria può stare in una cartella del telefono, su Google Drive (letta in streaming) o in tutti e due i posti, uniti in una sola. Le tavole di webtoon molto alte si decodificano a fasce sottili, così la lettura non scatta. Non ospita contenuti: legge ciò che è nella tua cartella. GPL-3.0."
+      },
+      "misure": [
+        {
+          "id": "altezza-tavola",
+          "valore": "16 383",
+          "unita": "px",
+          "descrizione": {
+            "en": "Tallest webtoon panel the reader handles; it is decoded in strips of at most 512 px. Stated in the README, not re-measured.",
+            "it": "Altezza massima di una tavola di webtoon gestita dal lettore, decodificata a fasce di al più 512 px. Dichiarata nel README, non rimisurata."
+          },
+          "fonte": "https://raw.githubusercontent.com/GabryXnLab/kagami/304fa611337814e885cd9892e0e90757209c0370/README.md",
+          "misurato_il": "2026-12-13",
+          "esito": "ok"
+        }
+      ]
+    },
+    {
+      "id": "build-kit",
+      "repo": "GabryXnLab/build-kit",
+      "nome": "build-kit",
+      "testo": {
+        "en": "Shared GitHub Actions building blocks for CI builds. The piece worth reading first runs x86-64 build tools (Flutter's gen_snapshot, React Native's hermesc) on an ARM64 runner through Box64, with QEMU as a fallback.",
+        "it": "Blocchi condivisi di GitHub Actions per le build in CI. Il pezzo da leggere per primo esegue strumenti di build x86-64 (gen_snapshot di Flutter, hermesc di React Native) su un runner ARM64 tramite Box64, con QEMU di ripiego."
+      },
+      "misure": [
+        {
+          "id": "box64-contro-qemu",
+          "valore": "6.9x",
+          "unita": "x",
+          "descrizione": {
+            "en": "gen_snapshot: 46 s with Box64 against 316 s under QEMU, same ARM64 runner, byte-identical output. Declared in the README from CI runs with private inputs, not re-run.",
+            "it": "gen_snapshot: 46 s con Box64 contro 316 s sotto QEMU, stesso runner ARM64, output identico byte per byte. Dichiarata nel README, da esecuzioni di CI con input privati, non rieseguita."
+          },
+          "fonte": "https://raw.githubusercontent.com/GabryXnLab/build-kit/5984fbfca01a9a0fb9db988cbe67fac0bd06c017/README.md",
+          "misurato_il": "2026-12-13",
+          "esito": "ok"
+        }
+      ]
+    },
+    {
+      "id": "turncost",
+      "repo": "GabryXnLab/turncost",
+      "nome": "turncost",
+      "testo": {
+        "en": "A Claude Code plugin and a method for keeping agent work cheap, built on one measured law: cost = turns x context. It includes tools that turn session transcripts into numbers, an A/B bench for rules, and hooks that guard context size.",
+        "it": "Un plugin per Claude Code e un metodo per tenere economico il lavoro degli agenti, fondati su una legge misurata: costo = turni x contesto. Comprende strumenti che trasformano le trascrizioni delle sessioni in numeri, un banco A/B per le regole e hook che sorvegliano la dimensione del contesto."
+      },
+      "misure": [
+        {
+          "id": "costo-sessione",
+          "valore": "143 $ against 58 $",
+          "unita": "USD",
+          "descrizione": {
+            "en": "One real session: the orchestrator alone cost about 143 USD (1047 turns), its 28 subagents 58 USD. Declared in the README; the transcripts are private, so it is not re-verifiable.",
+            "it": "Una sessione reale: il solo orchestratore è costato circa 143 USD (1047 turni), i suoi 28 subagenti 58 USD. Dichiarata nel README; le trascrizioni sono private, quindi non rimisurabile."
+          },
+          "fonte": "https://raw.githubusercontent.com/GabryXnLab/turncost/e2374c4e6dc086e7c8686bd9846534997e0d4f0b/README.md",
+          "misurato_il": "2026-12-13",
+          "esito": "ok"
+        }
+      ]
+    },
+    {
+      "id": "techne-bench",
+      "repo": "GabryXnLab/techne-bench",
+      "nome": "techne-bench",
+      "testo": {
+        "en": "Code Mode as a library, and a benchmark that tells you when not to use it: deterministic oracles, paired comparisons, and the negative results reported next to the positive ones. Measured on one model only.",
+        "it": "Code Mode come libreria, e un benchmark che dice quando non usarlo: oracoli deterministici, confronti appaiati, e i risultati negativi riportati accanto a quelli positivi. Misurato su un solo modello."
+      },
+      "misure": [
+        {
+          "id": "code-mode-esiti-grandi",
+          "valore": "85-100 %",
+          "unita": "%",
+          "descrizione": {
+            "en": "Pass rate of Code Mode on large tool results, against 5 % for native tool calling; on dependent chains it loses (85-88 % against 100 %). Declared in the README, not re-run.",
+            "it": "Tasso di successo di Code Mode sugli esiti grandi degli strumenti, contro il 5 % delle chiamate native; sulle catene dipendenti perde (85-88 % contro 100 %). Dichiarato nel README, non rieseguito."
+          },
+          "fonte": "https://raw.githubusercontent.com/GabryXnLab/techne-bench/1b3f3100190d918ffd72af7c476dc45b800c8d9e/README.md",
+          "misurato_il": "2026-12-13",
+          "esito": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydecider",
+      "repo": "GabryXnLab/tinydecider",
+      "nome": "tinydecider",
+      "testo": {
+        "en": "Typed decisions (classify, route, score) from a small local LLM on 4 ARM cores without a GPU: instead of text, the model returns probabilities for yes/no, multiple-choice and score questions. The evaluation set is small (88 decisions written by the author), and the README says so.",
+        "it": "Decisioni tipizzate (classificare, instradare, dare un punteggio) da un piccolo modello locale su 4 core ARM senza GPU: invece del testo, il modello restituisce probabilità per domande sì/no, a scelta multipla e a punteggio. Il set di valutazione è piccolo (88 decisioni scritte dall'autore) e il README lo dice."
+      },
+      "misure": [
+        {
+          "id": "richieste-al-secondo",
+          "valore": "1.08",
+          "unita": "req/s",
+          "descrizione": {
+            "en": "Throughput with 8 clients against 0.26 req/s through the one-request-per-question path, same model and machine; 81/88 decisions correct. Declared in the README, not re-run.",
+            "it": "Portata con 8 client contro 0,26 req/s con una richiesta per domanda, stesso modello e macchina; 81/88 decisioni corrette. Dichiarata nel README, non rieseguita."
+          },
+          "fonte": "https://raw.githubusercontent.com/GabryXnLab/tinydecider/44709a05d8257c854cad28ff7ece09eed618d511/README.md",
+          "misurato_il": "2026-12-13",
+          "esito": "ok"
+        }
+      ]
+    },
+    {
+      "id": "ludus-ps5",
+      "repo": "GabryXnLab/ludus-ps5",
+      "nome": "ludus-ps5",
+      "testo": {
+        "en": "A research prototype: an agent that uses a real PS5 from pixels only, over Remote Play, acting through a virtual gamepad. Phase 2 of 6: it can wake the console and navigate the system menus, and it cannot yet play a game.",
+        "it": "Un prototipo di ricerca: un agente che usa una PS5 vera dai soli pixel, via Remote Play, agendo con un gamepad virtuale. Fase 2 di 6: sa svegliare la console e navigare i menu di sistema, non sa ancora giocare."
+      },
+      "misure": [
+        {
+          "id": "avvio-fino-alla-home",
+          "valore": "7.8",
+          "unita": "s",
+          "descrizione": {
+            "en": "Median time from standby to the PS5 home screen over 10 of 10 cycles. Declared in the README (it needs the console), not re-verified.",
+            "it": "Tempo mediano dallo standby alla schermata home della PS5 in 10 cicli su 10. Dichiarato nel README (serve la console), non riverificato."
+          },
+          "fonte": "https://raw.githubusercontent.com/GabryXnLab/ludus-ps5/96584e6c6643018eb5c882613e9d32a3f3cbe748/README.md",
+          "misurato_il": "2026-12-13",
+          "esito": "ok"
+        }
+      ]
+    }
+  ],
+  "esclusi": ["oauth-pages", "jules-controller", "Fase-1-Learning-Python"]
+}

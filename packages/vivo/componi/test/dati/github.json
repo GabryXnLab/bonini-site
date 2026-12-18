@@ -1,0 +1,30 @@
+{
+  "org": "GabryXnLab",
+  "repos": [
+    { "nome": "kagami", "privato": false, "fork": false, "archiviato": false, "vuoto": false, "descrizione": "Lettore",
+      "linguaggio": "Dart", "aggiornato_il": "2026-12-15T10:04:23Z", "stelle": 12,
+      "rilascio": { "tag": "v1.1.2", "data": "2026-11-19T08:00:00Z" } },
+    { "nome": "build-kit", "privato": false, "fork": false, "archiviato": false, "vuoto": false, "descrizione": "Kit di build",
+      "linguaggio": "Python", "aggiornato_il": "2026-12-13T12:01:17Z", "stelle": 3, "rilascio": null },
+    { "nome": "un-fork", "privato": false, "fork": true, "archiviato": false, "vuoto": false, "descrizione": "x",
+      "linguaggio": null, "aggiornato_il": "2026-12-01T00:00:00Z", "stelle": 0, "rilascio": null },
+    { "nome": "vecchio", "privato": false, "fork": false, "archiviato": true, "vuoto": false, "descrizione": "x",
+      "linguaggio": null, "aggiornato_il": "2026-12-01T00:00:00Z", "stelle": 0, "rilascio": null },
+    { "nome": "vuoto", "privato": false, "fork": false, "archiviato": false, "vuoto": true, "descrizione": "x",
+      "linguaggio": null, "aggiornato_il": "2026-12-01T00:00:00Z", "stelle": 0, "rilascio": null },
+    { "nome": "muto", "privato": false, "fork": false, "archiviato": false, "vuoto": false, "descrizione": " ",
+      "linguaggio": null, "aggiornato_il": "2026-12-01T00:00:00Z", "stelle": 0, "rilascio": null },
+    { "nome": "oauth-pages", "privato": false, "fork": false, "archiviato": false, "vuoto": false, "descrizione": "escluso",
+      "linguaggio": null, "aggiornato_il": "2026-12-01T00:00:00Z", "stelle": 0, "rilascio": null },
+    { "nome": "segreto", "privato": true, "fork": false, "archiviato": false, "vuoto": false, "descrizione": "privato",
+      "linguaggio": null, "aggiornato_il": "2026-12-01T00:00:00Z", "stelle": 0, "rilascio": null }
+  ],
+  "giorni": [
+    { "date": "2026-12-06", "count": 1 },
+    { "date": "2026-12-07", "count": 10 },
+    { "date": "2026-12-13", "count": 5 },
+    { "date": "2026-12-14", "count": 100 },
+    { "date": "2026-12-15", "count": 100 }
+  ],
+  "ci": { "kagami": ["failure", "success", "success", null, "cancelled"] }
+}

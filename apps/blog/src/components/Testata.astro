@@ -1,0 +1,30 @@
+---
+import { BLOG, SITO_PERSONALE } from "../lib/sito.mjs";
+
+const { percorsoCorrente = "/" } = Astro.props;
+const suFeeds = percorsoCorrente === "/feeds/";
+---
+<header class="testata-sito">
+  <div class="contenitore testata-interno">
+    <a class="marchio" href="/" aria-label={`${BLOG.autore} — ${BLOG.titolo}`}>
+      <span class="marchio-lume" aria-hidden="true"></span>
+      <span class="marchio-nome">{BLOG.autore}</span>
+      <span class="marchio-sezione" aria-hidden="true">/ log</span>
+    </a>
+
+    <nav class="nav-testata" aria-label="Primary">
+      <a class="link-testata" href="/feeds/" aria-current={suFeeds ? "page" : undefined}>
+        Feeds
+      </a>
+      <a
+        class="link-testata link-testata-esterno"
+        href={SITO_PERSONALE}
+        rel="noopener"
+      >
+        <span class="link-testata-breve">Site</span>
+        <span class="link-testata-intero">bonini.metisnet.dev</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </div>
+</header>

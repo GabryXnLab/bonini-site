@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" role="img" aria-labelledby="title desc">
+  <title id="title">Placeholder build pipeline schematic</title>
+  <desc id="desc">Example diagram showing source checkout, local cache lookup, build, and verification stages.</desc>
+  <defs>
+    <linearGradient id="stageBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#092338"/>
+      <stop offset="100%" stop-color="#041220"/>
+    </linearGradient>
+    <linearGradient id="flowLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7EE8FA"/>
+      <stop offset="55%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#FFD599"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="340" rx="12" fill="#020A14"/>
+  <path d="M 0 285 Q 220 250 440 280 T 880 265" fill="none" stroke="#7EE8FA" stroke-opacity="0.12" stroke-width="1"/>
+  <path d="M 0 310 Q 240 282 460 302 T 880 292" fill="none" stroke="#A78BFA" stroke-opacity="0.1" stroke-width="1"/>
+
+  <text x="36" y="42" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" letter-spacing="1.6" fill="#8CB1C3">EXAMPLE DIAGRAM · PLACEHOLDER DATA (DEV DRAFT ONLY)</text>
+
+  <!-- Connecting spine -->
+  <line x1="120" y1="158" x2="760" y2="158" stroke="url(#flowLine)" stroke-width="2" stroke-dasharray="6 5" opacity="0.8"/>
+
+  <!-- Stage 1 -->
+  <rect x="36" y="106" width="168" height="104" rx="10" fill="url(#stageBg)" stroke="#7EE8FA" stroke-opacity="0.38"/>
+  <text x="54" y="136" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#7EE8FA">01 · SOURCE</text>
+  <text x="54" y="164" font-family="sans-serif" font-size="16" font-weight="600" fill="#ECF8FC">Content Tree</text>
+  <text x="54" y="188" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#8CB1C3">draft: false</text>
+
+  <!-- Stage 2 -->
+  <rect x="248" y="106" width="168" height="104" rx="10" fill="url(#stageBg)" stroke="#7EE8FA" stroke-opacity="0.38"/>
+  <text x="266" y="136" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#7EE8FA">02 · SCHEMA</text>
+  <text x="266" y="164" font-family="sans-serif" font-size="16" font-weight="600" fill="#ECF8FC">Zod Validation</text>
+  <text x="266" y="188" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#8CB1C3">posts collection</text>
+
+  <!-- Stage 3 -->
+  <rect x="460" y="106" width="168" height="104" rx="10" fill="url(#stageBg)" stroke="#A78BFA" stroke-opacity="0.45"/>
+  <text x="478" y="136" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#A78BFA">03 · ARTIFACTS</text>
+  <text x="478" y="164" font-family="sans-serif" font-size="16" font-weight="600" fill="#ECF8FC">HTML + Feeds</text>
+  <text x="478" y="188" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#8CB1C3">RSS · JSON · OG</text>
+
+  <!-- Stage 4 -->
+  <rect x="672" y="106" width="172" height="104" rx="10" fill="url(#stageBg)" stroke="#FFD599" stroke-opacity="0.45"/>
+  <text x="690" y="136" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#FFD599">04 · VERIFY</text>
+  <text x="690" y="164" font-family="sans-serif" font-size="16" font-weight="600" fill="#F5EFE6">Static Checks</text>
+  <text x="690" y="188" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#DFD0BC">0 JS · &lt; 100 KB</text>
+
+  <text x="36" y="294" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#8CB1C3">Figure placeholder for typographic and responsive verification in astro dev.</text>
+</svg>

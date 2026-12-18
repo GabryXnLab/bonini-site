@@ -1,0 +1,22 @@
+---
+import { datiShell } from "../dati.mjs";
+import { TESTI } from "./testi.mjs";
+import PaginaArea from "./PaginaArea.astro";
+import Prodotti from "./Prodotti.astro";
+
+const { lingua } = Astro.props;
+const { ruolo, prodotti } = datiShell(lingua);
+const t = TESTI[lingua];
+---
+
+<PaginaArea
+  lingua={lingua}
+  area="prodotti"
+  titoloPagina={t.titoli.prodotti}
+  occhietto={`${t.occhietti.prodotti} · ${String(prodotti.length).padStart(2, "0")}`}
+  descrizione={ruolo}
+  sottotitolo={ruolo}
+  classeExtra="pagina-open-source"
+>
+  <Prodotti lingua={lingua} prodotti={prodotti} tagTitolo="h2" />
+</PaginaArea>
