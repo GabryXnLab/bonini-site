@@ -19,7 +19,15 @@ if grep -nE '\bfetch\s*\(' packages/vivo/worker/src/*.ts; then echo "il Worker d
 find apps packages -name dist -type d -not -path '*/node_modules/*' -print0 | xargs -0 -r scripts/scansiona.sh
 [ "$FULL" = 0 ] || scripts/prova-redirect.sh --locale
 [ "$FULL" = 0 ] || scripts/prova-vivo-locale.sh
-[ "$FULL" = 0 ] || uv run -q --project ~/repos/ergon/strumenti python scripts/misura.py apps/vetrina --limiti sito --stati
+# Gli stati dipendono dall'istantanea che la build incorpora (quella locale del compositore): prima si prova il caso tutto
+# sconosciuto con la demo, poi quello vero, così dist/ resta costruita coi dati veri.
+misura() { uv run -q --project ~/repos/ergon/strumenti python scripts/misura.py apps/vetrina --limiti sito --stati; }
+if [ "$FULL" = 1 ]; then
+  VIVO_ISTANTANEA="$PWD/packages/vivo/demo/sconosciuta.json" pnpm --filter vetrina build >/dev/null
+  misura
+  pnpm --filter vetrina build >/dev/null
+  misura
+fi
 if [ "$SERVIZI" = 1 ]; then
   ~/repos/ergon/strumenti/siti/collauda-sito.sh apps/servizi --eaa
   scripts/prova-modulo.sh

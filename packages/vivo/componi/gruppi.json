@@ -1,5 +1,5 @@
 {
-  "nota": "Gruppi della pagina di stato pubblica di Iris che escono, per nome esatto del gruppo in Iris. Un gruppo assente da qui non esce. Proposta da confermare con il proprietario (V3-00): nessun gruppo `ergon`, nessun sito di clienti.",
+  "nota": "Gruppi della pagina di stato pubblica di Iris che escono, per nome esatto del gruppo in Iris. Un gruppo assente da qui non esce. Confermati dal proprietario il 2026-12-21 (V3-00): nessun sito di clienti; «Posta» torna quando Iris ha un check della posta.",
   "pagina": "vetrina",
   "gruppi": {
     "Siti": {
@@ -11,11 +11,6 @@
       "id": "servizi-web",
       "en": "Web services",
       "it": "Servizi web"
-    },
-    "Posta": {
-      "id": "posta",
-      "en": "Mail",
-      "it": "Posta"
     }
   }
 }
