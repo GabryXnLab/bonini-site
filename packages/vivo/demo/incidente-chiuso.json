@@ -21,10 +21,10 @@
         "giorni90": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooiiod"
       },
       {
-        "id": "posta",
+        "id": "siti",
         "nome": {
-          "en": "Mail",
-          "it": "Posta"
+          "en": "Websites (this site and the blog)",
+          "it": "Siti (questo e il blog)"
         },
         "stato": "operativo",
         "su": 2,

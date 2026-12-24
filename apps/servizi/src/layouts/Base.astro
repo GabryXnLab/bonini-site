@@ -28,7 +28,9 @@ const schema = jsonLd({ lingua, pagina, urlPagina: canonico });
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titolo}</title>
     <meta name="description" content={descrizione} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonico} />
     {alternati.map((l) => (
       <link rel="alternate" hreflang={l.hreflang} href={l.href} />

@@ -39,19 +39,18 @@ test("stato: senza campioni vecchi di 15 minuti tutto è sconosciuto (ritardo)",
 
 test("stato: gruppi della mappa, aggregati, disponibilità a 0,1 %, nessun check singolo", () => {
   const { stato, ignorati } = dueGiri(dati("iris.json"));
-  assert.equal(ignorati, 1, "il gruppo ergon non è nella mappa");
+  assert.equal(ignorati, 2, "i gruppi ergon e Posta non sono nella mappa");
   const per = Object.fromEntries(stato.gruppi.map((g) => [g.id, g]));
-  assert.deepEqual(Object.keys(per), ["siti", "servizi-web", "posta"]);
+  assert.deepEqual(Object.keys(per), ["siti", "servizi-web"]);
   assert.equal(per.siti.stato, "operativo");
   assert.deepEqual([per.siti.su, per.siti.totale], [2, 2]);
   assert.deepEqual(per.siti.disponibilita, { g7: 99.9, g30: 99.9, g90: null });
   assert.equal(per["servizi-web"].stato, "degradato");
-  assert.equal(per.posta.stato, "sconosciuto");
   assert.equal(per.siti.giorni90.length, 90);
   assert.equal(per.siti.giorni90.at(-1), "o");
   assert.equal(per["servizi-web"].giorni90.at(-1), "d");
   const testo = JSON.stringify(stato);
-  for (const vietato of ["Sito di un cliente", "ergon", "causa tecnica", "Ancora aperto", "label", "blog\""])
+  for (const vietato of ["Sito di un cliente", "ergon", "causa tecnica", "Ancora aperto", "label", "blog\"", "Posta"])
     assert.ok(!testo.includes(vietato), vietato);
 });
 
@@ -69,8 +68,9 @@ test("stato: Iris non letto per oltre due ore → sconosciuto", () => {
   assert.equal(dopo.stato.gruppi[0].giorni90.at(-1), "o", "la storia del giorno resta");
 });
 
-test("statoGruppo: tutti giù = interrotto, nessun check = sconosciuto", () => {
+test("statoGruppo: tutti giù = interrotto, nessun check o nessun esito = sconosciuto", () => {
   assert.equal(statoGruppo([{ state: "down" }, { state: "down" }]).stato, "interrotto");
+  assert.deepEqual(statoGruppo([{ state: "unknown" }]), { stato: "sconosciuto", su: null, totale: 1 });
   assert.deepEqual(statoGruppo([]), { stato: "sconosciuto", su: null, totale: 0 });
 });
 

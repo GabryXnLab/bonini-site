@@ -177,6 +177,8 @@ def misura_stati(url, out):
             iniziale = pag.get_attribute(SCATOLA, "data-vivo-stato")
             con_ist = pag.locator(f"{SCATOLA} [data-vivo-istantanea]").count() > 0
             vista = pag.locator(f"{SCATOLA} .vivo-dinamico").is_visible() if con_ist else None
+            # L'istantanea del build può essere tutta sconosciuta: allora ripiego ed errore mostrano quella vista, ed è giusto.
+            ist_ignota = pag.locator(f"{SCATOLA} [data-vivo-istantanea] .vivo-sconosciuto").count() > 0
             ris["senza_js"] = dict(stato=iniziale, istantanea=con_ist, visibile=vista)
             if con_ist and (iniziale != "istantanea" or not vista):
                 viol.append(f"stati: senza JavaScript l'istantanea del build non si vede (stato {iniziale})")
@@ -231,7 +233,7 @@ def misura_stati(url, out):
                     viol.append(f"stati {nome}: segno di dato vecchio {'presente' if r['vecchio'] else 'assente'}")
                 if stato == "sconosciuto" and gruppi_visti:
                     viol.append(f"stati {nome}: vista «sconosciuto» con i gruppi vuoti ancora visibili")
-                if (stato == "sconosciuto") != ignoto_visto:
+                if (stato == "sconosciuto" or (stato in ("istantanea", "errore") and ist_ignota)) != ignoto_visto:
                     viol.append(f"stati {nome}: vista «sconosciuto» {'assente' if not ignoto_visto else 'fuori posto'}")
                 if errori:
                     viol.append(f"stati {nome}: errori in console {errori[:2]}")

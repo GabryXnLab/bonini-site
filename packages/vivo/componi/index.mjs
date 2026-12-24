@@ -120,6 +120,9 @@ if (opz.kv === "remoto") {
     process.exit(1);
   }
   process.env.CLOUDFLARE_API_TOKEN = t;
+  // Un token col solo permesso sul KV non può elencare gli account: wrangler vuole l'id esplicito.
+  const conto = segreto("cloudflare-kv", "CLOUDFLARE_ACCOUNT_ID");
+  if (conto) process.env.CLOUDFLARE_ACCOUNT_ID = conto;
 }
 // Si scrive solo se i dati cambiano (hash senza generato_il); dati fermi si riscrivono al più una volta
 // l'ora, perché l'età mostrata dal sito resti vera: il tetto resta 288 scritture al giorno per `stato`.
