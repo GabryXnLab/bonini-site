@@ -10,6 +10,9 @@
   box-sizing: border-box;
 }
 
+/* coricato, tacca e angoli non mangiano i margini */
+:root { --margine-pagina: max(clamp(1.25rem, 4vw, 4rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); }
+
 html {
   color-scheme: dark;
   background-color: var(--acqua-fondale);
@@ -31,12 +34,17 @@ html {
   color: var(--testo-primario);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.6;
+  font-synthesis: none;
+  line-height: var(--interlinea-corpo);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
   overflow-x: clip;
 }
+
+/* con la scena la posizione la dicono la sagola e i metri: la barra di sistema sparisce; altrove è solo tinta d'acqua */
+html { scrollbar-color: var(--filo) transparent; }
+html:has(skene-scena:not([data-livello="statico"])) { scrollbar-width: none; }
 
 body {
   margin: 0;
@@ -62,18 +70,6 @@ a:hover {
   outline: 2px solid var(--focus-anello);
   outline-offset: 3px;
   box-shadow: 0 0 0 5px var(--focus-alone);
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
 
 /* Link salta al contenuto per tastiera */
@@ -175,646 +171,429 @@ skene-scena[data-scena-pronta] .caustiche-shell::before {
 }
 
 /* ==========================================================================
-   2. UI del caricamento (guidata solo dai segnali del runtime skene)
-   Senza JS <progress hidden> resta nascosto → zero UI di caricamento.
-   ========================================================================== */
-
-progress[data-skene-progresso] {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  z-index: var(--z-progresso);
-  appearance: none;
-  -webkit-appearance: none;
-  border: 0;
-  background: rgba(126, 232, 250, 0.12);
-  pointer-events: none;
-}
-
-progress[data-skene-progresso]::-webkit-progress-bar {
-  background: rgba(126, 232, 250, 0.12);
-}
-
-progress[data-skene-progresso]::-webkit-progress-value {
-  background: linear-gradient(90deg, var(--bio-ciano-alone), var(--bio-ciano-nucleo), var(--luce-sole));
-  box-shadow: 0 0 14px rgba(126, 232, 250, 0.75);
-  transition: width 160ms linear;
-}
-
-progress[data-skene-progresso]::-moz-progress-bar {
-  background: linear-gradient(90deg, var(--bio-ciano-alone), var(--bio-ciano-nucleo), var(--luce-sole));
-  box-shadow: 0 0 14px rgba(126, 232, 250, 0.75);
-}
-
-/* Capsula di stato caricamento: nascosta per default e senza JS */
-.caricamento-ui {
-  position: fixed;
-  left: 50%;
-  bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
-  z-index: var(--z-caricamento);
-  width: min(24rem, calc(100vw - 2rem));
-  padding: 0.85rem 1.1rem;
-  border-radius: var(--raggio-card);
-  background: var(--superficie-pannello);
-  backdrop-filter: blur(var(--sfocatura-pannello));
-  -webkit-backdrop-filter: blur(var(--sfocatura-pannello));
-  border: 1px solid var(--bordo-hairline);
-  box-shadow: var(--ombra-pannello);
-  display: none;
-  flex-direction: column;
-  gap: 0.65rem;
-  transform: translateX(-50%);
-  pointer-events: auto;
-}
-
-/* Visibile SOLO mentre <progress data-skene-progresso> non è hidden,
-   oppure quando il runtime propone la vista rapida (> 10 s senza primo frame) */
-progress[data-skene-progresso]:not([hidden]) ~ .caricamento-ui,
-skene-scena[data-proponi-vista-rapida]:not([data-scena-pronta]):not([data-livello="statico"]) .caricamento-ui {
-  display: flex;
-  animation: comparsa-dolce var(--durata-media) var(--curva-acqua) both;
-}
-
-.caricamento-riga {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.caricamento-onda {
-  position: relative;
-  width: 24px;
-  height: 24px;
-  flex: none;
-  display: grid;
-  place-items: center;
-}
-
-.caricamento-onda::before,
-.caricamento-onda::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1px solid var(--bio-ciano-nucleo);
-  opacity: 0;
-  will-change: transform, opacity;
-  animation: onda-espansione 2.6s var(--curva-acqua) infinite;
-}
-
-.caricamento-onda::after {
-  animation-delay: 1.3s;
-}
-
-.caricamento-nucleo {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--bio-ciano-nucleo);
-  box-shadow: 0 0 10px var(--bio-ciano-alone);
-  will-change: transform, opacity;
-  animation: lume-respiro 2.2s ease-in-out infinite;
-}
-
-.caricamento-testo {
-  margin: 0;
-  font-size: var(--testo-comando);
-  letter-spacing: var(--tracking-comando);
-  color: var(--testo-primario);
-}
-
-.caricamento-traccia {
-  position: relative;
-  height: 3px;
-  width: 100%;
-  border-radius: var(--raggio-pillola);
-  background: rgba(165, 243, 252, 0.14);
-  overflow: hidden;
-}
-
-.caricamento-riempimento {
-  position: absolute;
-  inset: 0;
-  transform-origin: left center;
-  transform: scaleX(var(--skene-caricamento, 0.08));
-  background: linear-gradient(90deg, var(--bio-ciano-alone), var(--bio-ciano-nucleo), var(--luce-sole));
-  transition: transform 180ms linear;
-  will-change: transform;
-}
-
-.caricamento-riflesso {
-  position: absolute;
-  inset: 0;
-  width: 38%;
-  background: linear-gradient(90deg, transparent, rgba(255, 248, 231, 0.72), transparent);
-  will-change: transform, opacity;
-  animation: riflesso-scorrimento 2.2s ease-in-out infinite;
-}
-
-/* Suggerimento vista rapida dopo 10 s (data-proponi-vista-rapida) */
-.caricamento-lento {
-  display: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding-top: 0.55rem;
-  border-top: 1px solid var(--bordo-hairline-tenue);
-  font-size: var(--testo-meta);
-  color: var(--testo-secondario);
-}
-
-skene-scena[data-proponi-vista-rapida] .caricamento-lento {
-  display: flex;
-}
-
-.caricamento-lento a {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--target-min);
-  padding: 0 0.85rem;
-  border-radius: var(--raggio-pillola);
-  border: 1px solid var(--bordo-hairline-hover);
-  background: rgba(126, 232, 250, 0.12);
-  color: var(--testo-primario);
-  font-size: var(--testo-comando);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.caricamento-lento a:hover {
-  background: rgba(126, 232, 250, 0.22);
-}
-
-/* Nota discreta quando il runtime rinuncia alla scena 3D (statico) */
-.stato-statico {
-  display: none;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: var(--spazio-4);
-  font-family: var(--font-mono);
-  font-size: var(--testo-meta);
-  letter-spacing: var(--tracking-meta);
-  color: var(--testo-secondario);
-}
-
-.stato-statico-punto {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--fondale-caldo-alone);
-  flex: none;
-}
-
-skene-scena[data-livello="statico"] .stato-statico {
-  display: inline-flex;
-}
-
-/* ==========================================================================
-   1. Barra comandi fissa (in alto) + Shell d'ingresso (soglia)
+   1. Comandi in alto e apertura
    ========================================================================== */
 
 .barra-superiore {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0 0 auto 0;
   z-index: var(--z-chrome);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spazio-3);
-  padding: calc(0.75rem + env(safe-area-inset-top, 0px)) clamp(1rem, 3.2vw, 2.5rem) 0.75rem;
+  gap: var(--spazio-4);
+  padding: calc(0.7rem + env(safe-area-inset-top, 0px)) var(--margine-pagina) 0.7rem;
   pointer-events: none;
 }
 
-/* Sfumatura superiore leggerissima per garantire contrasto AA sopra la luce di soglia */
+/* ombra d'acqua sotto i comandi: contrasto AA anche sulla superficie più chiara */
 .barra-superiore::before {
   content: "";
   position: absolute;
-  inset: 0 0 -2rem 0;
+  inset: 0 0 -3rem 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(3, 18, 30, 0.62) 0%, rgba(3, 18, 30, 0.18) 65%, transparent 100%);
-  pointer-events: none;
+  /* solo dietro ai comandi, non su tutta la larghezza: una fascia scura spegnerebbe il cielo visto da sotto */
+  background: radial-gradient(34rem 9rem at 88% 0%, rgba(4, 48, 66, 0.62) 0%, rgba(4, 48, 66, 0.3) 45%, transparent 100%);
 }
 
 .marchio-shell {
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 0.55rem;
   min-height: var(--target-min);
-  min-width: var(--target-min);
-  padding: 0 0.35rem;
-  border-radius: var(--raggio-pillola);
   color: var(--testo-primario);
   text-decoration: none;
   font-family: var(--font-serif);
-  font-size: 1.15rem;
-  font-weight: 500;
+  font-style: italic;
+  font-size: 1.375rem;
   letter-spacing: var(--tracking-nome);
   text-shadow: var(--ombra-testo-scena);
   white-space: nowrap;
 }
 
-.marchio-faro {
-  border: 1px solid var(--bordo-hairline);
-  background: var(--superficie-pillola);
-  backdrop-filter: blur(var(--sfocatura-pillola));
-  -webkit-backdrop-filter: blur(var(--sfocatura-pillola));
-  padding: 0;
-  transition: border-color var(--durata-rapida) ease, background-color var(--durata-rapida) ease;
+/* sulla home il nome piccolo riaffiora quando quello grande è affondato */
+.marchio-home {
+  opacity: calc((var(--affondo, 0) - 0.7) * 3.4);
+  transform: translateY(calc((1 - var(--affondo, 0)) * 0.6rem));
 }
-
-.marchio-faro:hover {
-  border-color: var(--bordo-hairline-hover);
-  background: var(--superficie-pillola-hover);
-}
-
-.marchio-lume {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--bio-ciano-nucleo);
-  box-shadow: 0 0 12px var(--bio-ciano-alone), 0 0 22px rgba(34, 211, 238, 0.45);
-  will-change: transform, opacity;
-  animation: lume-respiro var(--ciclo-lume) ease-in-out infinite;
-}
+skene-scena:not([data-affondata]) .marchio-home { pointer-events: none; }
+.marchio-home:focus-visible { opacity: 1; }
 
 .comandi-shell {
   pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  flex-wrap: nowrap;
+  gap: clamp(0.25rem, 1.2vw, 1rem);
+  margin-left: auto;
 }
 
-.pillola-comando {
+/* la sagola passa a destra dei comandi, non attraverso */
+.barra-home .comandi-shell { margin-right: 4.4rem; }
+
+/* comando: solo la parola; al passaggio un filo d'acqua le corre sotto */
+.pillola-comando,
+.azione-soglia {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
   min-height: var(--target-min);
   min-width: var(--target-min);
-  padding: 0 0.85rem;
-  border-radius: var(--raggio-pillola);
-  border: 1px solid var(--bordo-hairline);
-  background: var(--superficie-pillola);
-  backdrop-filter: blur(var(--sfocatura-pillola));
-  -webkit-backdrop-filter: blur(var(--sfocatura-pillola));
+  padding: 0 0.4rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
   color: var(--testo-primario);
-  font-family: var(--font-sans);
-  font-size: var(--testo-comando);
-  font-weight: 500;
-  letter-spacing: var(--tracking-comando);
+  font: 500 var(--testo-comando)/1.2 var(--font-sans);
   text-decoration: none;
+  text-shadow: var(--ombra-testo-scena);
   white-space: nowrap;
   cursor: pointer;
-  transition:
-    background-color var(--durata-rapida) ease,
-    border-color var(--durata-rapida) ease,
-    transform var(--durata-rapida) var(--curva-acqua);
 }
 
-.pillola-comando:hover {
-  background: var(--superficie-pillola-hover);
-  border-color: var(--bordo-hairline-hover);
-  color: var(--luce-sole);
-  transform: translateY(-1px);
+.pillola-comando::after,
+.azione-soglia::after {
+  content: "";
+  position: absolute;
+  left: 0.4rem;
+  right: 0.4rem;
+  bottom: 0.45rem;
+  height: 6px;
+  background: currentColor;
+  -webkit-mask: var(--segno-onda) repeat-x 0 0;
+  mask: var(--segno-onda) repeat-x 0 0;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--durata-lenta) var(--curva-acqua);
 }
 
-.pillola-comando:active {
-  transform: translateY(0);
-}
+.pillola-comando:hover, .azione-soglia:hover { color: var(--plancton); }
+.pillola-comando:hover::after,
+.pillola-comando:focus-visible::after,
+.azione-soglia:hover::after,
+.azione-soglia-primaria::after { clip-path: inset(0); }
+.azione-soglia-primaria:hover::after { animation: filo-scorre 1.2s linear infinite; }
 
-.pillola-lingua {
-  min-width: var(--target-min);
-  padding: 0 0.7rem;
-  font-family: var(--font-mono);
-  font-size: var(--testo-meta);
-  letter-spacing: var(--tracking-meta);
-  text-transform: uppercase;
-}
+.comando-audio[hidden] { display: none; }
+.comando-audio svg { width: 26px; height: 20px; display: block; }
+.comando-audio::after { display: none; }
+.comando-audio .audio-onde { opacity: 0; }
+.comando-audio[aria-pressed="true"] .audio-onde { opacity: 1; }
+.comando-audio[aria-pressed="true"] .audio-muto { opacity: 0; }
+skene-scena[data-audio-disponibile] [data-skene-audio][hidden] { display: inline-flex; }
 
-/* 3. Interruttore audio (nascosto con hidden finché data-audio-disponibile non appare) */
-.comando-audio {
-  min-width: var(--target-min);
-  padding: 0 0.65rem;
-}
-
-.comando-audio[hidden] {
-  display: none;
-}
-
-.comando-audio svg {
-  width: 18px;
-  height: 18px;
-  display: block;
-}
-
-.comando-audio .audio-onde {
-  opacity: 0;
-  transform: scale(0.85);
-  transform-origin: center;
-  transition: opacity var(--durata-rapida) ease, transform var(--durata-rapida) var(--curva-acqua);
-}
-
-.comando-audio .audio-muto {
-  opacity: 1;
-  transition: opacity var(--durata-rapida) ease;
-}
-
-.comando-audio[aria-pressed="true"] {
-  border-color: var(--bordo-hairline-hover);
-  background: rgba(34, 211, 238, 0.16);
-}
-
-.comando-audio[aria-pressed="true"] .audio-onde {
-  opacity: 1;
-  transform: scale(1);
-  animation: lume-respiro 2.8s ease-in-out infinite;
-}
-
-.comando-audio[aria-pressed="true"] .audio-muto {
-  opacity: 0;
-}
-
-/* Rivelato automaticamente quando chi implementa WebAudio imposta data-audio-disponibile */
-skene-scena[data-audio-disponibile] [data-skene-audio][hidden] {
-  display: inline-flex;
-}
-
-/* Su schermi stretti (390 px) tieni la barra pulita senza traboccare */
-@media (max-width: 520px) {
-  .marchio-testo {
-    display: none;
-  }
-
-  .pillola-comando {
-    padding: 0 0.72rem;
-    font-size: 0.78rem;
-  }
-}
-
-/* Header d'ingresso (Soglia): arioso, editoriale, lascia spazio al 3D */
+/* Apertura: il nome occupa la larghezza dell'acqua, sotto il pelo; i testi in colonna sotto di lui */
 .soglia-ingresso {
   position: relative;
   z-index: var(--z-contenuto);
   min-height: 100svh;
-  max-width: var(--larghezza-contenuto);
-  margin: 0 auto;
-  padding: clamp(5.5rem, 13vh, 8.2rem) clamp(1.15rem, 4vw, 2.5rem) clamp(5.5rem, 11vh, 7.2rem);
+  padding: 6rem calc(var(--margine-pagina) + 7rem) clamp(4.5rem, 11vh, 7rem) var(--margine-pagina);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: var(--spazio-6);
+  justify-content: flex-end;
+  pointer-events: none;
 }
-
-.soglia-identita {
-  max-width: 34rem;
-}
+.soglia-ingresso a { pointer-events: auto; }
 
 .soglia-identita h1 {
   margin: 0;
   font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(2.1rem, 4.4vw, 3.25rem);
-  line-height: 1.08;
-  letter-spacing: var(--tracking-nome);
-  color: var(--testo-primario);
-  text-shadow: var(--ombra-testo-scena);
+  font-style: italic;
+  font-weight: 300;
+  font-size: var(--testo-apertura);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--luce-scena);
+  text-shadow: 0 0.02em 0.3em rgba(2, 24, 38, 0.6);
 }
 
-.soglia-identita .ruolo {
-  margin: var(--spazio-3) 0 0;
-  font-size: clamp(0.95rem, 1.3vw, 1.0625rem);
-  font-weight: 500;
-  color: var(--luce-cresta);
-  letter-spacing: 0.005em;
-  text-shadow: var(--ombra-testo-scena);
+.nome-parola { display: inline-block; white-space: nowrap; }
+
+/* tre strati sulla lettera: emersione (animazione), affondo (scroll), risposta al puntatore (--e, con transizione) */
+.nome-lettera {
+  --e: 0;
+  --giu: clamp(0, var(--affondo, 0) * 1.7 - var(--i) * 0.045, 1);
+  display: inline-block;
+  translate: 0 calc(var(--e) * -0.07em);
+  rotate: calc(var(--e) * -2.5deg);
+  transform: translateY(calc(var(--giu) * 0.75em)) rotate(calc(var(--giu) * (var(--i) - 6) * 2deg));
+  opacity: calc(1 - var(--giu));
+  text-shadow: 0 0.02em 0.3em rgba(2, 24, 38, 0.6), 0 0 calc(var(--e) * 0.35em) rgba(170, 255, 240, calc(var(--e) * 0.85));
+  transition: translate 700ms var(--curva-acqua), rotate 900ms var(--curva-acqua), text-shadow 600ms ease;
+  animation: lettera-emerge 1.7s calc(180ms + var(--i) * 65ms) cubic-bezier(0.16, 0.84, 0.3, 1) backwards;
 }
 
-.soglia-identita .riga {
-  margin: var(--spazio-2) 0 0;
-  max-width: 48ch;
-  font-size: var(--testo-corpo);
-  color: var(--testo-secondario);
-  text-shadow: var(--ombra-testo-scena);
+.soglia-testi {
+  display: grid;
+  grid-template-columns: minmax(14rem, 23rem) minmax(16rem, 31rem);
+  gap: 1.1rem clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(1.1rem, 3vh, 2rem);
+  padding-left: 0.3rem;
+  opacity: calc(1 - var(--affondo, 0) * 2.2);
+  transform: translateY(calc(var(--affondo, 0) * 3rem));
 }
 
-.soglia-azioni {
-  margin-top: var(--spazio-5);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem;
-}
+.soglia-testi p { margin: 0; text-shadow: var(--ombra-testo-scena); text-wrap: pretty; }
+.ruolo { font-size: var(--testo-introduzione); line-height: 1.3; color: var(--testo-primario); }
+.riga { font-size: var(--testo-corpo); line-height: 1.45; color: var(--testo-tenue-scena); }
+.soglia-testi .soglia-azioni { grid-column: 1; grid-row: 2; margin: -0.3rem 0 0 -0.4rem; }
+.soglia-testi .riga { grid-column: 2; grid-row: 1 / span 2; }
 
-.azione-soglia {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: var(--target-min);
-  padding: 0 1.05rem;
-  border-radius: var(--raggio-pillola);
-  border: 1px solid var(--bordo-hairline);
-  background: var(--superficie-pillola);
-  backdrop-filter: blur(var(--sfocatura-pillola));
-  -webkit-backdrop-filter: blur(var(--sfocatura-pillola));
-  color: var(--testo-primario);
-  font-size: var(--testo-comando);
-  font-weight: 500;
-  letter-spacing: var(--tracking-comando);
-  text-decoration: none;
-  transition:
-    border-color var(--durata-rapida) ease,
-    background-color var(--durata-rapida) ease,
-    transform var(--durata-rapida) var(--curva-acqua);
-}
+.soglia-azioni { margin-top: var(--spazio-4); display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.2rem; }
+.azione-soglia { font-size: 1.1875rem; }
 
-.azione-soglia:hover {
-  border-color: var(--bordo-hairline-hover);
-  background: var(--superficie-pillola-hover);
-  color: var(--luce-sole);
-  transform: translateY(-1px);
-}
+.stato-statico { display: none; margin: var(--spazio-5) 0 0 0.3rem; color: var(--testo-secondario); font-size: var(--testo-meta); }
+skene-scena[data-livello="statico"] .stato-statico { display: block; }
 
-.azione-soglia-primaria {
-  border-color: rgba(126, 232, 250, 0.42);
-  background: rgba(12, 61, 82, 0.54);
-}
-
-/* Segnale di discesa vivo (tremolio/goccia verticale) */
 .invito-discesa {
-  align-self: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.55rem;
-  padding-bottom: var(--spazio-4);
-  color: var(--testo-secondario);
-  text-shadow: var(--ombra-testo-scena);
-  pointer-events: none;
-}
-
-.invito-filo {
-  position: relative;
-  width: 1px;
-  height: 44px;
-  background: linear-gradient(180deg, rgba(217, 246, 244, 0.65), rgba(126, 232, 250, 0.1));
-  overflow: hidden;
-}
-
-.invito-filo::after {
-  content: "";
   position: absolute;
-  top: -12px;
-  left: -1px;
-  width: 3px;
-  height: 14px;
-  border-radius: var(--raggio-pillola);
-  background: var(--bio-ciano-nucleo);
-  will-change: transform, opacity;
-  animation: goccia-discesa 3.2s var(--curva-acqua) infinite;
-}
-
-.invito-testo {
-  padding: 0.22rem 0.72rem;
-  border-radius: var(--raggio-pillola);
-  background: rgba(3, 13, 25, 0.56);
-  border: 1px solid var(--bordo-hairline-tenue);
-  font-size: var(--testo-meta);
-  letter-spacing: var(--tracking-meta);
-  text-transform: uppercase;
-  font-family: var(--font-mono);
+  left: 0;
+  right: 0;
+  bottom: calc(1.4rem + env(safe-area-inset-bottom, 0px));
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.125rem;
   color: var(--testo-primario);
-  will-change: opacity, transform;
-  animation: deriva-leggera var(--ciclo-deriva) ease-in-out infinite;
-}
-
-progress[data-skene-progresso]:not([hidden]) ~ header .invito-discesa,
-skene-scena[data-proponi-vista-rapida]:not([data-scena-pronta]) .invito-discesa {
+  text-shadow: var(--ombra-testo-scena);
   opacity: 0;
+  transition: opacity 900ms ease 1.6s;
 }
+skene-scena[data-scena-pronta] .invito-discesa { opacity: calc(1 - var(--affondo, 0) * 5); animation: invito-cala 3.6s 2s ease-in-out infinite; }
+skene-scena[data-affondata] .soglia-ingresso { visibility: hidden; }
+
+/* con la scena la testata resta ferma mentre si scende: affonda, non scorre via */
+skene-scena[data-livello]:not([data-livello="statico"]) .soglia-ingresso { position: fixed; inset: 0; }
 
 /* ==========================================================================
-   Percorso rapido sempre raggiungibile (<nav class="vista-rapida" id="vista-rapida">)
+   Sagola di profondità: filo da scandaglio con le cinque aree alla loro quota e un lume che cala con lo scroll.
+   nav ha altezza zero apposta: soglia/etichette.mjs tratta l'altezza di nav.vista-rapida come una barra in basso.
    ========================================================================== */
 
 nav.vista-rapida {
+  --alta: calc(100svh - 11.5rem);
   position: fixed;
-  left: 50%;
-  bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px));
-  transform: translateX(-50%);
+  top: 5.6rem;
+  right: calc(var(--margine-pagina) + 3.2rem);
   z-index: var(--z-nav);
-  width: min(38rem, calc(100vw - 1rem));
-  padding: 0.25rem;
-  border-radius: var(--raggio-pillola);
-  border: 1px solid var(--bordo-hairline);
-  background: var(--superficie-pannello);
-  backdrop-filter: blur(var(--sfocatura-pannello));
-  -webkit-backdrop-filter: blur(var(--sfocatura-pannello));
-  box-shadow: 0 12px 36px rgba(1, 6, 14, 0.58), inset 0 1px 0 rgba(165, 243, 252, 0.14);
-  transition: border-color var(--durata-media) ease, box-shadow var(--durata-media) ease;
+  width: 0;
+  height: 0;
 }
 
-skene-scena[data-proponi-vista-rapida] nav.vista-rapida {
-  border-color: var(--bordo-hairline-hover);
-  box-shadow: 0 0 0 3px rgba(126, 232, 250, 0.2), 0 14px 40px rgba(1, 6, 14, 0.65);
+.sagola {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: var(--alta);
 }
 
-nav.vista-rapida ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* dondolano il filo e ciò che vi è appeso, non i link: il bersaglio del clic resta fermo */
+.sagola-filo { transform-origin: 60px 0; animation: filo-dondola 9s ease-in-out infinite alternate; }
+.organismo, .piombo, .piombo-metri { --sbando: calc(var(--posto, var(--calata, 0)) * var(--alta) * 0.00785); }
+
+/* il filo continua fuori campo verso la barca */
+.sagola::before {
+  content: "";
+  position: absolute;
+  left: -0.5px;
+  bottom: 100%;
+  height: 6rem;
+  border-left: 1.2px solid var(--filo);
+}
+
+.sagola-filo { position: absolute; left: -60px; top: 0; overflow: visible; pointer-events: none; fill: none; }
+.sagola-filo path { stroke: var(--filo-tenue); stroke-width: 1.2; }
+.sagola-filo .filo-calato { stroke: var(--luce-cresta); stroke-width: 1.4; stroke-dasharray: var(--calata, 0) 2; }
+
+.sagola ul { list-style: none; margin: 0; padding: 0; }
+.sagola li {
+  position: absolute;
+  top: calc(var(--posto, var(--quota)) * 100%);
+  right: -22px;
+  height: 0;
+  transform: translateX(var(--dx, 0px));
+}
+
+.sagola a {
   display: flex;
+  flex-direction: row-reverse;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.15rem;
-}
-
-nav.vista-rapida li {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-nav.vista-rapida a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  min-height: var(--target-min);
-  padding: 0 0.45rem;
-  border-radius: var(--raggio-pillola);
-  color: var(--testo-secondario);
-  font-size: var(--testo-comando);
-  font-weight: 500;
-  letter-spacing: 0.01em;
+  height: 44px;
+  margin-top: -22px;
+  min-width: 44px;
+  color: var(--organismo);
   text-decoration: none;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transition:
-    color var(--durata-rapida) ease,
-    background-color var(--durata-rapida) ease;
+  border-radius: 22px;
 }
+.sagola a:focus-visible { outline-offset: 0; }
 
-nav.vista-rapida a:hover,
-nav.vista-rapida a:focus-visible {
-  color: var(--testo-primario);
-  background: rgba(126, 232, 250, 0.12);
-}
-
-.lume-nav {
-  position: relative;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
+.organismo {
   flex: none;
-  background: var(--bio-ciano-nucleo);
-  box-shadow: 0 0 8px var(--bio-ciano-alone);
-  will-change: transform, opacity;
-  animation: lume-respiro var(--ciclo-lume) ease-in-out infinite;
+  width: 32px;
+  height: 32px;
+  margin: 0 6px;
+  overflow: visible;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(2, 16, 27, 0.66) 40%, transparent 72%);
+  filter: drop-shadow(0 0 5px rgba(126, 232, 214, 0.35));
+  transition: transform var(--durata-lenta) var(--curva-acqua), filter var(--durata-lenta) ease, color var(--durata-media) ease;
+  animation: organismo-respira 5s calc(var(--quota) * -9s) ease-in-out infinite, appeso-dondola 9s ease-in-out infinite alternate;
+}
+.sagola li:nth-child(4) a, .sagola li:nth-child(5) a { color: var(--organismo-caldo); }
+
+.organismo-nome {
+  padding: 0.2rem 0.35rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--testo-primario);
+  text-shadow: 0 0 6px rgba(1, 12, 20, 0.95), var(--ombra-testo-scena);
+  opacity: 0;
+  translate: 0.7rem 0;
+  clip-path: inset(-20% 0 -20% 100%);
+  transition: opacity var(--durata-lenta) ease, translate var(--durata-lenta) var(--curva-acqua), clip-path var(--durata-lenta) var(--curva-acqua);
 }
 
-nav.vista-rapida li:nth-child(2) .lume-nav {
-  background: var(--bio-viola-chiaro);
-  box-shadow: 0 0 8px var(--bio-viola-nucleo);
-  animation-delay: -0.8s;
+nav.vista-rapida[data-inizio] .organismo-nome,
+nav.vista-rapida:focus-within .organismo-nome,
+.sagola a:hover .organismo-nome,
+.sagola a[aria-current] .organismo-nome { opacity: 1; translate: 0 0; clip-path: inset(-20% -10%); }
+
+.sagola a:hover .organismo,
+.sagola a:focus-visible .organismo,
+.sagola a[aria-current] .organismo { scale: 1.28; color: var(--plancton); filter: drop-shadow(0 0 10px rgba(150, 255, 235, 0.85)); }
+.sagola li:nth-child(4) a:is(:hover, [aria-current]) .organismo,
+.sagola li:nth-child(5) a:is(:hover, [aria-current]) .organismo { color: var(--fondale-caldo-centro); filter: drop-shadow(0 0 10px rgba(255, 206, 140, 0.85)); }
+
+.piombo { position: absolute; left: 0; top: 0; pointer-events: none; animation: appeso-dondola 9s ease-in-out infinite alternate; }
+.piombo-lume {
+  position: absolute;
+  left: -4px;
+  top: -5px;
+  width: 8px;
+  height: 12px;
+  border-radius: 50% 50% 50% 50% / 34% 34% 66% 66%;
+  background: var(--luce-scena);
+  box-shadow: 0 0 10px 3px var(--plancton-alone), 0 0 34px 10px rgba(126, 232, 214, 0.22);
+}
+.piombo-metri {
+  position: absolute;
+  left: 1.95rem;
+  top: -0.72rem;
+  font: 400 1rem/1.4 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--testo-primario);
+  text-shadow: 0 0 6px rgba(1, 12, 20, 0.9), var(--ombra-testo-scena);
+  pointer-events: none;
+  animation: appeso-dondola 9s ease-in-out infinite alternate;
 }
 
-nav.vista-rapida li:nth-child(3) .lume-nav {
-  background: var(--notte-caldo-alone);
-  box-shadow: 0 0 8px var(--notte-caldo-alone);
-  animation-delay: -1.6s;
+/* telefono, anche coricato: stessa condizione in tutti i fogli e in components/onda.mjs (test/impianto-stretto.test.mjs) */
+@media (max-width: 760px), (max-height: 480px) {
+  .soglia-ingresso { padding-right: 4.4rem; padding-bottom: 5rem; }
+  .soglia-identita h1 { font-size: clamp(3.2rem, 19.5vw, 7rem); line-height: 0.92; }
+  .soglia-testi { display: block; }
+  .soglia-testi .riga { margin-top: 0.7rem; font-size: 1rem; }
+  .soglia-testi .soglia-azioni { margin-top: 0.7rem; }
+  .invito-discesa { padding-right: 2.6rem; }
+  .barra-superiore .marchio-shell { font-size: 1.2rem; }
+  .pillola-comando { font-size: 1rem; padding: 0 0.3rem; }
+  .comandi-shell { gap: 0; }
+  .barra-home .comandi-shell { margin-right: 1.5rem; }
+
+  /* al pollice: la sagola rasenta il bordo destro e i metri stanno fermi in cima al filo, dove non passa nessun nome */
+  nav.vista-rapida { --in-cima: calc(5.2rem + env(safe-area-inset-top, 0px)); --alta: calc(100svh - 7.3rem - var(--in-cima) - env(safe-area-inset-bottom, 0px)); right: calc(1.65rem + env(safe-area-inset-right, 0px)); top: var(--in-cima); }
+  .organismo { width: 26px; height: 26px; margin: 0 9px; }
+  skene-scena:not([data-livello="statico"]) nav.vista-rapida[data-inizio]:not(:focus-within) .organismo-nome { opacity: 0; }
+  .piombo-metri { left: auto; right: 0.7rem; top: 0; transform: none !important; animation: none; }
+  /* il nome dell'area corrente si legge anche sulla campana accesa della medusa: la stessa ombra degli organismi */
+  .organismo-nome { font-size: 1.125rem; background: radial-gradient(closest-side, rgba(2, 16, 27, 0.66) 40%, transparent); }
+  .stato-statico { font-size: 1rem; }
+  nav.vista-rapida[data-inizio] .piombo-metri { opacity: 0; }
 }
 
-nav.vista-rapida li:nth-child(4) .lume-nav {
-  background: var(--fondale-caldo-centro);
-  box-shadow: 0 0 8px var(--fondale-caldo-alone);
-  animation-delay: -2.4s;
+/* al dito, anche sul tablet in piedi: il desktop col mouse resta com'è */
+@media (max-width: 760px), (max-height: 480px), (pointer: coarse) {
+  /* l'ombra dietro ai comandi sfuma prima della fine del riquadro: niente bordo netto sul cielo */
+  .barra-superiore::before { bottom: auto; height: calc(9rem + env(safe-area-inset-top, 0px)); }
+  /* senza scena il testo scorre sotto i comandi: serve un fondo pieno, l'ombra di lato non basta */
+  skene-scena[data-livello="statico"] .barra-superiore::before { inset: 0 0 -1.5rem; height: auto; background: linear-gradient(var(--acqua-crepuscolo-alto) 68%, transparent); }
 }
 
-nav.vista-rapida li:nth-child(5) .lume-nav {
-  background: var(--luce-sole);
-  box-shadow: 0 0 8px var(--fondale-caldo-alone);
-  animation-delay: -3.2s;
+/* Aperta la vista rapida, un'ombra d'acqua stacca i nomi dalla scena */
+nav.vista-rapida::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: min(24rem, 90vw);
+  background: linear-gradient(270deg, rgba(1, 10, 18, 0.82), rgba(1, 10, 18, 0.5) 45%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--durata-media) ease;
+}
+@media (max-width: 380px) {
+  .barra-home { padding-inline: 0.8rem; gap: 0.3rem; }
+  .barra-home .marchio-shell { font-size: 1.0625rem; }
+  .barra-home .pillola-comando { padding: 0 0.15rem; }
+  .barra-home .comandi-shell { margin-right: 1.2rem; }
 }
 
-@media (max-width: 440px) {
-  nav.vista-rapida a {
-    font-size: 0.7rem;
-    gap: 0.22rem;
-    padding: 0 0.25rem;
-  }
+nav.vista-rapida:has(a:focus-visible)::after { opacity: 1; }
 
-  .lume-nav {
-    width: 4px;
-    height: 4px;
-  }
+/* al dito: un nome spento non occupa posto e non prende tocchi; tutti accesi solo se chiesti con «Vista rapida» o da tastiera,
+   non quando il fuoco torna alla sagola chiudendo un pannello */
+@media (max-width: 760px), (max-height: 480px) {
+  /* solo con la scena: nella riga statica il nome sta accanto all'icona; :where non alza il peso contro la regola «rapida» */
+  :where(skene-scena:not([data-livello="statico"])) .sagola a:not([aria-current]) .organismo-nome { position: absolute; right: 100%; pointer-events: none; }
+  skene-scena:not([data-livello="statico"]) nav.vista-rapida:not([data-rapida], :has(a:focus-visible)) a:not([aria-current]) .organismo-nome { opacity: 0; }
+  nav.vista-rapida:is([data-rapida], :has(a:focus-visible)) a .organismo-nome { pointer-events: auto; }
+  nav.vista-rapida[data-rapida]::after { opacity: 1; }
+}
+
+/* coricato: nome su una riga e testi affiancati, le cinque aree in tutta l'altezza (le distanzia scena/sagola.mjs) */
+@media (max-height: 480px) {
+  .barra-superiore { padding-block: calc(0.3rem + env(safe-area-inset-top, 0px)) 0.3rem; }
+  .soglia-ingresso { padding-top: 3.6rem; padding-bottom: 2.6rem; }
+  .soglia-identita h1 { font-size: clamp(3.2rem, min(11.4vw, 24svh), 7rem); }
+  .soglia-testi { display: grid; margin-top: 0.7rem; row-gap: 0.4rem; }
+  .soglia-testi .riga { margin-top: 0; }
+  .soglia-testi .soglia-azioni { margin-top: 0; }
+  .invito-discesa { bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px)); }
+  nav.vista-rapida { --in-cima: calc(3.9rem + env(safe-area-inset-top, 0px)); --alta: calc(100svh - 1.8rem - var(--in-cima) - env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Senza scena la sagola si posa sotto la testata: una riga di link leggibili, senza profondità finte */
+@media (scripting: none) {
+  .soglia-ingresso { min-height: 78svh; padding-bottom: 2rem; }
+  .invito-discesa { display: none; }
+}
+skene-scena[data-livello="statico"] .soglia-ingresso { min-height: 78svh; padding-bottom: 2rem; }
+skene-scena[data-livello="statico"] .invito-discesa { display: none; }
+skene-scena[data-livello="statico"] nav.vista-rapida { position: static; width: auto; height: auto; margin: 0 0 4rem; padding: 0 var(--margine-pagina); }
+skene-scena[data-livello="statico"] .sagola { position: static; width: auto; height: auto; }
+skene-scena[data-livello="statico"] .sagola::before { display: none; }
+skene-scena[data-livello="statico"] .sagola-filo { display: none; }
+skene-scena[data-livello="statico"] :is(.piombo, .piombo-metri) { display: none; }
+skene-scena[data-livello="statico"] .sagola ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.8rem; }
+skene-scena[data-livello="statico"] .sagola li { position: static; height: auto; transform: none; }
+skene-scena[data-livello="statico"] .sagola a { margin: 0; flex-direction: row; }
+skene-scena[data-livello="statico"] .sagola .organismo-nome { opacity: 1; translate: none; clip-path: none; }
+@media (scripting: none) {
+  skene-scena nav.vista-rapida { position: static; width: auto; height: auto; margin: 0 0 4rem; padding: 0 var(--margine-pagina); }
+  skene-scena .sagola { position: static; width: auto; height: auto; }
+  skene-scena .sagola::before { display: none; }
+  skene-scena .sagola-filo { display: none; }
+  skene-scena :is(.piombo, .piombo-metri) { display: none; }
+  skene-scena .sagola ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.8rem; }
+  skene-scena .sagola li { position: static; height: auto; transform: none; }
+  skene-scena .sagola a { margin: 0; flex-direction: row; }
+  skene-scena .sagola .organismo-nome { opacity: 1; translate: none; clip-path: none; }
 }
 
 /* ==========================================================================
@@ -828,61 +607,10 @@ nav.vista-rapida li:nth-child(5) .lume-nav {
      section#prodotti (pannello fisso z-index 80) sotto velo/barra/nav */
   max-width: var(--larghezza-contenuto);
   margin: 0 auto;
-  padding: 0 clamp(1.15rem, 4vw, 2.5rem) calc(7.5rem + env(safe-area-inset-bottom, 0px));
+  padding: 0 max(clamp(1.15rem, 4vw, 2.5rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) calc(7.5rem + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: clamp(5rem, 14vh, 9.5rem);
-}
-
-.sezione-testata {
-  margin-bottom: var(--spazio-5);
-  max-width: var(--larghezza-colonna);
-}
-
-.sezione-occhietto {
-  margin: 0 0 var(--spazio-2);
-  font-family: var(--font-mono);
-  font-size: var(--testo-meta);
-  letter-spacing: var(--tracking-meta);
-  text-transform: uppercase;
-  color: var(--bio-ciano-nucleo);
-  text-shadow: var(--ombra-testo-scena);
-}
-
-.sezione-testata h2 {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: var(--testo-titolo-sezione);
-  line-height: 1.12;
-  letter-spacing: var(--tracking-nome);
-  color: var(--testo-primario);
-  text-shadow: var(--ombra-testo-scena);
-}
-
-.sezione-sottotitolo {
-  margin: var(--spazio-2) 0 0;
-  font-size: var(--testo-corpo);
-  color: var(--testo-secondario);
-  text-shadow: var(--ombra-testo-scena);
-}
-
-/* Segnaposto silenzioso per il capitolo prodotti quando in JS lo mostra il pannello */
-.capitolo-prodotti-invito {
-  display: none;
-  max-width: 28rem;
-  padding: var(--spazio-5) 0;
-}
-
-skene-scena[data-pannello-pronto]:not([data-livello="statico"]) .capitolo-prodotti-invito {
-  display: block;
-}
-
-.capitolo-prodotti-invito p {
-  margin: var(--spazio-2) 0 var(--spazio-4);
-  font-size: var(--testo-corpo);
-  color: var(--testo-secondario);
-  text-shadow: var(--ombra-testo-scena);
 }
 
 /* ==========================================================================
@@ -913,57 +641,6 @@ section#prodotti {
 }
 
 /* Barra superiore del pannello: nascosta senza JS (nessun pulsante Chiudi finto) */
-.pannello-testa {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--spazio-4);
-  margin-bottom: var(--spazio-5);
-}
-
-.pannello-testa h2 {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: var(--testo-titolo-sezione);
-  line-height: 1.12;
-  color: var(--testo-primario);
-  text-shadow: var(--ombra-testo-scena);
-}
-
-.pulsante-chiudi {
-  flex: none;
-  width: var(--target-min);
-  height: var(--target-min);
-  border-radius: 50%;
-  border: 1px solid var(--bordo-hairline);
-  background: var(--superficie-pillola);
-  color: var(--testo-primario);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition:
-    background-color var(--durata-rapida) ease,
-    border-color var(--durata-rapida) ease,
-    transform var(--durata-rapida) var(--curva-acqua);
-}
-
-.pulsante-chiudi[hidden] {
-  display: none;
-}
-
-.pulsante-chiudi:hover {
-  background: rgba(126, 232, 250, 0.14);
-  border-color: var(--bordo-hairline-hover);
-  transform: rotate(90deg);
-}
-
-.pulsante-chiudi svg {
-  width: 18px;
-  height: 18px;
-  display: block;
-}
 
 /* Quando il JS attiva la modalità pannello (scena WebGL non statica),
    <section id="prodotti"> diventa il pannello vitreo scorrevole a destra */
@@ -1016,18 +693,6 @@ skene-scena[data-pannello-pronto]:not([data-livello="statico"]) section#prodotti
     visibility 0s linear 0s;
 }
 
-skene-scena[data-pannello-pronto]:not([data-livello="statico"]) section#prodotti .pannello-testa {
-  margin: 0;
-  padding: 1.25rem 1.35rem 1rem;
-  border-bottom: 1px solid var(--bordo-hairline-tenue);
-  background: rgba(2, 10, 20, 0.45);
-}
-
-skene-scena[data-pannello-pronto]:not([data-livello="statico"]) section#prodotti .pannello-testa h2 {
-  font-size: var(--testo-titolo-pannello);
-  text-shadow: none;
-}
-
 skene-scena[data-pannello-pronto]:not([data-livello="statico"]) section#prodotti .pannello-corpo {
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -1036,200 +701,8 @@ skene-scena[data-pannello-pronto]:not([data-livello="statico"]) section#prodotti
 }
 
 /* Griglia prodotti: 1 colonna nel pannello, 2 colonne su pagina dedicata / flusso desktop */
-.prodotti-lista {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.1rem;
-}
-
-@media (min-width: 820px) {
-  .pagina-open-source .prodotti-lista,
-  skene-scena:not([data-pannello-pronto]) .prodotti-lista,
-  skene-scena[data-livello="statico"] .prodotti-lista {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.35rem;
-  }
-}
-
-.prodotto-scheda {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  padding: 1.25rem 1.3rem;
-  border-radius: var(--raggio-card);
-  border: 1px solid var(--bordo-hairline);
-  background: var(--superficie-pannello);
-  backdrop-filter: blur(var(--sfocatura-pannello));
-  -webkit-backdrop-filter: blur(var(--sfocatura-pannello));
-  transition:
-    border-color var(--durata-rapida) ease,
-    transform var(--durata-rapida) var(--curva-acqua);
-}
-
-.prodotto-scheda:hover {
-  border-color: var(--bordo-hairline-hover);
-}
 
 /* Evidenziazione del prodotto specifico cliccato dalla scena 3D */
-.prodotto-scheda[data-selezionato] {
-  border-color: var(--bio-ciano-nucleo);
-  box-shadow: 0 0 0 1px rgba(126, 232, 250, 0.35), 0 10px 30px rgba(34, 211, 238, 0.14);
-}
-
-.prodotto-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem;
-  flex-wrap: wrap;
-}
-
-.prodotto-indice {
-  font-family: var(--font-mono);
-  font-size: var(--testo-meta);
-  letter-spacing: var(--tracking-meta);
-  font-variant-numeric: tabular-nums;
-  color: var(--bio-ciano-nucleo);
-}
-
-.prodotto-repo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  min-height: 36px;
-  padding: 0.2rem 0.65rem;
-  border-radius: var(--raggio-pillola);
-  border: 1px solid var(--bordo-hairline-tenue);
-  background: rgba(126, 232, 250, 0.05);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--testo-secondario);
-  text-decoration: none;
-  word-break: break-word;
-}
-
-.prodotto-repo:hover {
-  border-color: var(--bordo-hairline-hover);
-  color: var(--testo-primario);
-}
-
-.prodotto-scheda h3 {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: var(--testo-titolo-voce);
-  line-height: 1.2;
-}
-
-.prodotto-scheda h3 a {
-  color: var(--testo-primario);
-  text-decoration: none;
-}
-
-.prodotto-scheda h3 a:hover {
-  color: var(--bio-ciano-nucleo);
-}
-
-.prodotto-testo {
-  margin: 0;
-  font-size: var(--testo-corpo);
-  line-height: 1.6;
-  color: var(--testo-secondario);
-}
-
-.prodotto-misure {
-  margin-top: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.misura-blocco {
-  padding: 0.85rem 0.95rem;
-  border-radius: var(--raggio-misura);
-  border: 1px solid var(--bordo-hairline-tenue);
-  background: var(--superficie-misura);
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.misura-valore {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 1.05rem;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
-  color: var(--bio-ciano-nucleo);
-}
-
-.misura-descrizione {
-  margin: 0;
-  font-size: 0.84rem;
-  line-height: 1.5;
-  color: var(--testo-primario);
-}
-
-.misura-pie {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  padding-top: 0.35rem;
-  border-top: 1px solid var(--bordo-hairline-tenue);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--testo-attenuato);
-}
-
-.misura-fonte {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  min-height: 36px;
-  color: var(--bio-ciano-impulso);
-  text-decoration: none;
-}
-
-.misura-fonte:hover {
-  color: var(--luce-sole);
-  text-decoration: underline;
-}
-
-.pannello-piede {
-  margin-top: var(--spazio-5);
-  padding-top: var(--spazio-4);
-  border-top: 1px solid var(--bordo-hairline-tenue);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spazio-3);
-  flex-wrap: wrap;
-}
-
-.link-pagina-prodotti {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: var(--target-min);
-  padding: 0 0.95rem;
-  border-radius: var(--raggio-pillola);
-  border: 1px solid var(--bordo-hairline);
-  background: rgba(126, 232, 250, 0.06);
-  color: var(--testo-primario);
-  font-size: var(--testo-comando);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.link-pagina-prodotti:hover {
-  border-color: var(--bordo-hairline-hover);
-  background: rgba(126, 232, 250, 0.14);
-}
 
 /* ==========================================================================
    Sezione INSIGHT (Medusa — filo verticale bioluminescente ciano/viola)
@@ -1240,219 +713,12 @@ section#insight {
   max-width: var(--larghezza-colonna);
 }
 
-section#insight .sezione-occhietto {
-  color: var(--bio-viola-chiaro);
-}
-
-.filamento-lista {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spazio-6);
-  padding-left: clamp(1.2rem, 3vw, 2rem);
-}
-
-.filamento-lista::before {
-  content: "";
-  position: absolute;
-  top: 0.5rem;
-  bottom: 0.5rem;
-  left: 0;
-  width: 1px;
-  background: linear-gradient(
-    180deg,
-    var(--bio-ciano-nucleo) 0%,
-    var(--bio-viola-chiaro) 55%,
-    rgba(139, 92, 246, 0.12) 100%
-  );
-}
-
-.filamento-voce {
-  position: relative;
-  padding: 1.2rem 1.35rem;
-  border-radius: var(--raggio-card);
-  border: 1px solid rgba(167, 139, 250, 0.2);
-  background: var(--superficie-sezione);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-.filamento-voce::before {
-  content: "";
-  position: absolute;
-  top: 1.55rem;
-  left: calc(-1 * clamp(1.2rem, 3vw, 2rem) - 3.5px);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--bio-viola-chiaro);
-  box-shadow: 0 0 12px var(--bio-viola-nucleo);
-}
-
-.filamento-testa {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.4rem 1rem;
-  margin-bottom: 0.65rem;
-}
-
-.filamento-voce h3 {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: var(--testo-titolo-voce);
-  color: var(--testo-primario);
-}
-
-.filamento-dettaglio {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--testo-meta);
-  letter-spacing: var(--tracking-meta);
-  color: var(--bio-viola-chiaro);
-}
-
-.filamento-punti {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.filamento-punti li {
-  position: relative;
-  padding-left: 1rem;
-  font-size: var(--testo-corpo);
-  color: var(--testo-secondario);
-}
-
-.filamento-punti li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.68em;
-  width: 5px;
-  height: 1px;
-  background: var(--bio-ciano-nucleo);
-}
-
 /* ==========================================================================
    Sezione INFRASTRUTTURA (Notte — costellazione di 4 nodi caldi)
    ========================================================================== */
 
 section#infrastruttura {
   scroll-margin-top: 5.5rem;
-}
-
-section#infrastruttura .sezione-occhietto {
-  color: var(--notte-caldo-alone);
-}
-
-.nodi-costellazione {
-  position: relative;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-}
-
-@media (min-width: 720px) {
-  .nodi-costellazione {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-}
-
-.nodo-macchina {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 1.25rem 1.35rem;
-  border-radius: var(--raggio-card);
-  border: 1px solid rgba(34, 211, 238, 0.22);
-  background: rgba(3, 10, 22, 0.68);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-.nodo-macchina::after {
-  content: "";
-  position: absolute;
-  inset: auto 1.35rem 0 1.35rem;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.35), transparent);
-}
-
-.nodo-nucleo {
-  position: relative;
-  width: 22px;
-  height: 22px;
-  margin-top: 0.2rem;
-  flex: none;
-  display: grid;
-  place-items: center;
-}
-
-.nodo-nucleo::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 184, 107, 0.42);
-  will-change: transform, opacity;
-  animation: onda-calda var(--ciclo-contatto) ease-in-out infinite;
-}
-
-.nodo-nucleo::after {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--notte-caldo-centro);
-  box-shadow: 0 0 14px var(--notte-caldo-alone);
-  will-change: transform, opacity;
-  animation: lume-respiro var(--ciclo-contatto) ease-in-out infinite;
-}
-
-.nodo-macchina:nth-child(2) .nodo-nucleo::before,
-.nodo-macchina:nth-child(2) .nodo-nucleo::after {
-  animation-delay: -1.25s;
-}
-
-.nodo-macchina:nth-child(3) .nodo-nucleo::before,
-.nodo-macchina:nth-child(3) .nodo-nucleo::after {
-  animation-delay: -2.5s;
-}
-
-.nodo-macchina:nth-child(4) .nodo-nucleo::before,
-.nodo-macchina:nth-child(4) .nodo-nucleo::after {
-  animation-delay: -3.75s;
-}
-
-.nodo-testo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.nodo-nome {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-weight: 500;
-  color: var(--testo-secondario-notte);
-  line-height: 1.2;
-}
-
-.nodo-classe {
-  font-size: var(--testo-etichetta);
-  color: var(--testo-secondario);
 }
 
 /* ==========================================================================
@@ -1472,164 +738,7 @@ section#cv {
   color: var(--testo-primario-fondale);
 }
 
-section#cv .sezione-occhietto {
-  color: var(--fondale-caldo-alone);
-}
-
-section#cv .sezione-testata h2 {
-  color: var(--testo-primario-fondale);
-}
-
-.cv-sintesi {
-  margin: 0 0 var(--spazio-6);
-  max-width: 62ch;
-  font-size: clamp(0.98rem, 1.3vw, 1.0625rem);
-  line-height: 1.7;
-  color: var(--testo-primario-fondale);
-}
-
 /* Registro competenze a due colonne (niente card ripetute) */
-.cv-competenze {
-  margin: 0 0 var(--spazio-6);
-  display: grid;
-  grid-template-columns: 1fr;
-  border-top: 1px solid var(--bordo-caldo);
-}
-
-.cv-competenza-riga {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.25rem 1.5rem;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid rgba(255, 213, 153, 0.14);
-}
-
-@media (min-width: 680px) {
-  .cv-competenza-riga {
-    grid-template-columns: 12.5rem minmax(0, 1fr);
-    align-items: baseline;
-  }
-}
-
-.cv-competenze dt {
-  font-family: var(--font-mono);
-  font-size: var(--testo-meta);
-  letter-spacing: var(--tracking-meta);
-  text-transform: uppercase;
-  color: var(--fondale-caldo-alone);
-}
-
-.cv-competenze dd {
-  margin: 0;
-  font-size: var(--testo-corpo);
-  color: rgba(245, 239, 230, 0.9);
-}
-
-.cv-percorso {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--spazio-5);
-  margin-bottom: var(--spazio-6);
-}
-
-@media (min-width: 760px) {
-  .cv-percorso {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.cv-voce {
-  padding-top: var(--spazio-3);
-  border-top: 1px solid rgba(255, 213, 153, 0.2);
-}
-
-.cv-voce h3 {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: 1.25rem;
-  color: var(--testo-primario-fondale);
-}
-
-.cv-dettaglio {
-  margin: 0.25rem 0 0.55rem;
-  font-family: var(--font-mono);
-  font-size: var(--testo-meta);
-  letter-spacing: var(--tracking-meta);
-  color: var(--fondale-caldo-alone);
-}
-
-.cv-voce ul {
-  margin: 0.45rem 0 0;
-  padding-left: 1.1rem;
-  color: rgba(245, 239, 230, 0.88);
-  font-size: var(--testo-corpo);
-}
-
-.cv-nota,
-.cv-lingue {
-  margin: 0.45rem 0 0;
-  font-size: var(--testo-corpo);
-  color: rgba(245, 239, 230, 0.86);
-}
-
-.cv-contatti {
-  margin-top: var(--spazio-5);
-  padding-top: var(--spazio-5);
-  border-top: 1px solid var(--bordo-caldo);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spazio-3);
-}
-
-.cv-contatti-link {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.faro-contatto {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: var(--target-min);
-  padding: 0 1.05rem;
-  border-radius: var(--raggio-pillola);
-  border: 1px solid var(--bordo-caldo);
-  background: rgba(255, 213, 153, 0.08);
-  color: var(--fondale-caldo-centro);
-  font-size: var(--testo-comando);
-  font-weight: 500;
-  text-decoration: none;
-  transition: border-color var(--durata-rapida) ease, background-color var(--durata-rapida) ease;
-}
-
-.faro-contatto:hover {
-  border-color: var(--bordo-caldo-hover);
-  background: rgba(255, 213, 153, 0.16);
-  color: var(--luce-sole);
-}
-
-.faro-punto {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--fondale-caldo-centro);
-  box-shadow: 0 0 12px var(--fondale-caldo-alone);
-  will-change: opacity, transform;
-  animation: contatto-respiro var(--ciclo-contatto) ease-in-out infinite;
-}
-
-.cv-zona {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--testo-meta);
-  letter-spacing: var(--tracking-meta);
-  color: rgba(245, 239, 230, 0.72);
-}
 
 /* ==========================================================================
    Pagine dedicate /{en,it}/open-source/ (zero JS, stesso linguaggio)
@@ -1643,30 +752,16 @@ section#cv .sezione-testata h2 {
   padding: clamp(5.5rem, 11vh, 7.5rem) clamp(1.15rem, 4vw, 2.5rem) var(--spazio-8);
 }
 
-.pagina-open-source .testata-pagina {
-  max-width: var(--larghezza-colonna);
-  margin-bottom: var(--spazio-6);
-}
-
-.pagina-open-source .testata-pagina h1 {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.1;
-  color: var(--testo-primario);
-  text-shadow: var(--ombra-testo-scena);
-}
-
-.pagina-open-source .testata-pagina p {
-  margin: var(--spazio-3) 0 0;
-  font-size: var(--testo-corpo);
-  color: var(--testo-secondario);
-}
-
 /* ==========================================================================
    Keyframes (esclusivamente transform e opacity)
    ========================================================================== */
+
+@keyframes lettera-emerge { from { opacity: 0; filter: blur(0.12em); transform: translateY(0.62em) rotate(5deg) scaleY(1.18); } 55% { filter: blur(0.015em); } }
+@keyframes invito-cala { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
+@keyframes filo-scorre { to { -webkit-mask-position: 40px 0; mask-position: 40px 0; } }
+@keyframes filo-dondola { from { transform: rotate(-0.45deg); } to { transform: rotate(0.45deg); } }
+@keyframes appeso-dondola { from { translate: var(--sbando) 0; } to { translate: calc(var(--sbando) * -1) 0; } }
+@keyframes organismo-respira { 0%, 100% { transform: translateY(-1px) scale(0.97, 1.02); } 50% { transform: translateY(1.5px) scale(1.04, 0.97); } }
 
 @keyframes caustica-respiro {
   0%,
@@ -1691,108 +786,6 @@ section#cv .sezione-testata h2 {
   }
 }
 
-@keyframes lume-respiro {
-  0%,
-  100% {
-    opacity: 0.72;
-    transform: scale(0.92);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.14);
-  }
-}
-
-@keyframes contatto-respiro {
-  0%,
-  100% {
-    opacity: 0.84;
-    transform: scale(0.96);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-}
-
-@keyframes onda-espansione {
-  0% {
-    opacity: 0.75;
-    transform: scale(0.35);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.35);
-  }
-}
-
-@keyframes onda-calda {
-  0%,
-  100% {
-    opacity: 0.25;
-    transform: scale(0.82);
-  }
-  50% {
-    opacity: 0.68;
-    transform: scale(1.18);
-  }
-}
-
-@keyframes riflesso-scorrimento {
-  0% {
-    opacity: 0;
-    transform: translate3d(-120%, 0, 0);
-  }
-  40%,
-  60% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(340%, 0, 0);
-  }
-}
-
-@keyframes goccia-discesa {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0);
-  }
-  20% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(0, 48px, 0);
-  }
-}
-
-@keyframes deriva-leggera {
-  0%,
-  100% {
-    opacity: 0.72;
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    opacity: 1;
-    transform: translate3d(0, 2px, 0);
-  }
-}
-
-@keyframes comparsa-dolce {
-  from {
-    opacity: 0;
-    transform: translate3d(-50%, 8px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
 /* ==========================================================================
    Accessibilità: prefers-reduced-motion
    ========================================================================== */
@@ -1812,17 +805,12 @@ section#cv .sezione-testata h2 {
 
   .caustiche-shell::before,
   .caustiche-shell::after,
-  .marchio-lume,
-  .lume-nav,
-  .invito-filo::after,
-  .invito-testo,
-  .caricamento-onda::before,
-  .caricamento-onda::after,
-  .caricamento-nucleo,
-  .caricamento-riflesso,
-  .nodo-nucleo::before,
-  .nodo-nucleo::after,
-  .faro-punto {
+  .sagola-filo,
+  .piombo,
+  .piombo-metri,
+  .organismo,
+  .nome-lettera,
+  .invito-discesa {
     animation: none !important;
   }
 }
@@ -1833,11 +821,11 @@ section#cv .sezione-testata h2 {
    niente JS) restano i capitoli del flusso. Il livello è scritto prima dello ScrollTrigger: l'altezza è già giusta.
    ========================================================================== */
 
+skene-scena[data-banco] :is(.nome-lettera, .invito-discesa, .sagola-filo, .piombo, .piombo-metri, .organismo, .organismo-nome, .caustiche-shell) { animation: none; transition: none; }
+
 .racconto { display: none; }
 
 skene-scena[data-livello]:not([data-livello="statico"]) { height: var(--altezza-racconto); }
 
 skene-scena[data-livello]:not([data-livello="statico"]) .racconto { display: block; }
 
-skene-scena[data-livello]:not([data-livello="statico"]) .capitolo-invito,
-skene-scena[data-livello]:not([data-livello="statico"]) .capitolo-prodotti-invito { display: none; }

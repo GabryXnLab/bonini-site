@@ -1,6 +1,7 @@
 ---
 import { datiShell } from "../dati.mjs";
 import { TESTI } from "./testi.mjs";
+import { TAVOLE } from "./testi-tavole.mjs";
 import PaginaArea from "./PaginaArea.astro";
 import Contatti from "./Contatti.astro";
 
@@ -13,9 +14,8 @@ const t = TESTI[lingua];
   lingua={lingua}
   area="contatti"
   titoloPagina={t.titoli.contatti}
-  occhietto={t.occhietti.contatti}
   descrizione={ruolo}
-  sottotitolo={t.inviti.contatti}
+  sottotitolo={TAVOLE[lingua].sotto.contatti}
 >
   <Contatti lingua={lingua} cv={cv} prefissoId={`pagina-${lingua}`} />
 </PaginaArea>

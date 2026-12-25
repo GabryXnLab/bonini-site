@@ -1,8 +1,8 @@
 ---
 lingua: en
 titolo: "How this site is made"
-descrizione: "The making of this site: a story written before any code, a storyboard with numbers, AI agents with separate roles, a critic from another vendor, gates that only a person opens, and limits on weight that the build enforces."
-aggiornata: "2026-12-15"
+descrizione: "The making of this site: a story written before any code, a storyboard with numbers, AI agents with separate roles, a critic from another vendor, gates that only a person opens, and limits on weight that a checker enforces."
+aggiornata: "2026-12-24"
 ---
 
 This site was built the way I build things for clients: by directing AI agents, with a written plan, a proof for
@@ -19,28 +19,29 @@ each point of the scroll. The titles in the scene come from the same content fil
 
 ## Reference next to result
 
-Every stage was built in rounds: capture the frames, run the checks, ask for a critique, fix. At most three rounds,
-then whatever gap remains is written down instead of polished forever. In each image below the first panel is the
+Every stage is built in rounds: capture the frames, run the checks, ask for a critique, fix. The first direction
+allowed at most three rounds. The second one, which rebuilt the scenes so that they react to the pointer, expected
+five to eight, with the builder critiquing its own frames. Whatever gap remains is written down. In each image below the first panel is the
 reference frame, the other two are the real scene at two points of the scroll.
 
 <figure>
-  <img src="/come-e-fatto/crepuscolo.jpg" width="1440" height="246" loading="lazy" alt="Twilight stage: a reference frame with a glass knot labelled with a product name, next to two frames of the real scene where the knots float in dark blue water." />
-  <figcaption>The twilight: products as glass forms. Written gap: the material reads more holographic than glass.</figcaption>
+  <img src="/come-e-fatto/crepuscolo.jpg" width="1440" height="246" loading="lazy" alt="Twilight stage: the first direction's reference, a glass knot, next to two frames of today's scene, a comb jelly and a nautilus in dark blue water, each labelled with its product name." />
+  <figcaption>The twilight: six organisms, one per product. Written gap: the salps have jagged edges.</figcaption>
 </figure>
 
 <figure>
-  <img src="/come-e-fatto/medusa.jpg" width="1440" height="246" loading="lazy" alt="Jellyfish stage: a reference jellyfish with wide ruffled violet arms, next to two frames of the real jellyfish with a cyan bell and narrow straight arms." />
-  <figcaption>The jellyfish, the signature moment. Written gap: the oral arms are narrower than the reference's ruffled veils.</figcaption>
+  <img src="/come-e-fatto/medusa.jpg" width="1440" height="246" loading="lazy" alt="Jellyfish stage: the reference, with ruffled violet arms, next to two frames of today's backlit jellyfish with veils and long tentacles." />
+  <figcaption>The jellyfish, the signature moment. Written gap: the flash burns out at the centre.</figcaption>
 </figure>
 
 <figure>
-  <img src="/come-e-fatto/notte.jpg" width="1440" height="246" loading="lazy" alt="Night stage: a reference with three glowing nodes joined by threads of light and labelled by role, next to two frames of the real scene with smaller nodes." />
-  <figcaption>The night: the machines as nodes, named by role. Written gap: the nodes are smaller in frame than planned.</figcaption>
+  <img src="/come-e-fatto/notte.jpg" width="1440" height="246" loading="lazy" alt="Night stage: the reference with four nodes of light, next to two frames of today's scene, a canyon with four colonial organisms joined by threads and labelled by role." />
+  <figcaption>The night: the machines as colonial organisms, named by role. Written gap: the siphonophore gets cut off towards the end.</figcaption>
 </figure>
 
 <figure>
-  <img src="/come-e-fatto/fondale.jpg" width="1440" height="246" loading="lazy" alt="Seabed stage: a reference of a sandy floor under a shaft of light, next to two frames of the real seabed." />
-  <figcaption>The seabed, where the contacts are. Written gap: the light sits lower than in the reference.</figcaption>
+  <img src="/come-e-fatto/fondale.jpg" width="1440" height="246" loading="lazy" alt="Seabed stage: the reference, a single light over sand, next to two frames of today's scene, a half-open clam whose pearl lights the seabed garden." />
+  <figcaption>The seabed, where the contacts are: a clam with a lit pearl. Written gap: shards show under the clam.</figcaption>
 </figure>
 
 ## Who does what
@@ -49,13 +50,13 @@ reference frame, the other two are the real scene at two points of the scroll.
 |---|---|---|
 | Screenplays and storyboard | the strongest Claude model available | long text where what is left out matters |
 | 3D scene code | Claude Opus | new code with unknown causes of failure |
-| Panels and pages | Antigravity (Gemini models), then corrected by Claude | a different eye for interface design, reused styles |
+| Panels and pages | first version: Antigravity (Gemini models), corrected by Claude; rebuild: Claude Opus | a different eye for interface design, reused styles |
 | Pipeline, checks, tests | Claude Sonnet, Haiku for checks with written expectations | clear contracts, cheaper models |
-| Visual critique | the other vendor: Gemini judges Claude's scenes | an author is a poor judge of their own frames |
+| Visual critique | first direction: the other vendor, Gemini on Claude's scenes | an author is a poor judge of their own frames |
 | Gates | me | taste, content and anything public |
 
-The critic answers per criterion, "respects" or "does not respect", with the reason. Its verdict goes into the
-stage report, together with the checker's output.
+In the first direction the critic answered per criterion, "respects" or "does not respect", with the reason. Its
+verdict went into the stage report, together with the checker's output.
 
 ## Gates only a person opens
 
@@ -64,7 +65,7 @@ real domain are decisions I take by looking at the result. Agents prepare the ma
 answer it. The first full version of this site was rejected at one of these gates, and the plan was rewritten
 before any further code.
 
-## Limits the build enforces
+## Limits a checker enforces
 
 A checker reads a budget file and exits with an error when a stage breaks it:
 
@@ -75,12 +76,11 @@ A checker reads a budget file and exits with an error when a stage breaks it:
 | First stage / whole journey on desktop / on a phone | 4 MB / 8 MB / 5 MB |
 | First frame of the scene | 5 s |
 | Draw calls | 40 |
-| Frame time, 95th percentile, desktop / Android | 18 ms / 33 ms |
-| Audio | none |
+| Audio files | none |
 
-The plain pages, like this one, are measured with the same tools. One limit is not met yet: on the server's software
-renderer the home page with the 3D scene scores 0.70 for mobile performance, while the dedicated pages score 0.99 to
-1.00. Frame times on real phones are still to be measured by hand.
+The same file also sets the frame time, 95th percentile, at 18 ms on desktop and 33 ms on Android; it is measured
+separately. One limit is not met yet: in the measurement of 24 December 2026, on a low-end GPU, the scene was ready
+in 7.4 s, the median of three runs. Frame times on real phones are still to be measured by hand.
 
 ## What it cost
 

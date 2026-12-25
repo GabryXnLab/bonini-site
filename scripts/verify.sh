@@ -10,6 +10,9 @@ pnpm -r build
 pnpm -r test
 node scripts/controlla-contenuti.mjs --offline
 node scripts/controlla-insight.mjs
+# gli stessi divieti di prova-produzione.sh, prima del deploy: il 2026-12-24 «Aggiornata il» sembrava «nata il» solo a sito pubblicato
+node scripts/controlla-contenuti.mjs --html apps/vetrina/dist
+node scripts/controlla-insight.mjs --html apps/vetrina/dist
 scripts/asset.sh --prova
 scripts/asset.sh --controlla
 # Dati vivi (DATI-VIVI.md): controlli 1-5 sulle demo, 7 il Worker non chiama nessun altro host.

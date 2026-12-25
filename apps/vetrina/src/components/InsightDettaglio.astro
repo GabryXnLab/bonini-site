@@ -1,5 +1,6 @@
 ---
 import { percorsoArea } from "../dati.mjs";
+import { corrente } from "../illustrazioni/correnti.mjs";
 import { TESTI } from "./testi.mjs";
 import DiagrammaInsight from "./DiagrammaInsight.astro";
 
@@ -7,31 +8,13 @@ const { lingua, voce, precedente = null, successivo = null } = Astro.props;
 const t = TESTI[lingua];
 ---
 
-<article class="insight-dettaglio">
-  {voce.diagramma && (
-    <div class="insight-tavola">
-      <DiagrammaInsight
-        diagramma={voce.diagramma}
-        lingua={lingua}
-        titolo={voce.titolo}
-        compatto={false}
-      />
-    </div>
-  )}
+<article class="insight">
+  {voce.diagramma && <DiagrammaInsight diagramma={voce.diagramma} lingua={lingua} titolo={voce.titolo} compatto={false} />}
 
   {voce.punti?.length > 0 && (
-    <section class="insight-punti-sezione" aria-labelledby="insight-punti-titolo">
-      <h2 id="insight-punti-titolo" class="sezione-occhietto" data-area-occhietto="insight">
-        {t.insight.puntiChiave}
-      </h2>
-      <ol class="insight-punti-numerati">
-        {voce.punti.map((punto, idx) => (
-          <li>
-            <span class="punto-indice">{String(idx + 1).padStart(2, "0")}</span>
-            <p>{punto}</p>
-          </li>
-        ))}
-      </ol>
+    <section class="insight-punti" aria-labelledby="insight-punti-titolo">
+      <h2 id="insight-punti-titolo">{t.insight.puntiChiave}</h2>
+      <ul>{voce.punti.map((punto) => <li>{punto}</li>)}</ul>
     </section>
   )}
 
@@ -39,38 +22,16 @@ const t = TESTI[lingua];
     <slot />
   </div>
 
-  {voce.riassunto && (
-    <p class="insight-intera">
-      <a href={percorsoArea("en", "insight", voce.slug)} hreflang="en">{t.insight.paginaIntera} →</a>
-    </p>
-  )}
+  {voce.riassunto && <p class="insight-intera"><a href={percorsoArea("en", "insight", voce.slug)} hreflang="en">{t.insight.paginaIntera}</a></p>}
 
   <section class="insight-fonti" aria-labelledby="insight-fonti-titolo">
-    <h2 id="insight-fonti-titolo" class="sezione-occhietto" data-area-occhietto="insight">{t.insight.fonti}</h2>
-    <ul>
-      {voce.fonti.map((f) => (
-        <li><a href={f.url} rel="noopener">{f.testo}</a></li>
-      ))}
-    </ul>
+    <h2 id="insight-fonti-titolo">{t.insight.fonti}</h2>
+    <ul>{voce.fonti.map((f) => <li><a href={f.url} rel="noopener">{f.testo}</a></li>)}</ul>
   </section>
 
-  <nav class="insight-nav-adiacenti" aria-label={t.titoli.insight}>
-    <div class="adiacente-sx">
-      {precedente && (
-        <a class="link-adiacente" href={percorsoArea(lingua, "insight", precedente.slug)}>
-          <span class="adiacente-direzione">← {t.insight.precedente}</span>
-          <span class="adiacente-titolo">{precedente.titolo}</span>
-        </a>
-      )}
-    </div>
-    <a class="pillola-comando" href={percorsoArea(lingua, "insight")}>{t.insight.tornaIndice}</a>
-    <div class="adiacente-dx">
-      {successivo && (
-        <a class="link-adiacente" href={percorsoArea(lingua, "insight", successivo.slug)}>
-          <span class="adiacente-direzione">{t.insight.successivo} →</span>
-          <span class="adiacente-titolo">{successivo.titolo}</span>
-        </a>
-      )}
-    </div>
+  <nav class="insight-vicini" aria-label={t.titoli.insight}>
+    <svg class="strato-corrente" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" set:html={corrente(7)} />
+    {precedente && <a href={percorsoArea(lingua, "insight", precedente.slug)}><span>{t.insight.precedente}</span> {precedente.titolo}</a>}
+    {successivo && <a href={percorsoArea(lingua, "insight", successivo.slug)}><span>{t.insight.successivo}</span> {successivo.titolo}</a>}
   </nav>
 </article>

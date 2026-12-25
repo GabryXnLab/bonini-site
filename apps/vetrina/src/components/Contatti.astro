@@ -1,47 +1,18 @@
 ---
 import { TESTI } from "./testi.mjs";
+import { TAVOLE } from "./testi-tavole.mjs";
 
 const { lingua, cv, prefissoId = "contatti" } = Astro.props;
-const t = TESTI[lingua];
-const tc = t.contatti;
+const tc = TESTI[lingua].contatti;
+const tl = TAVOLE[lingua].lettera;
 const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? "";
 const modoDemo = !sitekey;
-const idNome = `${prefissoId}-nome`;
-const idEmail = `${prefissoId}-email`;
-const idMessaggio = `${prefissoId}-messaggio`;
-const idEsca = `${prefissoId}-sito-web`;
-const idErrNome = `${prefissoId}-err-nome`;
-const idErrEmail = `${prefissoId}-err-email`;
-const idErrMessaggio = `${prefissoId}-err-messaggio`;
+const id = (n) => `${prefissoId}-${n}`;
 ---
 
-<div class="contatti-stazione">
-  <div class="contatti-info">
-    <p class="contatti-intro">{tc.intro}</p>
-
-    <div class="contatti-canali">
-      <p class="sezione-occhietto" data-area-occhietto="contatti">{tc.canaliDiretti}</p>
-      <div class="contatti-link-gruppo">
-        <a class="faro-contatto" href={`mailto:${cv.email}`}>
-          <span class="faro-punto" aria-hidden="true"></span>
-          <span>{cv.email}</span>
-        </a>
-        <a class="faro-contatto" href={cv.github}>
-          <span>{cv.github.replace("https://", "")}</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <p class="contatti-zona">{cv.zona}</p>
-    </div>
-
-    <aside class="contatti-informativa" aria-label={tc.informativaTitolo}>
-      <p class="informativa-titolo">{tc.informativaTitolo}</p>
-      <p class="informativa-testo">{tc.informativaTesto} <a href={`/${lingua}/privacy/`}>{lingua === "en" ? "Full notice" : "Informativa completa"}</a></p>
-    </aside>
-  </div>
-
+<div class="lettera">
   <form
-    class="modulo-contatti"
+    class="lettera-foglio"
     method="POST"
     action="/invia"
     data-modulo-contatti
@@ -50,75 +21,43 @@ const idErrMessaggio = `${prefissoId}-err-messaggio`;
     data-modo-demo={modoDemo ? "true" : "false"}
     novalidate
   >
-    {modoDemo && (
-      <div class="modulo-demo-avviso" role="note">
-        <span class="demo-badge">{tc.demoBadge}</span>
-        <p>{tc.demoNota}</p>
-      </div>
-    )}
-
-    <div class="campo-gruppo">
-      <label for={idNome}>{tc.nome}</label>
-      <input
-        id={idNome}
-        type="text"
-        name="nome"
-        required
-        maxlength="200"
-        autocomplete="name"
-        placeholder={tc.nomePlaceholder}
-        aria-describedby={idErrNome}
-      />
-      <p class="campo-errore" id={idErrNome} data-errore-campo="nome" hidden></p>
+    <div class="campo">
+      <label for={id("nome")}>{tl.nome}</label>
+      <input id={id("nome")} type="text" name="nome" required maxlength="200" autocomplete="name" placeholder={tc.nomePlaceholder} aria-describedby={id("err-nome")} />
+      <p class="campo-errore" id={id("err-nome")} data-errore-campo="nome" hidden></p>
     </div>
 
-    <div class="campo-gruppo">
-      <label for={idEmail}>{tc.email}</label>
-      <input
-        id={idEmail}
-        type="email"
-        name="email"
-        required
-        maxlength="254"
-        autocomplete="email"
-        placeholder={tc.emailPlaceholder}
-        aria-describedby={idErrEmail}
-      />
-      <p class="campo-errore" id={idErrEmail} data-errore-campo="email" hidden></p>
+    <div class="campo">
+      <label for={id("email")}>{tl.email}</label>
+      <input id={id("email")} type="email" name="email" required maxlength="254" autocomplete="email" placeholder={tc.emailPlaceholder} aria-describedby={id("err-email")} />
+      <p class="campo-errore" id={id("err-email")} data-errore-campo="email" hidden></p>
     </div>
 
-    <div class="campo-gruppo">
-      <div class="campo-etichetta-riga">
-        <label for={idMessaggio}>{tc.messaggio}</label>
-        <span class="campo-contatore" data-contatore-messaggio>0 / 5000</span>
-      </div>
-      <textarea
-        id={idMessaggio}
-        name="messaggio"
-        required
-        maxlength="5000"
-        rows="6"
-        placeholder={tc.messaggioPlaceholder}
-        aria-describedby={idErrMessaggio}
-      ></textarea>
-      <p class="campo-errore" id={idErrMessaggio} data-errore-campo="messaggio" hidden></p>
+    <div class="campo campo-lungo">
+      <label for={id("messaggio")}>{tc.messaggio}</label>
+      <textarea id={id("messaggio")} name="messaggio" required maxlength="5000" rows="7" placeholder={tc.messaggioPlaceholder} aria-describedby={id("err-messaggio")}></textarea>
+      <p class="campo-errore" id={id("err-messaggio")} data-errore-campo="messaggio" hidden></p>
+      <span class="campo-contatore" data-contatore-messaggio>0 / 5000</span>
     </div>
 
     <div class="campo-esca" aria-hidden="true">
-      <label for={idEsca}>{tc.campoEsca}</label>
-      <input id={idEsca} type="text" name="sito_web" tabindex="-1" autocomplete="off" />
+      <label for={id("sito-web")}>{tc.campoEsca}</label>
+      <input id={id("sito-web")} type="text" name="sito_web" tabindex="-1" autocomplete="off" />
     </div>
 
-    {!modoDemo && <div class="turnstile-contenitore" data-turnstile-slot></div>}
+    {!modoDemo && <div class="lettera-verifica" data-turnstile-slot></div>}
 
-    <div class="modulo-azioni">
-      <button type="submit" class="pulsante-invio">
-        <span class="invio-indicatore" aria-hidden="true"></span>
-        <span class="invio-label-normale">{tc.invia}</span>
-        <span class="invio-label-corso">{tc.invioInCorso}</span>
-      </button>
-    </div>
-
-    <div class="modulo-esito" data-modulo-esito aria-live="polite" hidden></div>
+    <button type="submit" class="comando comando-forte">
+      <span class="invio-pronto">{tc.invia}</span>
+      <span class="invio-corso">{tc.invioInCorso}</span>
+    </button>
+    {modoDemo && <p class="lettera-nota" role="note">{tl.demo}</p>}
+    <div class="lettera-esito" data-modulo-esito aria-live="polite" hidden></div>
   </form>
+
+  <div class="lettera-margine">
+    <img class="disegno bottiglia" src="/tavole/bottiglia.svg" width="420" height="400" alt={tl.bottiglia} loading="lazy" decoding="async" />
+    <p class="lettera-diretti">{tl.diretti} <a href={`mailto:${cv.email}`}>{cv.email}</a> {tl.oppure} <a href={cv.github}>{cv.github.replace("https://", "")}</a>.</p>
+    <p class="lettera-nota">{tc.informativaTesto} <a href={`/${lingua}/privacy/`}>{tl.privacy}</a>.</p>
+  </div>
 </div>

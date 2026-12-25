@@ -1,16 +1,16 @@
 ---
 import { AREE, datiShell, percorsoArea } from "../dati.mjs";
 import { TESTI } from "./testi.mjs";
+import { TAVOLE } from "./testi-tavole.mjs";
 import Seo from "./Seo.astro";
 import "../styles/tokens.css";
-import "../styles/vetrina.css";
+import "../styles/pagine-interne.css";
 import "../styles/pannelli.css";
 
 const {
   lingua,
   area,
   titoloPagina,
-  occhietto,
   descrizione,
   sottotitolo = null,
   hrefAltra = null,
@@ -20,18 +20,21 @@ const {
 
 const { cv, ruolo } = datiShell(lingua);
 const t = TESTI[lingua];
+const tv = TAVOLE[lingua];
 const altra = lingua === "en" ? "it" : "en";
 const hrefHome = lingua === "en" ? "/en/" : "/it/";
-const hrefCv = percorsoArea(lingua, "cv");
 const urlAltra = hrefAltra ?? percorsoArea(altra, area);
+const prossima = AREE[AREE.indexOf(area) + 1] ?? null;
 ---
 <!doctype html>
 <html lang={lingua}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{titoloPagina} — {cv.nome}</title>
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/font/averia-serif-libre-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="description" content={descrizione ?? ruolo} />
     <Seo
       lingua={lingua}
@@ -42,59 +45,34 @@ const urlAltra = hrefAltra ?? percorsoArea(altra, area);
       tipo={tipoSeo}
     />
   </head>
-  <body id="top">
-    <a class="salta-contenuto" href="#contenuto">{t.salta}</a>
-    <div class="caustiche-shell" aria-hidden="true"></div>
+  <body id="top" class="pagina">
+    <a class="salta" href="#contenuto">{t.salta}</a>
+    <div class="acqua" aria-hidden="true">
+      <div class="acqua-raggi"></div>
+      <div class="acqua-fondo"></div>
+    </div>
 
-    <header class="barra-superiore">
-      <a class="marchio-shell" href={hrefHome} aria-label={`${cv.nome} — ${t.tornaHome}`}>
-        <span class="marchio-lume" aria-hidden="true"></span>
-        <span class="marchio-testo">{cv.nome}</span>
-      </a>
-      <nav class="comandi-shell" aria-label={t.comandiPrincipali}>
-        <a class="pillola-comando" href={hrefHome}>
-          <span aria-hidden="true">←</span>
-          <span>{t.tornaHome}</span>
-        </a>
-        <a class="pillola-comando" href={hrefCv}>{t.cv}</a>
-        <a
-          class="pillola-comando pillola-lingua"
-          href={urlAltra}
-          hreflang={altra}
-          lang={altra}
-          aria-label={t.linguaNome}
-        >
-          {t.linguaSigla}
-        </a>
-      </nav>
-    </header>
-
-    <main class={`pagina-area pagina-${area} ${classeExtra}`.trim()} id="contenuto">
-      <nav class="nav-aree-pagina" aria-label={t.navAree}>
+    <header class="rotta">
+      <a class="rotta-nome" href={hrefHome} aria-label={`${cv.nome}, ${t.tornaHome}`}>{cv.nome}</a>
+      <nav aria-label={t.navAree}>
         <ul>
-          {AREE.map((a) => (
-            <li>
-              <a
-                href={percorsoArea(lingua, a)}
-                aria-current={a === area ? "page" : undefined}
-              >
-                <span class="nav-area-punto" data-area-punto={a} aria-hidden="true"></span>
-                <span>{t.aree[a]}</span>
-              </a>
-            </li>
-          ))}
+          {AREE.map((a) => <li><a href={percorsoArea(lingua, a)} aria-current={a === area ? "page" : undefined}>{t.aree[a]}</a></li>)}
         </ul>
       </nav>
+      <a class="rotta-lingua" href={urlAltra} hreflang={altra} lang={altra}>{t.linguaNome}</a>
+    </header>
 
+    <main class={`foglio foglio-pagina foglio-${area} ${classeExtra}`.trim()} id="contenuto">
       <slot name="prima-testata" />
-
-      <div class="testata-pagina">
-        <p class="sezione-occhietto" data-area-occhietto={area}>{occhietto}</p>
-        <h1>{titoloPagina}</h1>
-        {sottotitolo && <p>{sottotitolo}</p>}
-      </div>
-
+      <h1 class="foglio-titolo">{titoloPagina}</h1>
+      {sottotitolo && <p class="foglio-sotto">{sottotitolo}</p>}
       <slot />
     </main>
+
+    <footer class="discesa">
+      {prossima
+        ? <a href={percorsoArea(lingua, prossima)}><span>{tv.prossima}</span> <strong>{t.titoli[prossima]}</strong></a>
+        : <a href={hrefHome}><strong>{t.tornaHome}</strong></a>}
+    </footer>
   </body>
 </html>

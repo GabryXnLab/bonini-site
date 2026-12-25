@@ -1,5 +1,6 @@
 // Caricamento e validazione leggera dei dati vivi (/api/v1/vivo.json) su schema packages/vivo/schema/istantanea.schema.json.
 // Zero innerHTML su dati esterni; nessun campo inventato; zero chiamate al load iniziale se non richiesto.
+import { MAREA, marea } from "./marea.mjs";
 import { TESTI } from "./testi.mjs";
 
 const STATI_VALIDI = new Set(["operativo", "degradato", "interrotto", "sconosciuto"]);
@@ -94,11 +95,8 @@ function costruisciPlancia(doc, dati, lingua, tagSottotitolo = "h4", ora = Date.
   const radice = el(doc, "div", "vivo-contenuto");
 
   // 1. Intestazione freschezza: età di `stato` (generato_il) e finestra di ritardo
-  const meta = el(doc, "div", "vivo-meta");
-  const agg = el(doc, "span", "vivo-meta-voce", `${t.aggiornatoIl}: `);
-  agg.append(tempo(doc, dati.stato.generato_il, ora, lingua));
-  const rit = el(doc, "span", "vivo-meta-voce", `${t.ritardoMin}: ${dati.stato.ritardo_min} ${t.minuti}`);
-  meta.append(agg, rit);
+  const meta = el(doc, "p", "vivo-meta", `${t.aggiornatoIl} `);
+  meta.append(tempo(doc, dati.stato.generato_il, ora, lingua), el(doc, "span", null, `. ${t.ritardoMin}: ${dati.stato.ritardo_min} ${t.minuti}`));
   radice.append(meta);
   if (eVecchia(dati.stato, ora)) radice.append(el(doc, "p", "vivo-avviso-vecchio", t.vecchio));
 
@@ -114,41 +112,28 @@ function costruisciPlancia(doc, dati, lingua, tagSottotitolo = "h4", ora = Date.
     const li = el(doc, "li", "vivo-gruppo");
     li.setAttribute("data-stato-gruppo", g.stato);
 
-    const testa = el(doc, "div", "vivo-gruppo-testa");
-    const titoloWrap = el(doc, "div", "vivo-gruppo-titolo");
-    titoloWrap.append(el(doc, "strong", "vivo-gruppo-nome", g.nome[lingua] ?? g.nome.en));
-    if (g.su !== null) {
-      titoloWrap.append(el(doc, "span", "vivo-gruppo-conteggio", `${g.su}/${g.totale} ${t.nodiSu}`));
+    const nome = g.nome[lingua] ?? g.nome.en;
+    const conteggio = g.su !== null ? `, ${g.su}/${g.totale} ${t.nodiSu}` : "";
+    const linea = doc.createElementNS(SVG_NS, "svg");
+    for (const [k, v] of Object.entries({
+      class: "vivo-marea",
+      viewBox: `0 0 ${MAREA.W} ${MAREA.H}`,
+      preserveAspectRatio: "none",
+      role: "img",
+      "aria-label": `${nome}: ${t.striscia90}, ${formattaPercentuale(g.disponibilita.g90)}`,
+    })) linea.setAttribute(k, v);
+    for (const d of marea(g.giorni90)) {
+      const p = doc.createElementNS(SVG_NS, "path");
+      p.setAttribute("d", d);
+      linea.append(p);
     }
-
-    const badge = el(doc, "span", "vivo-badge", t.stati[g.stato] ?? g.stato);
-    badge.setAttribute("data-stato", g.stato);
-    testa.append(titoloWrap, badge);
-    li.append(testa);
-
     const disp = el(doc, "dl", "vivo-disponibilita");
     for (const [k, label] of [["g7", t.giorni7], ["g30", t.giorni30], ["g90", t.giorni90]]) {
-      const box = el(doc, "div", "vivo-disp-voce");
+      const box = el(doc, "div", null);
       box.append(el(doc, "dt", null, label), el(doc, "dd", null, formattaPercentuale(g.disponibilita[k])));
       disp.append(box);
     }
-    li.append(disp);
-
-    const strisciaWrap = el(doc, "div", "vivo-striscia-wrap");
-    strisciaWrap.append(el(doc, "span", "vivo-striscia-etichetta", t.striscia90));
-    const striscia = el(doc, "div", "vivo-striscia");
-    striscia.setAttribute("role", "img");
-    striscia.setAttribute(
-      "aria-label",
-      `${g.nome[lingua] ?? g.nome.en}: ${t.striscia90}, ${t.giorni90} ${formattaPercentuale(g.disponibilita.g90)}`
-    );
-    for (const c of g.giorni90) {
-      const tacca = el(doc, "span", "vivo-tacca");
-      tacca.setAttribute("data-g", c);
-      striscia.append(tacca);
-    }
-    strisciaWrap.append(striscia);
-    li.append(strisciaWrap);
+    li.append(el(doc, "strong", "vivo-nome", nome), el(doc, "span", "vivo-stato", `${t.stati[g.stato] ?? g.stato}${conteggio}`), linea, disp);
     gruppiLista.append(li);
   }
   if (!ignoto) radice.append(gruppiLista);
@@ -162,30 +147,28 @@ function costruisciPlancia(doc, dati, lingua, tagSottotitolo = "h4", ora = Date.
 
     const attBox = el(doc, "div", "vivo-attivita");
     const attTesta = el(doc, "div", "vivo-attivita-testa");
-    const totaleEta = el(doc, "span", "vivo-attivita-totale", `${totale} ${t.totaleSettimane} · `);
+    const totaleEta = el(doc, "span", "vivo-attivita-totale", `${totale} ${t.totaleSettimane}, `);
     totaleEta.append(tempo(doc, dati.lento.generato_il, ora, lingua));
     attTesta.append(el(doc, tagSottotitolo, "vivo-sottotitolo", t.attivita), totaleEta);
     attBox.append(attTesta);
 
     const larg = campioni.length * 10;
-    const alt = 44;
+    const alt = 60;
     const svg = doc.createElementNS(SVG_NS, "svg");
-    svg.setAttribute("class", "vivo-barre-svg");
+    svg.setAttribute("class", "vivo-prateria");
     svg.setAttribute("viewBox", `0 0 ${larg} ${alt}`);
-    svg.setAttribute("preserveAspectRatio", "none");
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", `${t.attivita}: ${totale} ${t.totaleSettimane}`);
 
+    // una foglia di posidonia per settimana, alta quanto i contributi
     campioni.forEach((s, idx) => {
-      const h = Math.max(3, Math.round((s.contributi / maxVal) * (alt - 6)));
-      const rect = doc.createElementNS(SVG_NS, "rect");
-      rect.setAttribute("class", "vivo-barra-sett");
-      rect.setAttribute("x", String(idx * 10 + 1));
-      rect.setAttribute("y", String(alt - h));
-      rect.setAttribute("width", "7");
-      rect.setAttribute("height", String(h));
-      rect.setAttribute("rx", "2");
-      svg.append(rect);
+      const h = Math.max(2, (s.contributi / maxVal) * (alt - 4));
+      const x = idx * 10 + 5;
+      const piega = ((idx * 7) % 5) - 2;
+      const foglia = doc.createElementNS(SVG_NS, "path");
+      foglia.setAttribute("class", "vivo-foglia");
+      foglia.setAttribute("d", `M${x - 2} ${alt}Q${x - 2.4} ${(alt - h * 0.6).toFixed(1)} ${x + piega} ${(alt - h).toFixed(1)}Q${x + 2.6} ${(alt - h * 0.5).toFixed(1)} ${x + 2} ${alt}Z`);
+      svg.append(foglia);
     });
     attBox.append(svg);
 
@@ -193,7 +176,7 @@ function costruisciPlancia(doc, dati, lingua, tagSottotitolo = "h4", ora = Date.
       doc,
       "p",
       "vivo-attivita-arco",
-      `${campioni[0].settimana} → ${campioni[campioni.length - 1].settimana}`
+      `${campioni[0].settimana} – ${campioni[campioni.length - 1].settimana}`
     );
     attBox.append(arco);
     radice.append(attBox);
@@ -210,7 +193,7 @@ function costruisciPlancia(doc, dati, lingua, tagSottotitolo = "h4", ora = Date.
       const li = el(doc, "li", "vivo-incidente");
       li.append(
         el(doc, "span", "vivo-incidente-titolo", inc.titolo[lingua] ?? inc.titolo.en),
-        el(doc, "span", "vivo-incidente-date", `${inc.aperto_il} → ${inc.chiuso_il}`)
+        el(doc, "span", "vivo-incidente-date", `${inc.aperto_il} – ${inc.chiuso_il}`)
       );
       ul.append(li);
     }

@@ -1,0 +1,32 @@
+---
+// La schermata mentre la scena si prepara: un sifonoforo a spirale che si accende un anello alla volta (quota vera) e che alla
+// fine si attraversa. Movimento in styles/caricamento.css, solo transform e opacity; luci in components/caricamento.mjs,
+// stati e tempi in <skene-caricamento>. Durate = 0,35 s + --volo di styles/caricamento.css.
+import { anelli, definizioni, neve } from "../illustrazioni/sifonoforo.mjs";
+import { TESTI } from "./testi.mjs";
+import "../styles/caricamento.css";
+
+const t = TESTI[Astro.props.lingua as "it" | "en"].caricamento;
+// il centro dell'anello (0, 0 del disegno) cade sull'origine dell'elemento
+const misura = ([x, y, l, a]: number[]) => `--l:${x / 100};--a:${y / 100};--w:${l / 100};--h:${a / 100}`;
+---
+<skene-caricamento class="caricamento-ui" fasi={JSON.stringify(t.fasi)} inerte=".racconto" ritorno="vetrina-scena-vista" durata="2700" durata-breve="650" durata-ritorno="1650">
+  <div class="mare-buio" aria-hidden="true"></div>
+  <div class="mare-varco" aria-hidden="true"></div>
+  <div class="mare-luce" aria-hidden="true"></div>
+  <div class="sifonoforo" data-skene-affiora aria-hidden="true">
+    <svg width="0" height="0" set:html={definizioni()} />
+    <div class="sifonoforo-volo"><div class="sifonoforo-sguardo"><div class="sifonoforo-giro">
+      {neve().map((f) => <i class="fiocco" style={`--x:${f.x}em;--y:${f.y}em;--z:${f.z}em;--g:${f.g}em`} />)}
+      {anelli().map((e, i) => (
+        <i class="anello" style={`--x:${e.x}em;--y:${e.y}em;--z:${e.z}em;--r:${e.rot}deg;--t:${e.tuffo}deg;--s:${e.s}em;--i:${i};--c:${e.ciano}%;--v:${e.viola}%`}>
+          <svg viewBox={e.riquadro.join(" ")} style={misura(e.riquadro)} stroke-linecap="round" stroke-linejoin="round"><path d={e.tronco} class="tubo" /><path d={e.tronco} class="linfa" /><use href={`#sf-${e.disegno}`} /></svg>
+        </i>
+      ))}
+    </div></div></div>
+  </div>
+  <div class="mare-ombra" aria-hidden="true"></div>
+  <div class="scintille" aria-hidden="true">{Array.from({ length: 14 }, () => <i />)}</div>
+  <p class="caricamento-testo" role="status">{t.fasi.scarico}</p>
+  <p class="caricamento-lento">{t.lento} <a href="#vista-rapida">{t.apriVistaRapida}</a></p>
+</skene-caricamento>

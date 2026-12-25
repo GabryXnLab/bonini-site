@@ -21,13 +21,12 @@ const t = TESTI[lingua];
   lingua={lingua}
   area="insight"
   titoloPagina={voce.titolo}
-  occhietto={`${t.occhietti.insight} · ${voce.numero} / ${String(lista.length).padStart(2, "0")}`}
   descrizione={voce.punti[0]}
   sottotitolo={voce.dettaglio}
   hrefAltra={percorsoArea(altra, "insight", voce.slug)}
 >
-  <nav slot="prima-testata" class="breadcrumb-insight" aria-label={t.titoli.insight}>
-    <a href={percorsoArea(lingua, "insight")}>← {t.insight.tornaIndice}</a>
+  <nav slot="prima-testata" class="insight-torna" aria-label={t.titoli.insight}>
+    <a href={percorsoArea(lingua, "insight")}>{t.insight.tornaIndice}</a>
   </nav>
   <InsightDettaglio
     lingua={lingua}

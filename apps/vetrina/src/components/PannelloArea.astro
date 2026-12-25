@@ -1,44 +1,39 @@
 ---
 import { percorsoArea } from "../dati.mjs";
-import { TESTI } from "./testi.mjs";
+import { TAVOLE } from "./testi-tavole.mjs";
 
-const { lingua, area, occhietto, titolo, linkSecondarioHref = null, linkSecondarioTesto = null } = Astro.props;
-const t = TESTI[lingua];
-const hrefPagina = percorsoArea(lingua, area);
-const testoPagina = t.paginaArea[area];
+const { lingua, area, titolo, linkSecondarioHref = null, linkSecondarioTesto = null } = Astro.props;
+const t = TAVOLE[lingua];
 ---
 
 <section id={area}>
-  <div class="pannello-testa" data-area-testa={area}>
-    <div>
-      <p class="sezione-occhietto">{occhietto}</p>
-      <h2 id={`${area}-titolo`}>{titolo}</h2>
-    </div>
-    <button
-      type="button"
-      class="pulsante-chiudi"
-      data-chiudi-pannello
-      hidden
-      aria-label={t.chiudi}
-    >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-        <path d="M6 6l12 12M18 6 6 18" />
+  <div class="massa" aria-hidden="true">
+    <svg class="massa-bordo" data-onda data-presa preserveAspectRatio="none">
+      <linearGradient id={`acqua-${area}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" /><stop offset=".42" /><stop offset="1" /></linearGradient>
+      <path data-onda-alone fill={`url(#acqua-${area})`}></path>
+      <path data-onda-massa fill={`url(#acqua-${area})`}></path>
+      <path data-onda-buio></path>
+      <path data-onda-filo></path>
+    </svg>
+    <div class="massa-fondo"></div>
+  </div>
+  <div class="foglio-testa" data-presa>
+    <button type="button" class="foglio-chiudi" data-chiudi-pannello hidden>
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="19" cy="27" r="7.5" /><path d="M15 25.5a4.5 4.5 0 0 1 3-3.4" /><circle cx="27" cy="13" r="4.2" /><circle cx="17" cy="6" r="2.2" />
       </svg>
+      <span>{t.chiudi}</span>
     </button>
   </div>
   <div class="pannello-corpo" data-lenis-prevent>
-    <slot />
-    <div class="pannello-piede">
-      <a class="link-pagina-prodotti" href={hrefPagina}>
-        <span>{testoPagina}</span>
-        <span aria-hidden="true">↗</span>
-      </a>
-      {linkSecondarioHref && linkSecondarioTesto && (
-        <a class="link-pagina-prodotti link-pagina-secondario" href={linkSecondarioHref}>
-          <span>{linkSecondarioTesto}</span>
-          <span aria-hidden="true">→</span>
-        </a>
-      )}
+    <div class="foglio">
+      <h2 class="foglio-titolo" id={`${area}-titolo`}>{titolo}</h2>
+      {t.sotto[area] && <p class="foglio-sotto">{t.sotto[area]}</p>}
+      <slot />
+      <p class="foglio-piede">
+        <a href={percorsoArea(lingua, area)}>{t.apriPagina[area]}</a>
+        {linkSecondarioHref && linkSecondarioTesto && <a href={linkSecondarioHref}>{linkSecondarioTesto}</a>}
+      </p>
     </div>
   </div>
 </section>
