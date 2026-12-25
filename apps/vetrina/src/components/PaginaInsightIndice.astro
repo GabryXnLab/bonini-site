@@ -2,6 +2,7 @@
 import { datiShell } from "../dati.mjs";
 import { caricaInsight } from "../insight.mjs";
 import { TESTI } from "./testi.mjs";
+import { TAVOLE } from "./testi-tavole.mjs";
 import PaginaArea from "./PaginaArea.astro";
 import InsightIndice from "./InsightIndice.astro";
 
@@ -15,14 +16,13 @@ const t = TESTI[lingua];
   lingua={lingua}
   area="insight"
   titoloPagina={t.titoli.insight}
-  occhietto={`${t.occhietti.insight} · ${String(insight.length).padStart(2, "0")}`}
   descrizione={ruolo}
-  sottotitolo={t.inviti.insight}
+  sottotitolo={TAVOLE[lingua].sotto.insight}
 >
   <InsightIndice lingua={lingua} insight={insight} compatto={false} tagTitolo="h2" />
   <p class="insight-intera">
-    <a href={lingua === "en" ? "/en/how-it-is-made/" : "/it/come-e-fatto/"}>{lingua === "en" ? "How this site is made" : "Come è fatto questo sito"} →</a>
-    <a href={lingua === "en" ? "/en/now/" : "/it/ora/"}>{lingua === "en" ? "What I am building now" : "Cosa sto costruendo ora"} →</a>
+    <a href={lingua === "en" ? "/en/how-it-is-made/" : "/it/come-e-fatto/"}>{lingua === "en" ? "How this site is made" : "Come è fatto questo sito"}</a>
+    <a href={lingua === "en" ? "/en/now/" : "/it/ora/"}>{lingua === "en" ? "What I am building now" : "Cosa sto costruendo ora"}</a>
   </p>
 </PaginaArea>
 <script>

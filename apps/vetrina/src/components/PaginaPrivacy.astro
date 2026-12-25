@@ -1,5 +1,6 @@
 ---
 import { getEntry, render } from "astro:content";
+import { dataLunga } from "./testi-tavole.mjs";
 import PaginaArea from "./PaginaArea.astro";
 
 const { lingua } = Astro.props;
@@ -13,9 +14,8 @@ const altra = lingua === "en" ? "it" : "en";
   lingua={lingua}
   area="contatti"
   titoloPagina={titolo}
-  occhietto={lingua === "en" ? "Privacy" : "Privacy"}
   descrizione={descrizione}
-  sottotitolo={`${lingua === "en" ? "Updated" : "Aggiornata"} ${aggiornata}`}
+  sottotitolo={`${lingua === "en" ? "Updated" : "Aggiornata il"} ${dataLunga(aggiornata, lingua)}`}
   hrefAltra={`/${altra}/privacy/`}
 >
   <article class="privacy-testo"><Content /></article>

@@ -1,0 +1,101 @@
+/* Pagine interne: stessa acqua dei pannelli, in CSS. Il CV si stampa in nero su bianco. */
+*, *::before, *::after { box-sizing: border-box; }
+:root { --margine-pagina: max(clamp(1.25rem, 4vw, 4rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); }
+html { overflow-x: clip; color-scheme: dark; background: var(--acqua-crepuscolo-alto); -webkit-font-smoothing: antialiased; }
+body { margin: 0; overflow-x: clip; font-family: var(--font-sans); color: var(--luce-cresta); }
+:focus-visible { outline: 2px solid var(--focus-anello); outline-offset: 4px; border-radius: 3px; }
+.salta { position: absolute; left: -9999px; z-index: 9; padding: 0.8rem 1rem; background: var(--acqua-fondale); color: inherit; }
+.salta:focus { left: 1rem; top: 1rem; }
+
+.acqua { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+.acqua-fondo { position: absolute; inset: 0; z-index: -1; }
+.acqua-raggi {
+  position: absolute; inset: -20% -10% 25%; opacity: 0.5; transform-origin: 62% 0; animation: raggi 17s ease-in-out infinite alternate;
+  background: repeating-conic-gradient(from 150deg at 62% -12%, transparent 0 3deg, color-mix(in oklab, var(--luce-raggi) 20%, transparent) 5deg 6deg, transparent 9deg 11deg, color-mix(in oklab, var(--luce-raggi) 11%, transparent) 12.5deg, transparent 15deg 19deg);
+  mask-image: linear-gradient(#000, transparent 92%);
+}
+@keyframes raggi {
+  from { transform: rotate(-2.5deg); }
+  to { transform: rotate(3deg); }
+}
+
+.rotta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 2.4rem; padding: calc(1.3rem + env(safe-area-inset-top, 0px)) var(--margine-pagina) 0; font-size: 1.125rem; }
+.rotta a { display: inline-flex; align-items: center; min-height: var(--target-min); color: inherit; text-decoration: none; }
+.rotta a:hover { color: var(--plancton); }
+.rotta-nome { font: italic 300 1.55rem/1 var(--font-serif); }
+.rotta nav { margin-left: auto; }
+.rotta ul { display: flex; flex-wrap: wrap; gap: 0 1.7rem; margin: 0; padding: 0; list-style: none; }
+.rotta a[aria-current] { text-decoration: underline wavy 1.3px var(--fondale-caldo-alone); text-underline-offset: 0.42em; }
+
+.foglio-pagina { max-width: 74rem; margin: 0 auto; padding: clamp(2.5rem, 9vh, 6rem) var(--margine-pagina) 5rem; }
+.foglio-pagina .tavole { margin-top: 5rem; }
+.sorgente-sito { margin-top: 6rem !important; max-width: 40rem; }
+.insight-torna a { display: inline-flex; align-items: center; min-height: var(--target-min); }
+
+.discesa { padding: 2rem var(--margine-pagina) calc(4rem + env(safe-area-inset-bottom, 0px)); max-width: 74rem; margin: 0 auto; }
+.discesa a { display: inline-block; color: inherit; text-decoration: none; }
+.discesa span { display: block; font-size: 1.125rem; }
+.discesa strong { font: italic 300 clamp(2rem, 5vw, 3.4rem)/1.1 var(--font-serif); }
+
+/* testi lunghi: insight, dietro le quinte, informativa, registro */
+.insight-punti, .insight-fonti { margin-top: 3.5rem; }
+.foglio :is(.insight-punti, .insight-fonti, .insight-corpo, .privacy-testo) h2 { font-size: clamp(1.7rem, 4cqi, 2.3rem); margin: 3rem 0 0.9rem; }
+.insight-punti ul { display: grid; gap: 1.1rem 3rem; max-width: 58rem; }
+.insight-punti li { font: 300 1.35rem/1.35 var(--font-serif); text-wrap: pretty; }
+@container foglio (min-width: 46rem) { .insight-punti ul { grid-template-columns: 1fr 1fr; } }
+:is(.insight-corpo, .privacy-testo) { margin-top: 2.5rem; }
+:is(.insight-corpo, .privacy-testo) > :not(figure, table) { max-width: 40rem; }
+:is(.insight-corpo, .privacy-testo) > * + p { margin-top: 1rem; }
+:is(.insight-corpo, .privacy-testo) :is(ul, ol) { padding-left: 1.2rem; list-style: disc; }
+.insight-corpo ol { list-style: decimal; }
+.insight-corpo figure { margin: 2.6rem 0 !important; }
+.insight-corpo img { display: block; width: 100%; height: auto; }
+.insight-corpo figure figcaption { margin-top: 0.7rem; font: italic 300 1.0625rem/1.4 var(--font-serif); color: var(--gesso-tenue); max-width: 40rem; }
+.insight-corpo :is(code, pre) { font: inherit; font-style: italic; }
+.insight-corpo table { display: block; overflow-x: auto; margin: 1.6rem 0; border-collapse: collapse; }
+.insight-corpo :is(th, td) { padding: 0.6rem 2rem 0.6rem 0; text-align: left; vertical-align: top; font-weight: 400; }
+.insight-corpo th { font: 300 1.25rem/1.2 var(--font-serif); }
+.insight-corpo tr + tr > td { border-top: 1px solid var(--cerussa); }
+.insight-fonti li { margin-top: 0.4rem; }
+.insight-intera { display: flex; flex-wrap: wrap; gap: 0 2rem; margin-top: 2.5rem !important; }
+.insight-vicini { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.4rem 3rem; margin-top: 4rem; }
+.insight-vicini svg { grid-column: 1 / -1; }
+.insight-vicini a { font: 300 1.5rem/1.25 var(--font-serif); text-decoration: none; }
+.insight-vicini span { display: block; font: 400 1rem/1.5 var(--font-sans); color: var(--gesso-tenue); }
+.registro-voci { max-width: 44rem; margin-top: 3rem !important; }
+.registro-voci li + li { margin-top: 2rem; }
+.registro-voci time { display: block; font: italic 300 1.25rem/1.4 var(--font-serif); color: var(--ambra); }
+
+@media (max-width: 760px), (max-height: 480px) {
+  .rotta nav { order: 3; width: 100%; margin: 0; }
+  .rotta ul { gap: 0 0.85rem; font-size: 1.0625rem; }
+  .rotta-lingua { margin-left: auto; }
+  /* tre colonne stanno in 320 px senza tagliare l'ultima */
+  .insight-corpo :is(th, td) { padding-right: 0.7rem; }
+}
+@media (max-width: 760px), (max-height: 480px) {
+  .rotta ul a { min-width: var(--target-min); justify-content: center; }
+  .discesa a { min-height: var(--target-min); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .acqua *, .acqua *::after { animation: none !important; }
+}
+
+@media print {
+  @page { margin: 16mm 17mm; }
+  html:root { --gesso: var(--stampa-testo); --gesso-tenue: var(--stampa-secondario); --ambra: var(--stampa-accento); --cerussa: var(--stampa-bordo); }
+  html, body { background: var(--stampa-sfondo) !important; color: var(--stampa-testo) !important; color-scheme: light; }
+  .acqua, .rotta, .discesa, .salta, .cv-azioni { display: none !important; }
+  .foglio-pagina { max-width: none; padding: 0; font-size: 10pt; line-height: 1.38; container-type: normal; }
+  .foglio-cv > .foglio-titolo { display: none; }
+  .cv { margin: 0; }
+  .cv-nome { flex-basis: 100%; font: 300 25pt/1.1 var(--font-serif); }
+  .foglio .cv-apertura { max-width: none; margin-top: 8pt; font-size: 11.5pt; line-height: 1.4; }
+  .cv-parte { display: grid; grid-template-columns: 32mm 1fr; margin-top: 13pt; }
+  .cv-gruppo { font-size: 13pt; margin: 0 !important; }
+  .cv-parte > :not(h2, h3) { max-width: none; }
+  .cv-saperi { gap: 5pt; }
+  .cv-saperi dt, .cv-tappa-titolo { font-size: 10pt !important; }
+  .cv-saperi > div, .cv-tappa { break-inside: avoid; }
+  .foglio a { text-decoration: none; }
+}

@@ -1,6 +1,7 @@
 ---
 import { datiShell } from "../dati.mjs";
 import { TESTI } from "./testi.mjs";
+import { TAVOLE } from "./testi-tavole.mjs";
 import PaginaArea from "./PaginaArea.astro";
 import Prodotti from "./Prodotti.astro";
 
@@ -13,9 +14,8 @@ const t = TESTI[lingua];
   lingua={lingua}
   area="prodotti"
   titoloPagina={t.titoli.prodotti}
-  occhietto={`${t.occhietti.prodotti} · ${String(prodotti.length).padStart(2, "0")}`}
   descrizione={ruolo}
-  sottotitolo={ruolo}
+  sottotitolo={TAVOLE[lingua].sotto.prodotti}
   classeExtra="pagina-open-source"
 >
   <Prodotti lingua={lingua} prodotti={prodotti} tagTitolo="h2" />
@@ -23,3 +23,7 @@ const t = TESTI[lingua];
     {t.sorgenteSito.prima}<a href="https://github.com/GabryXnLab/bonini-site">{t.sorgenteSito.link}</a>{t.sorgenteSito.dopo}
   </p>
 </PaginaArea>
+<script>
+  import { avviaTavole } from "./tavole-vive.mjs";
+  avviaTavole();
+</script>

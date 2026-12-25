@@ -11,7 +11,7 @@ export const AREE = ["prodotti", "insight", "infrastruttura", "cv", "contatti"];
 // Slug stabili nell'ordine esatto di cv.{it,en}.json#progetti (0..4)
 /** Frasi di un testo: la prima fa da ruolo, la seconda da riga. */
 export function frasi(testo) {
-  return testo.match(/[^.!?]+[.!?]+(?=\s|$)/g)?.map((s) => s.trim()) ?? [testo];
+  return testo.match(/\S.*?[.!?]+(?=\s|$)/gs)?.map((s) => s.trim()) ?? [testo];
 }
 
 export function percorsoArea(lingua, area, slug = null) {

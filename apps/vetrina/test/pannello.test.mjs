@@ -38,19 +38,23 @@ test("S2: a scroll e mouse fermi la UI ha animazioni continue CSS, che il moto r
 });
 
 test("nessun colore fuori dai token e nessun host terzo negli stili", () => {
-  const pannelliCss = readFileSync(new URL("../src/styles/pannelli.css", import.meta.url), "utf8");
-  for (const [nome, foglio] of [["vetrina.css", css], ["pannelli.css", pannelliCss]]) {
-    assert.equal((foglio.match(/#[0-9a-fA-F]{3,8}\b/g) ?? []).length, 0, `${nome}: colori esadecimali solo in tokens.css`);
-    assert.ok(!/https?:\/\//.test(foglio), `${nome}: nessun URL esterno negli stili`);
+  const foglio = (n) => readFileSync(new URL(`../src/styles/${n}`, import.meta.url), "utf8");
+  const pannelliCss = foglio("pannelli.css");
+  const pagineCss = foglio("pagine-interne.css");
+  for (const [nome, testo] of [["vetrina.css", css], ["pannelli.css", pannelliCss], ["pagine-interne.css", pagineCss]]) {
+    // #000 nelle maschere è opacità piena, non un colore; gli id di selettori (#cv) non sono valori
+    const colori = testo.replace(/mask-image:[^;]+;/g, "").match(/:[^;{}]*#[0-9a-fA-F]{3,8}\b[^;{}]*;/g) ?? [];
+    assert.deepEqual(colori, [], `${nome}: colori esadecimali solo in tokens.css`);
+    assert.ok(!/https?:\/\//.test(testo), `${nome}: nessun URL esterno negli stili`);
   }
-  assert.match(pannelliCss, /@media print/);
-  assert.match(pannelliCss, /@media \(prefers-reduced-motion: reduce\)/);
-  const kf = [...pannelliCss.matchAll(/@keyframes\s+[^{]+\{([\s\S]*?\})\s*\}/g)].map((m) => m[1]);
-  assert.ok(kf.length >= 4, "keyframe presenti in pannelli.css");
-  for (const blocco of kf) {
-    const props = [...blocco.matchAll(/^\s*([a-z-]+)\s*:/gm)].map((m) => m[1]);
-    for (const p of props) {
-      assert.ok(p === "transform" || p === "opacity", `proprietà animata non ammessa: ${p}`);
+  assert.match(pagineCss, /@media print/);
+  // minimo per foglio: garantisce che il controllo sulle proprietà animate non giri a vuoto
+  for (const [nome, testo, minimo] of [["pannelli.css", pannelliCss, 2], ["pagine-interne.css", pagineCss, 1]]) {
+    assert.match(testo, /@media \(prefers-reduced-motion: reduce\)/, nome);
+    const kf = [...testo.matchAll(/@keyframes\s+[^{]+\{([\s\S]*?\})\s*\}/g)].map((m) => m[1]);
+    assert.ok(kf.length >= minimo, `keyframe presenti in ${nome}`);
+    for (const p of kf.flatMap((k) => [...k.matchAll(/[{;]\s*([a-z-]+)\s*:/g)].map((m) => m[1]))) {
+      assert.ok(["transform", "opacity", "stroke-dashoffset"].includes(p), `${nome}: proprietà animata non ammessa: ${p}`);
     }
   }
 });

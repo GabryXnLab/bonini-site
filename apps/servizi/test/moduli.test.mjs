@@ -20,7 +20,7 @@ test("pagine moduli: hreflang, sitemap, link alle tre demo, nessun peso 3D al ca
   for (const rel of pagine) {
     const html = readFileSync(join(dist, rel), "utf8");
     for (const h of ["it", "en", "x-default"]) assert.ok(html.includes(`hreflang="${h}"`), `${h} in ${rel}`);
-    for (const d of ["oggetto", "tour", "racconto"]) assert.ok(html.includes(`href="/demo/${d}/"`), `${d} in ${rel}`);
+    for (const d of ["oggetto", "tour", "racconto", "chissadove"]) assert.ok(html.includes(`href="/demo/${d}/"`), `${d} in ${rel}`);
     assert.ok(!/<iframe|<canvas|<model-viewer|three\.module|skene-/i.test(html), `3D al caricamento in ${rel}`);
     assert.ok(html.includes('href="#contatti"'), `CTA verso il modulo in ${rel}`);
   }
@@ -29,7 +29,7 @@ test("pagine moduli: hreflang, sitemap, link alle tre demo, nessun peso 3D al ca
 });
 
 test("demo copiate in dist/demo (scripts/copia-demo-moduli.sh) con l'entrata di ogni modulo", () => {
-  for (const d of ["oggetto", "tour", "racconto"]) {
+  for (const d of ["oggetto", "tour", "racconto", "chissadove"]) {
     const dir = join(dist, "demo", d);
     assert.ok(existsSync(join(dir, "index.html")), `manca demo/${d}/index.html: lancia scripts/copia-demo-moduli.sh e ricostruisci`);
     assert.ok(readdirSync(dir).some((f) => f.endsWith(".js")), `nessun JS in demo/${d}`);

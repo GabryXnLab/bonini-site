@@ -5,3 +5,6 @@ allowBuilds:
   esbuild: true
   sharp: true
   workerd: true
+# skene-elements dipende da skene: lo stesso archivio, non il registro
+overrides:
+  skene: file:vendor/skene-0.7.1.tgz

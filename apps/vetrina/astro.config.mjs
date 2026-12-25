@@ -7,6 +7,7 @@ const banco = process.env.SKENE_BANCO !== "0";
 export default defineConfig({
   site: "https://bonini.metisnet.dev",
   trailingSlash: "always",
+  devToolbar: { enabled: false },
   integrations: [mdx()],
   build: { inlineStylesheets: "always" },
   vite: {

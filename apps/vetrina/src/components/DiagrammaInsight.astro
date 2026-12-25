@@ -1,118 +1,86 @@
 ---
+import { colonia, conta, vortice } from "../illustrazioni/correnti.mjs";
 import { TESTI } from "./testi.mjs";
+import { TAVOLE } from "./testi-tavole.mjs";
 
 const { diagramma, lingua, titolo = "", compatto = false } = Astro.props;
 const t = TESTI[lingua];
 const testo = (v) => (typeof v === "string" ? v : v?.[lingua] ?? "");
-const etichetta = testo(diagramma.etichetta);
-const altezzaFlusso = compatto ? 132 : 164;
-const altezzaMappa = compatto ? 168 : 204;
+const frase = (v) => testo(v).replaceAll(" · ", ", ");
+const etichetta = frase(diagramma.etichetta);
+// un tratto per unità se il numero vero si può contare, altrimenti uno per punto percentuale
+const contabile = diagramma.tipo === "barre" && diagramma.voci.every((v) => Number.isInteger(v.valore) && v.valore > 0 && v.valore <= 300);
+const inDollari = contabile && diagramma.voci.every((v) => v.valoreTesto.includes("$"));
+const segni = (n, i) => conta(n, i + 1);
 ---
 
-<figure
-  class={`diagramma-cornice ${compatto ? "diagramma-compatto" : ""}`.trim()}
-  data-diagramma={diagramma.tipo}
-  data-visibile="true"
->
-  <figcaption class="diagramma-testa">
-    <span class="diagramma-tipo">{t.insight.tipi[diagramma.tipo] ?? diagramma.tipo}</span>
-    <span class="diagramma-etichetta">{etichetta}</span>
-  </figcaption>
-
+<figure class="diagramma" data-diagramma={diagramma.tipo} data-visibile="true">
   {diagramma.tipo === "flusso" && (
-    <div class="diagramma-flusso">
-      <svg
-        class="diagramma-svg-traccia"
-        viewBox={`0 0 600 ${altezzaFlusso}`}
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          class="filo-base"
-          d={`M 36 ${altezzaFlusso / 2} C 160 ${altezzaFlusso * 0.25}, 240 ${altezzaFlusso * 0.75}, 300 ${altezzaFlusso / 2} C 380 ${altezzaFlusso * 0.25}, 460 ${altezzaFlusso * 0.75}, 564 ${altezzaFlusso / 2}`}
-        />
-        <circle class="impulso-svgs" cx="0" cy="0" r="4" />
-      </svg>
-      <ol class="flusso-passi" aria-label={titolo || etichetta}>
-        {diagramma.passi.map((passo, idx) => (
-          <li class="flusso-passo" style={`--passo-i: ${idx};`}>
-            <span class="passo-numero">{String(idx + 1).padStart(2, "0")}</span>
-            <strong class="passo-titolo">{testo(passo.titolo)}</strong>
-            <span class="passo-meta">{testo(passo.meta)}</span>
-            {!compatto && <span class="passo-nota">{testo(passo.nota)}</span>}
-          </li>
-        ))}
-      </ol>
-    </div>
-  )}
-
-  {diagramma.tipo === "confronto" && (
-    <div class="diagramma-confronto" role="img" aria-label={`${titolo}: ${etichetta}`}>
-      {diagramma.metriche.map((m, idx) => (
-        <div class="confronto-riga" style={`--riga-i: ${idx};`}>
-          <div class="confronto-testa">
-            <span class="confronto-nome">{testo(m.nome)}</span>
-            <span class="confronto-nota">{testo(m.nota)}</span>
-          </div>
-          <div class="confronto-tracce">
-            <div class="confronto-traccia">
-              <span class="traccia-etichetta">{t.insight.prima}</span>
-              <span class="traccia-corsia">
-                <span class="traccia-barra traccia-prima" style={`--pct: ${m.primaPct}%;`}></span>
-              </span>
-              <span class="traccia-valore">{m.primaValore}</span>
-            </div>
-            <div class="confronto-traccia">
-              <span class="traccia-etichetta">{t.insight.dopo}</span>
-              <span class="traccia-corsia">
-                <span class="traccia-barra traccia-dopo" style={`--pct: ${m.dopoPct}%;`}></span>
-              </span>
-              <span class="traccia-valore traccia-valore-dopo">{m.dopoValore}</span>
-            </div>
-          </div>
-        </div>
+    <ol class="flusso" aria-label={titolo || etichetta}>
+      {diagramma.passi.map((p, i) => (
+        <li style={`--i:${i}`}>
+          <svg viewBox="0 0 300 132" aria-hidden="true" set:html={vortice(i, i === diagramma.passi.length - 1)} />
+          <strong>{testo(p.titolo)}</strong>
+          <span>{frase(p.meta)}</span>
+          {!compatto && <em>{testo(p.nota)}</em>}
+        </li>
       ))}
-    </div>
+    </ol>
   )}
 
   {diagramma.tipo === "barre" && (
-    <div class="diagramma-barre" role="img" aria-label={`${titolo}: ${etichetta}`}>
-      {diagramma.voci.map((v, idx) => (
-        <div class="barra-voce" style={`--barra-i: ${idx};`}>
-          <div class="barra-testa">
-            <strong class="barra-nome">{v.nome}</strong>
-            <span class="barra-valore">{v.valoreTesto}</span>
+    <dl class="conta">
+      {diagramma.voci.map((v, i) => {
+        const c = segni(contabile ? v.valore : v.pct, i);
+        return (
+          <div style={`--i:${i}`}>
+            <dt>{v.nome}</dt>
+            <dd>
+              <strong>{v.valoreTesto}</strong>
+              <svg viewBox={`0 0 ${c.larghezza} ${c.righe * 34 + 4}`} aria-hidden="true"><path d={c.d} fill="currentColor" /></svg>
+              {!compatto && <em>{testo(v.sottotitolo)}</em>}
+            </dd>
           </div>
-          <div class="barra-corsia">
-            <span class="barra-riempimento" style={`--pct: ${v.pct}%;`}></span>
-          </div>
-          {!compatto && <p class="barra-sottotitolo">{testo(v.sottotitolo)}</p>}
+        );
+      })}
+    </dl>
+  )}
+
+  {diagramma.tipo === "confronto" && (
+    <dl class="conta">
+      {diagramma.metriche.map((m, i) => (
+        <div style={`--i:${i}`}>
+          <dt>{testo(m.nome)}</dt>
+          {[[t.insight.prima, m.primaValore, m.primaPct], [t.insight.dopo, m.dopoValore, m.dopoPct]].map(([quando, valore, pct], k) => {
+            const c = segni(Math.round(pct), i * 2 + k);
+            return (
+              <dd>
+                <strong>{quando}: {valore}</strong>
+                <svg viewBox={`0 0 ${c.larghezza} ${c.righe * 34 + 4}`} aria-hidden="true"><path d={c.d} fill="currentColor" /></svg>
+              </dd>
+            );
+          })}
+          <dd><em>{testo(m.nota)}</em></dd>
         </div>
       ))}
-    </div>
+    </dl>
   )}
 
   {diagramma.tipo === "mappa" && (
-    <div class="diagramma-mappa" role="img" aria-label={`${titolo}: ${etichetta}`}>
-      <div class="mappa-radice">
-        <span class="mappa-nodo-centro" aria-hidden="true"></span>
-        <span class="mappa-radice-testo">{diagramma.radice}</span>
-      </div>
-      <svg class="mappa-rami-svg" viewBox={`0 0 600 ${altezzaMappa}`} preserveAspectRatio="none" aria-hidden="true">
-        <path class="filo-base" d="M 300 8 C 300 58, 100 44, 100 96" />
-        <path class="filo-base" d="M 300 8 L 300 96" />
-        <path class="filo-base" d="M 300 8 C 300 58, 500 44, 500 96" />
-      </svg>
-      <ul class="mappa-nodi">
-        {diagramma.nodi.map((n, idx) => (
-          <li class="mappa-nodo" style={`--nodo-i: ${idx};`}>
-            <span class="mappa-punto" aria-hidden="true"></span>
-            <strong class="mappa-nome">{n.nome}</strong>
-            <span class="mappa-meta">{n.meta}</span>
-            {!compatto && <span class="mappa-nota">{testo(n.nota)}</span>}
+    <div class="colonia">
+      <p>{diagramma.radice}</p>
+      <svg viewBox="0 0 900 190" aria-hidden="true" set:html={colonia(diagramma.nodi.length)} />
+      <ul style={`--n:${diagramma.nodi.length}`}>
+        {diagramma.nodi.map((n) => (
+          <li>
+            <strong>{n.nome}</strong>
+            <span>{frase(n.meta)}</span>
+            {!compatto && <em>{testo(n.nota)}</em>}
           </li>
         ))}
       </ul>
     </div>
   )}
+
+  <figcaption>{etichetta}. {inDollari && TAVOLE[lingua].unTratto}</figcaption>
 </figure>

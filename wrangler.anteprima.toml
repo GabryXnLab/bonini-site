@@ -1,6 +1,6 @@
 # Worker `vetrina-anteprima`: il sito di apps/vetrina più /storia/ e /storyboard/ (cancelli S1-S4), non indicizzato.
 # La cartella si genera con scripts/assembla-storia.sh (dist-anteprima/, ignorata da git): rilanciarlo prima del deploy.
-# Si aggiorna solo con la conferma del proprietario (Ergon, handoff/vetrina, Q3); nessun deploy automatico.
+# Si aggiorna solo con la conferma del proprietario (Ergon, handoff/vetrina, Q3); nessun deploy automatico (anteprima.yml parte solo a mano).
 name = "vetrina-anteprima"
 compatibility_date = "2026-08-01"
 workers_dev = false

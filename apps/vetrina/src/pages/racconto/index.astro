@@ -29,15 +29,15 @@ const t = TESTI.en;
     <link rel="icon" href="data:," />
     <style is:global define:vars={{ altezza: `${ALTEZZA_VH}vh` }}>
       html { background: #020813; color: #ecf8fc; }
-      body { margin: 0; font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif; }
+      body { margin: 0; font-family: var(--font-sans); }
       skene-scena { display: block; position: relative; height: var(--altezza); }
       .skene-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
       progress[data-skene-progresso] { position: fixed; top: 0; left: 0; width: 100%; height: 2px; border: 0; }
       .shell { position: fixed; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: baseline;
         padding: 1.1rem 1.5rem; z-index: 1; }
-      .nome { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400; font-size: clamp(1.35rem, 1.8vw, 1.75rem);
-        letter-spacing: 0.01em; margin: 0; }
-      .comandi { display: flex; gap: 1.4rem; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em; }
+      .nome { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: clamp(1.35rem, 1.8vw, 1.75rem);
+        margin: 0; }
+      .comandi { display: flex; gap: 1.4rem; font-size: var(--testo-comando); }
       a { color: #b8d8e6; text-decoration: none; }
       a:hover, a:focus-visible { color: #ecf8fc; }
     </style>
@@ -59,7 +59,7 @@ const t = TESTI.en;
         <PannelloArea
           lingua="en"
           area="prodotti"
-          occhietto={`${t.occhietti.prodotti} · ${String(prodotti.length).padStart(2, "0")}`}
+          occhietto={t.occhietti.prodotti}
           titolo={t.titoli.prodotti}
         >
           <Prodotti lingua="en" prodotti={prodotti} />
@@ -67,7 +67,7 @@ const t = TESTI.en;
         <PannelloArea
           lingua="en"
           area="insight"
-          occhietto={`${t.occhietti.insight} · ${String(insight.length).padStart(2, "0")}`}
+          occhietto={t.occhietti.insight}
           titolo={t.titoli.insight}
         >
           <InsightIndice lingua="en" insight={insight} compatto={true} />
@@ -75,7 +75,7 @@ const t = TESTI.en;
         <PannelloArea
           lingua="en"
           area="infrastruttura"
-          occhietto={`${t.occhietti.infrastruttura} · ${String(macchine.length).padStart(2, "0")}`}
+          occhietto={t.occhietti.infrastruttura}
           titolo={t.titoli.infrastruttura}
         >
           <Infrastruttura lingua="en" macchine={macchine} />

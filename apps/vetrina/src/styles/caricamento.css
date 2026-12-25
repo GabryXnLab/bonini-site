@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Caricamento: il sifonoforo che si accende (components/Caricamento.astro, components/caricamento.mjs).
+   Il filo principale è occupato a costruire le scene: qui si muovono solo transform e opacity, sul compositore, e ogni
+   passaggio è una transizione già partita che non aspetta altro JS. La profondità è vera (perspective): alla fine la colonia ci
+   viene incontro, si passa dall'occhio della spirale e dietro c'è la scena. Nome e comandi stanno sopra e non si muovono.
+   ========================================================================== */
+
+progress[data-skene-progresso] { display: none; }
+
+.caricamento-ui {
+  --occhio-x: 60%;
+  --occhio-y: 33%;
+  --volo: 2.3s;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  display: none;
+  pointer-events: none;
+  contain: strict;
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* se il JS della pagina non arriva nessuno la toglie: se ne va da sola */
+  .caricamento-ui { display: block; animation: mare-scade 1.2s 25s forwards; }
+  skene-scena[data-velo] .caricamento-ui { animation: none; }
+}
+skene-scena[data-livello="statico"] .caricamento-ui,
+skene-scena[data-banco] .caricamento-ui,
+.caricamento-ui[hidden] { display: none; }
+
+.caricamento-ui > div { position: absolute; inset: 0; }
+
+/* il buio pieno, e sotto di lui lo stesso buio con un varco che si allarga: insieme sono un'iride senza maschere */
+.mare-buio, .mare-varco { will-change: opacity, transform; }
+.mare-buio { background: radial-gradient(130% 120% at var(--occhio-x) var(--occhio-y), var(--buio-alto) 0%, var(--buio-medio) 48%, var(--buio) 100%); }
+.mare-varco {
+  transform-origin: var(--occhio-x) var(--occhio-y);
+  background: radial-gradient(circle at var(--occhio-x) var(--occhio-y), transparent 0, transparent 3vmax, var(--buio-medio) 15vmax, var(--buio) 60vmax);
+}
+/* la superficie, lontana oltre l'occhio: cresce con la quota */
+.mare-luce {
+  opacity: calc(0.16 + 0.6 * var(--skene-quota, 0));
+  transform-origin: var(--occhio-x) var(--occhio-y);
+  background: radial-gradient(circle at var(--occhio-x) var(--occhio-y), var(--mare-luce-centro) 0, var(--mare-luce-mezzo) 5vmax, var(--mare-luce-orlo) 14vmax, transparent 38vmax);
+  transition: opacity 1.8s ease-out;
+  will-change: opacity, transform;
+}
+/* sotto i testi l'acqua resta più fonda: contrasto */
+.mare-ombra { background: linear-gradient(to top, var(--mare-ombra) 0%, var(--mare-ombra-mezza) 32%, transparent 62%); }
+
+.sifonoforo {
+  font-size: min(1.42vh, 1.05vw);
+  perspective: 60em;
+  perspective-origin: var(--occhio-x) var(--occhio-y);
+  opacity: 0;
+  /* sotto gli 0,8 s non si fa in tempo a vederla: niente lampo */
+  animation: sifonoforo-affiora 1.4s 0.45s ease-out forwards;
+}
+.sifonoforo-volo, .sifonoforo-sguardo, .sifonoforo-giro { position: absolute; left: var(--occhio-x); top: var(--occhio-y); width: 0; height: 0; transform-style: preserve-3d; }
+.sifonoforo-sguardo, .sifonoforo-giro { left: 0; top: 0; }
+.sifonoforo-volo { transform: translateZ(calc(var(--skene-quota, 0) * 9em)); transition: transform 2.4s cubic-bezier(0.3, 0.1, 0.3, 1); will-change: transform; }
+.sifonoforo-sguardo { transform-origin: 0 0 -40em; transform: rotateX(var(--sguardo-x, 0deg)) rotateY(var(--sguardo-y, 0deg)); transition: transform 1.5s var(--curva-acqua); will-change: transform; }
+.sifonoforo-giro { animation: sifonoforo-gira 150s linear infinite; }
+
+.anello { position: absolute; left: 0; top: 0; transform: translate3d(var(--x), var(--y), var(--z)) rotate(var(--r)) rotateY(var(--t)); }
+.anello { color: color-mix(in oklab, color-mix(in oklab, var(--plancton), var(--bio-ciano-nucleo) var(--c)), var(--bio-viola-chiaro) var(--v)); }
+.anello path:is(.tubo, .linfa) { fill: none; stroke: currentColor; }
+.anello .tubo { stroke-width: 7; stroke-opacity: 0.2; }
+.anello .linfa { stroke: var(--luce-cresta); stroke-width: 1.6; stroke-opacity: 0.9; }
+.anello svg {
+  position: absolute;
+  left: calc(var(--s) * var(--l));
+  top: calc(var(--s) * var(--a));
+  width: calc(var(--s) * var(--w));
+  height: calc(var(--s) * var(--h));
+  transform-origin: calc(var(--s) * var(--l) * -1) calc(var(--s) * var(--a) * -1);
+  opacity: 0.09;
+  transition: opacity 1.1s ease-out;
+  /* un battito che corre lungo la colonia */
+  animation: anello-batte 3.4s calc(var(--i) * -0.23s) ease-in-out infinite;
+  /* niente will-change: i lontani si disegnerebbero a scala piena, il triplo dei pixel che si vedono */
+}
+/* il prossimo si scalda piano: anche con il filo principale fermo la luce avanza */
+.anello[data-scalda] svg { opacity: 0.42; transition: opacity 4s calc(var(--dopo, 0) * 1ms) ease-in-out; }
+.anello[data-acceso] svg { opacity: 1; transition: opacity 0.9s calc(var(--dopo, 0) * 1ms) cubic-bezier(0.2, 0.9, 0.3, 1); }
+
+.fiocco { position: absolute; width: var(--g); height: var(--g); margin: calc(var(--g) / -2); border-radius: 50%; opacity: 0.5; transform: translate3d(var(--x), var(--y), var(--z));
+  background: radial-gradient(circle, var(--luce-cresta) 0%, transparent 70%); }
+
+/* il puntatore accende il plancton */
+.scintille i { position: absolute; left: -16px; top: -16px; width: 32px; height: 32px; border-radius: 50%; opacity: 0; will-change: transform, opacity;
+  background: radial-gradient(circle, var(--luce-scena) 0 8%, var(--plancton-alone) 17%, transparent 66%); }
+
+.caricamento-testo, .caricamento-lento {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(1.4rem + env(safe-area-inset-bottom, 0px));
+  margin: 0;
+  padding: 0 1rem;
+  text-align: center;
+  text-wrap: balance;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  color: var(--testo-secondario);
+  transition: opacity 0.4s;
+}
+.caricamento-lento { display: none; }
+.caricamento-lento a { display: inline-flex; align-items: center; min-height: var(--target-min); pointer-events: auto; color: var(--testo-primario); }
+skene-scena[data-velo="lento"] .caricamento-lento { display: block; }
+skene-scena[data-velo="lento"] .caricamento-testo { visibility: hidden; }
+
+/* finché è chiusa: pagina ferma; la sagola compare solo a chi la chiede (Vista rapida, tastiera) */
+skene-scena[data-velo] .barra-superiore::before { opacity: 0; }
+skene-scena[data-velo] .soglia-ingresso .invito-discesa { opacity: 0; animation: none; }
+nav.vista-rapida { transition: opacity 0.9s ease; }
+skene-scena[data-velo="apre"] nav.vista-rapida:not(:focus-within) { transition-delay: 1.3s; }
+skene-scena:is([data-velo="chiuso"], [data-velo="lento"]) nav.vista-rapida:not(:focus-within) { opacity: 0; pointer-events: none; }
+
+/* il passaggio: l'ultima luce, poi dentro l'occhio */
+skene-scena[data-velo="apre"] .caricamento-ui {
+  .sifonoforo-volo { animation: sifonoforo-attraversa var(--volo) 0.35s cubic-bezier(0.55, 0, 0.55, 1) forwards; }
+  .mare-buio { animation: mare-svanisce calc(var(--volo) * 0.4) calc(0.35s + var(--volo) * 0.22) ease-in-out forwards; }
+  .mare-varco { animation: varco-si-apre calc(var(--volo) * 0.72) calc(0.35s + var(--volo) * 0.28) cubic-bezier(0.6, 0, 0.5, 1) forwards; }
+  .mare-luce { animation: luce-investe calc(var(--volo) * 0.8) 0.35s ease-in forwards; }
+  .mare-ombra { animation: mare-svanisce calc(var(--volo) * 0.5) calc(var(--volo) * 0.6) ease-in forwards; }
+  .caricamento-testo, .caricamento-lento { opacity: 0; }
+}
+/* chi torna nella stessa visita passa in fretta */
+.caricamento-ui[data-ritorno] { --volo: 1.3s; }
+/* pronta prima che la colonia affiori: solo l'acqua che si schiarisce */
+skene-scena[data-velo="apre"] .caricamento-ui[data-breve] {
+  .sifonoforo { display: none; }
+  .mare-buio, .mare-varco, .mare-luce, .mare-ombra { animation: mare-svanisce 0.6s ease-out forwards; }
+}
+
+@keyframes mare-scade { to { opacity: 0; visibility: hidden; } }
+@keyframes mare-svanisce { to { opacity: 0; } }
+@keyframes varco-si-apre { 70% { opacity: 1; } to { opacity: 0; transform: scale(9); } }
+@keyframes luce-investe { 45% { opacity: 0.9; transform: scale(1.6); } 85%, to { opacity: 0; transform: scale(3.6); } }
+@keyframes sifonoforo-affiora { to { opacity: 1; } }
+@keyframes sifonoforo-gira { to { transform: rotate(-360deg); } }
+@keyframes sifonoforo-attraversa { to { transform: translateZ(196em) rotate(-70deg); } }
+@keyframes anello-batte { 0%, 100% { transform: scale(1); } 40% { transform: scale(0.94, 1.05); } 62% { transform: scale(1.05, 0.95); } }
+
+@media (max-width: 760px) {
+  .caricamento-ui { --occhio-x: 50%; --occhio-y: 30%; }
+  .sifonoforo { font-size: min(1.1vh, 1.9vw); }
+}

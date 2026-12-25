@@ -434,7 +434,7 @@
         "titolo": "Moduli 3D per la tua attività",
         "descr": "Un prodotto da ruotare e portare in casa, un tour dei tuoi spazi, un racconto a scroll: tre moduli 3D leggeri per attività della Val di Sieve, con demo da provare.",
         "intro": "Tre pezzi che si aggiungono a un sito: li provi qui sotto con oggetti e luoghi di prova, poi li preparo con il tuo prodotto, i tuoi spazi, le tue foto. Ognuno si carica solo quando serve e, senza 3D, la pagina resta leggibile.",
-        "moduliTitolo": "Le tre demo",
+        "moduliTitolo": "Le demo",
         "apri": "Apri la demo",
         "mostra": "Mostra qui sotto",
         "nascondi": "Nascondi",
@@ -470,6 +470,16 @@
             "nota": "È pensato come immagine del posto, non come promessa di più vendite: non lo vendo con numeri che non posso garantire.",
             "demo": "Forno di Borgo Lievito (attività inventata)",
             "alt": "Demo del racconto a scroll: un forno in quattro tappe"
+          },
+          {
+            "id": "chissadove",
+            "nome": "Racconto a scroll, su misura",
+            "tag": "Lo stesso modulo con una scena disegnata per un posto solo",
+            "descr": "Una vigna all'alba, il grappolo da vicino, la bottaia, un calice che si riempie mentre scorri: quattro scene disegnate per una cantina, senza una foto. Sul telefono hanno la loro inquadratura.",
+            "perChi": "Cantine, agriturismi, chi ha un posto da raccontare.",
+            "nota": "È lo stesso modulo del forno con molto più lavoro di disegno: il preventivo dipende da quante scene servono.",
+            "demo": "Cantina Chissadove (attività inventata)",
+            "alt": "Demo del racconto a scroll su misura: una cantina in quattro scene"
           }
         ],
         "comeTitolo": "Come si parte",
@@ -861,7 +871,7 @@
         "titolo": "3D modules for your business",
         "descr": "A product to rotate and place at home, a tour of your spaces, a scroll story: three light 3D modules for businesses in Val di Sieve, with demos to try.",
         "intro": "Three pieces you can add to a website: try them below with sample objects and places, then I prepare them with your product, your spaces, your photos. Each loads only when needed and, without 3D, the page stays readable.",
-        "moduliTitolo": "The three demos",
+        "moduliTitolo": "The demos",
         "apri": "Open the demo",
         "mostra": "Show it below",
         "nascondi": "Hide",
@@ -897,6 +907,16 @@
             "nota": "It is meant as an image of the place, not as a promise of more sales: I do not sell it with numbers I cannot guarantee.",
             "demo": "Forno di Borgo Lievito (an invented business)",
             "alt": "Scroll story demo: a bakery in four steps"
+          },
+          {
+            "id": "chissadove",
+            "nome": "Scroll story, made to measure",
+            "tag": "The same module with a scene drawn for one place",
+            "descr": "A vineyard at dawn, the grapes up close, the barrel cellar, a glass that fills as you scroll: four scenes drawn for a winery, without a single photo. On a phone they have their own framing.",
+            "perChi": "Wineries, farm stays, anyone with a place to tell.",
+            "nota": "It is the same module as the bakery with much more drawing work: the quote depends on how many scenes you need.",
+            "demo": "Cantina Chissadove (an invented business)",
+            "alt": "Made-to-measure scroll story demo: a winery in four scenes"
           }
         ],
         "comeTitolo": "How to start",

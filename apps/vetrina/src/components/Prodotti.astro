@@ -1,45 +1,35 @@
 ---
-import { TESTI, formattaMisura } from "./testi.mjs";
+import { SPECIE } from "../illustrazioni/specie.mjs";
+import { formattaMisura } from "./testi.mjs";
+import { FRASI_MISURE, TAVOLE, dataLunga } from "./testi-tavole.mjs";
 
 const { lingua, prodotti, tagTitolo = "h3" } = Astro.props;
-const TagTitolo = tagTitolo;
-const t = TESTI[lingua];
-const totale = String(prodotti.length).padStart(2, "0");
+const Titolo = tagTitolo;
+const t = TAVOLE[lingua];
 ---
 
-<div class="prodotti-lista">
-  {prodotti.map((p, indice) => {
-    const num = String(indice + 1).padStart(2, "0");
+<div class="tavole">
+  {prodotti.map((p) => {
+    const s = SPECIE[p.id];
     return (
-      <article class="prodotto-scheda" data-prodotto-id={p.id}>
-        <div class="prodotto-meta">
-          <span class="prodotto-indice">{num} / {totale}</span>
-          <a class="prodotto-repo" href={`https://github.com/${p.repo}`}>
-            <span>{p.repo}</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-        <TagTitolo class="prodotto-titolo">
-          <a href={`https://github.com/${p.repo}`}>{p.nome}</a>
-        </TagTitolo>
-        <p class="prodotto-testo">{p.testo[lingua]}</p>
-        {p.misure?.length > 0 && (
-          <div class="prodotto-misure">
-            {p.misure.map((m) => (
-              <div class="misura-blocco">
-                <p class="misura-valore">{formattaMisura(m.valore, m.unita)}</p>
-                <p class="misura-descrizione">{m.descrizione[lingua]}</p>
-                <div class="misura-pie">
-                  <span>{t.misuratoIl}: {m.misurato_il}</span>
-                  <a class="misura-fonte" href={m.fonte}>
-                    <span>{t.fonte}</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
+      <article class="tavola" data-prodotto-id={p.id}>
+        {s && (
+          <figure class="tavola-figura">
+            <img class="disegno" data-tavola src={`/tavole/${p.id}.svg`} width={s.misura[0]} height={s.misura[1]} alt={s.nome[lingua]} loading="lazy" decoding="async" />
+            <figcaption>{s.nome[lingua]}</figcaption>
+          </figure>
         )}
+        <Titolo class="tavola-nome">{p.nome}</Titolo>
+        <div class="tavola-testo">
+          <p>{p.testo[lingua]}</p>
+          <p>{t.codice} <a href={`https://github.com/${p.repo}`}>{p.repo}</a></p>
+        </div>
+        {p.misure?.map((m) => (
+          <div class="tavola-misura">
+            <p class="tavola-frase">{FRASI_MISURE[m.id]?.[lingua] ?? formattaMisura(m.valore, m.unita)}</p>
+            <p class="tavola-nota">{m.descrizione[lingua]} {t.misurato} <time datetime={m.misurato_il}>{dataLunga(m.misurato_il, lingua)}</time>, <a href={m.fonte}>{t.fonte}</a>.</p>
+          </div>
+        ))}
       </article>
     );
   })}

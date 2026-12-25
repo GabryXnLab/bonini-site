@@ -4,6 +4,26 @@
    Token espliciti e riusabili per shell, pannelli e pagine statiche.
    ========================================================================== */
 
+/* Tipografia (OFL, storia/CREDITI.md; serviti da noi, 110 KB in tutto).
+   Averia Serif Libre Light: contorni consumati come incisi e lavati dall'acqua. Corsivo = ciò che sta in acqua (nome, sagola,
+   etichette di scena), come l'idrografia sulle carte nautiche; tondo = titoli di pannelli e pagine.
+   Alegreya Sans 400/500: testo e comandi. Occhio piccolo: corpo da 17 px, mai sotto 15. Pesi disponibili: 300 e 400/500. */
+@font-face { font-family: "Averia Serif Libre"; font-style: italic; font-weight: 300 400; font-display: swap;
+  src: url("/font/averia-serif-libre-latin-300-italic.woff2") format("woff2"); }
+@font-face { font-family: "Averia Serif Libre"; font-style: normal; font-weight: 300 500; font-display: swap;
+  src: url("/font/averia-serif-libre-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/font/alegreya-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-style: normal; font-weight: 500 700; font-display: swap;
+  src: url("/font/alegreya-sans-latin-500-normal.woff2") format("woff2"); }
+/* Ripieghi con le metriche dei due caratteri: lo scambio non sposta le righe */
+@font-face { font-family: "Averia ripiego"; font-style: italic; src: local("Times New Roman Italic"), local("Liberation Serif Italic");
+  size-adjust: 103.1%; ascent-override: 88.4%; descent-override: 23%; line-gap-override: 8.7%; }
+@font-face { font-family: "Averia ripiego"; font-style: normal; src: local("Times New Roman"), local("Liberation Serif");
+  size-adjust: 113.5%; ascent-override: 78.5%; descent-override: 20%; line-gap-override: 7.9%; }
+@font-face { font-family: "Alegreya ripiego"; src: local("Arial"), local("Liberation Sans");
+  size-adjust: 88.1%; ascent-override: 102.2%; descent-override: 34.1%; line-gap-override: 0%; }
+
 :root {
   /* 1.1 Gradiente di profondità (acqua, nebbia, abisso) */
   --acqua-soglia-alto: #155e75;
@@ -34,6 +54,25 @@
   --fondale-caldo-alone: #ffd599;
   --sedimento-cresta: #4a3b28;
   --sedimento-ombra: #2a241c;
+
+  /* Plancton: la luce che si accende al passaggio. Filo: la sagola e i filamenti che legano un nome al suo soggetto */
+  --plancton: #c9fbf0;
+  --plancton-alone: rgba(126, 232, 214, 0.55);
+  --filo: rgba(217, 246, 244, 0.5);
+  --filo-tenue: rgba(217, 246, 244, 0.22);
+  --luce-scena: #f3fdfc;
+  --testo-tenue-scena: #d3e9f0;
+  --organismo: #cfeef0;
+  --organismo-caldo: #f8dfb6;
+  --buio-alto: #06202f;
+  --buio-medio: #03101b;
+  --buio: #01060c;
+  --mare-luce-centro: rgba(190, 244, 240, 0.85); /* caricamento: la superficie vista dal fondo */
+  --mare-luce-mezzo: rgba(126, 220, 226, 0.42);
+  --mare-luce-orlo: rgba(63, 169, 184, 0.15);
+  --mare-ombra: rgba(1, 6, 12, 0.86);
+  --mare-ombra-mezza: rgba(1, 6, 12, 0.72);
+  --segno-onda: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='6'%3E%3Cpath d='M0 3c5-2.6 10-2.6 20 0s15 2.6 20 0' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E"); /* maschera: sottolineatura d'acqua, 40x6 px, da ripetere in x */
 
   /* 1.3 Interfaccia HTML: testo, superfici e bordi hairline */
   --testo-primario: #ecf8fc;
@@ -69,24 +108,31 @@
   --focus-anello: #7ee8fa;
   --focus-alone: rgba(126, 232, 250, 0.28);
 
-  /* 2. Tipografia (stack locali senza host esterni; DESIGN.md §2) */
-  --font-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* 2. Tipografia */
+  --font-serif: "Averia Serif Libre", "Averia ripiego", Georgia, serif;
+  --font-sans: "Alegreya Sans", "Alegreya ripiego", "Segoe UI", sans-serif;
+  --font-mono: var(--font-sans); /* nome storico: niente monospaziato; per le cifre in colonna font-variant-numeric: tabular-nums */
 
+  --testo-apertura: clamp(3.5rem, 11.4vw, 11.5rem); /* il nome all'ingresso */
+  --testo-scena-grande: clamp(1.9rem, 3.4vw, 3.1rem); /* un soggetto solo in primo piano */
+  --testo-scena: clamp(1.2rem, 1.6vw, 1.5rem); /* più etichette insieme */
   --testo-nome: clamp(1.4rem, 2.2vw, 1.85rem);
-  --testo-titolo-sezione: clamp(1.75rem, 3.2vw, 2.5rem);
-  --testo-titolo-pannello: clamp(1.55rem, 2.2vw, 1.85rem);
-  --testo-titolo-voce: clamp(1.2rem, 1.6vw, 1.45rem);
-  --testo-corpo: 0.9375rem;
-  --testo-etichetta: 0.875rem;
-  --testo-comando: 0.8125rem;
-  --testo-meta: 0.75rem;
+  --testo-titolo-sezione: clamp(2rem, 3.8vw, 3.1rem);
+  --testo-titolo-pannello: clamp(1.8rem, 2.8vw, 2.4rem);
+  --testo-titolo-voce: clamp(1.3rem, 1.8vw, 1.6rem);
+  --testo-introduzione: clamp(1.15rem, 1.5vw, 1.35rem);
+  --testo-corpo: 1.0625rem;
+  --testo-etichetta: 1rem;
+  --testo-comando: 1.0625rem;
+  --testo-meta: 0.9375rem;
 
-  --tracking-nome: 0.01em;
-  --tracking-comando: 0.02em;
-  --tracking-etichetta: 0.015em;
-  --tracking-meta: 0.08em;
+  --tracking-nome: -0.012em;
+  --tracking-comando: 0;
+  --tracking-etichetta: 0;
+  --tracking-meta: 0;
+
+  --interlinea-corpo: 1.5;
+  --interlinea-titolo: 1.06;
 
   /* 3. Ritmo, raggi e dimensioni minime accessibili */
   --spazio-1: 0.25rem;
@@ -97,6 +143,8 @@
   --spazio-6: 2rem;
   --spazio-7: 3rem;
   --spazio-8: 4.5rem;
+  --spazio-9: 7rem;
+  --margine-pagina: clamp(1.25rem, 4vw, 4rem);
 
   --raggio-pillola: 999px;
   --raggio-card: 16px;

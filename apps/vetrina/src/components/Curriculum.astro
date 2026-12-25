@@ -3,101 +3,54 @@ import { percorsoArea } from "../dati.mjs";
 import { TESTI } from "./testi.mjs";
 
 const { lingua, cv, mostraAzioni = true, linkContatti = "#contatti", tagGruppo = "h3", tagVoce = "h4" } = Astro.props;
-const TagGruppo = tagGruppo;
-const TagVoce = tagVoce;
-const t = TESTI[lingua];
-const tc = t.cvSezioni;
+const Gruppo = tagGruppo;
+const Voce = tagVoce;
+const tc = TESTI[lingua].cvSezioni;
 const hrefContatti = linkContatti ?? percorsoArea(lingua, "contatti");
 ---
 
-<div class="cv-foglio">
-  <div class="cv-testa-editoriale">
-    <div class="cv-identita-blocco">
-      <p class="cv-nome-foglio">{cv.nome}</p>
-      <p class="cv-zona-foglio">{cv.zona}</p>
-    </div>
-    {mostraAzioni && (
-      <div class="cv-azioni no-stampa">
-        <button type="button" class="pillola-comando pillola-stampa" data-stampa-cv hidden>
-          <span aria-hidden="true">⎙</span>
-          <span>{tc.stampa}</span>
-        </button>
-        <a class="pillola-comando" href={`/cv/gabriele-bonini-cv.${lingua}.pdf`} download>
-          <span aria-hidden="true">↓</span>
-          <span>{tc.scaricaPdf}</span>
-        </a>
-        <a class="faro-contatto" href={hrefContatti}>
-          <span class="faro-punto" aria-hidden="true"></span>
-          <span>{tc.scrivi}</span>
-        </a>
-      </div>
-    )}
-  </div>
+<div class="cv">
+  <p class="cv-recapiti">
+    <span class="cv-nome">{cv.nome}</span>
+    <span>{cv.zona}</span>
+    <a href={`mailto:${cv.email}`}>{cv.email}</a>
+    <a href={cv.github}>{cv.github.replace("https://", "")}</a>
+  </p>
+  <p class="cv-apertura">{cv.sintesi}</p>
 
-  <p class="cv-sintesi">{cv.sintesi}</p>
+  {mostraAzioni && (
+    <p class="cv-azioni">
+      <button type="button" class="comando" data-stampa-cv hidden>{tc.stampa}</button>
+      <a class="comando" href={`/cv/gabriele-bonini-cv.${lingua}.pdf`} download>{tc.scaricaPdf}</a>
+      <a class="comando" href={hrefContatti}>{tc.scrivi}</a>
+    </p>
+  )}
 
-  <div class="cv-blocco">
-    <TagGruppo class="cv-titolo-gruppo">{tc.competenze}</TagGruppo>
-    <dl class="cv-competenze">
-      {cv.competenze.map((c) => (
-        <div class="cv-competenza-riga">
-          <dt>{c.area}</dt>
-          <dd>{c.testo}</dd>
-        </div>
-      ))}
+  <section class="cv-parte">
+    <Gruppo class="cv-gruppo">{tc.competenze}</Gruppo>
+    <dl class="cv-saperi">
+      {cv.competenze.map((c) => <div><dt>{c.area}</dt><dd>{c.testo}</dd></div>)}
     </dl>
-  </div>
+  </section>
 
-  <div class="cv-colonne-percorso">
-    <div class="cv-blocco">
-      <TagGruppo class="cv-titolo-gruppo">{tc.esperienze}</TagGruppo>
-      <div class="cv-cronologia">
-        {cv.esperienze.map((e) => (
-          <article class="cv-voce">
-            <TagVoce class="cv-voce-titolo">{e.titolo}</TagVoce>
-            {e.dettaglio && <p class="cv-dettaglio">{e.dettaglio}</p>}
-            {e.punti && <ul>{e.punti.map((x) => <li>{x}</li>)}</ul>}
-            {e.note && <p class="cv-nota">{e.note}</p>}
+  {[[tc.esperienze, cv.esperienze], [tc.istruzione, cv.istruzione]].map(([titolo, voci]) => (
+    <section class="cv-parte">
+      <Gruppo class="cv-gruppo">{titolo}</Gruppo>
+      <div>
+        {voci.map((e) => (
+          <article class="cv-tappa">
+            <Voce class="cv-tappa-titolo">{e.titolo}</Voce>
+            {e.dettaglio && <p class="cv-quando">{e.dettaglio}</p>}
+            {e.punti?.map((x) => <p>{x}</p>)}
+            {e.note && <p>{e.note}</p>}
           </article>
         ))}
       </div>
-    </div>
+    </section>
+  ))}
 
-    <div class="cv-blocco">
-      <TagGruppo class="cv-titolo-gruppo">{tc.istruzione}</TagGruppo>
-      <div class="cv-cronologia">
-        {cv.istruzione.map((e) => (
-          <article class="cv-voce">
-            <TagVoce class="cv-voce-titolo">{e.titolo}</TagVoce>
-            {e.dettaglio && <p class="cv-dettaglio">{e.dettaglio}</p>}
-            {e.punti && <ul>{e.punti.map((x) => <li>{x}</li>)}</ul>}
-            {e.note && <p class="cv-nota">{e.note}</p>}
-          </article>
-        ))}
-      </div>
-    </div>
-  </div>
-
-  <div class="cv-blocco">
-    <TagGruppo class="cv-titolo-gruppo">{tc.lingue}</TagGruppo>
-    <p class="cv-lingue">{cv.lingue}</p>
-  </div>
-
-  <div class="cv-contatti">
-    <div class="cv-contatti-link">
-      <a class="faro-contatto" href={`mailto:${cv.email}`}>
-        <span class="faro-punto" aria-hidden="true"></span>
-        <span>{cv.email}</span>
-      </a>
-      <a class="faro-contatto" href={cv.github}>
-        <span>{cv.github.replace("https://", "")}</span>
-        <span aria-hidden="true">↗</span>
-      </a>
-      <a class="pillola-comando no-stampa" href="#top">
-        <span>{t.risali}</span>
-        <span aria-hidden="true">↑</span>
-      </a>
-    </div>
-    <p class="cv-zona">{cv.zona}</p>
-  </div>
+  <section class="cv-parte">
+    <Gruppo class="cv-gruppo">{tc.lingue}</Gruppo>
+    <p>{cv.lingue}</p>
+  </section>
 </div>

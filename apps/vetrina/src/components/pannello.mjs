@@ -1,6 +1,8 @@
 // Controllore dei pannelli per tutte le cinque aree: zero dipendenze, niente three.
 // Gestisce skene-apri / skene-chiudi, Esc, chiusura, focus trap, stato statico e caricamento lazy dei moduli d'area.
 
+import { creaOnda } from "./onda.mjs";
+
 export const AREE = ["prodotti", "insight", "infrastruttura", "cv", "contatti"];
 
 const PRODOTTI_IDS = new Set([
@@ -62,12 +64,41 @@ export function collegaPannello(radice = document, opzioni = {}) {
 
   const velo = scena.querySelector("[data-velo-pannello]");
   const inizializzati = new Set();
+  const onde = new Map();
   let areaCorrente = null;
   let chiudendo = false;
   let attivo = false;
   let precedente = null;
 
   const win = radice.defaultView ?? (typeof window !== "undefined" ? window : null);
+
+  // «Indietro» chiude il pannello: aprirlo aggiunge una voce alla cronologia (#area), chiuderlo in altro modo la toglie.
+  const storia = win?.history?.pushState ? win.history : null;
+  let tornando = false; // history.back() è asincrono: finché non arriva popstate non si scrive nulla
+  const nostra = () => Boolean(storia?.state?.pannello);
+  const segna = (area) => {
+    if (!storia || tornando) return;
+    if (nostra()) { if (storia.state.pannello !== area) storia.replaceState({ pannello: area }, "", `#${area}`); return; }
+    if (win.location.hash === `#${area}`) return; // arrivato da un link con l'ancora: «indietro» riporta da dove veniva
+    storia.scrollRestoration = "manual"; // tornando qui la scena resta alla quota raggiunta
+    storia.pushState({ pannello: area }, "", `#${area}`);
+    storia.scrollRestoration = "auto";
+  };
+  const togli = (resta) => {
+    if (!storia || tornando) return;
+    if (nostra() && !resta) { tornando = true; storia.back(); }
+    else if (nostra() || AREE.includes(win.location.hash.slice(1))) storia.replaceState(null, "", win.location.pathname + win.location.search);
+  };
+  const suStoria = (ev) => {
+    const area = ev.state?.pannello ?? win.location.hash.slice(1);
+    if (!ev.state?.pannello) storia.scrollRestoration = "auto";
+    if (tornando) {
+      tornando = false;
+      if (areaCorrente) segna(areaCorrente); // riaperto mentre si tornava
+      else togli(true); // la voce di partenza può avere l'ancora di un'altra area
+    } else if (AREE.includes(area)) apri(area, null, "", false);
+    else if (areaCorrente) chiudi({ cronologia: null });
+  };
 
   const abilitaModalitaPannello = () => {
     if (attivo || scena.getAttribute("data-livello") === "statico") return;
@@ -85,7 +116,7 @@ export function collegaPannello(radice = document, opzioni = {}) {
   };
 
   const disabilitaModalitaPannello = () => {
-    if (areaCorrente) chiudi({ daEventoSkene: true, ripristinaFocus: false });
+    if (areaCorrente) chiudi({ daEventoSkene: true, ripristinaFocus: false, cronologia: "resta" });
     attivo = false;
     scena.removeAttribute("data-pannello-pronto");
     scena.removeAttribute("data-pannello-aperto");
@@ -114,7 +145,7 @@ export function collegaPannello(radice = document, opzioni = {}) {
       }
     }
     if (trovato) {
-      trovato.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
+      trovato.scrollIntoView?.({ block: "start", behavior: "instant" });
     } else {
       const corpo = pannello.querySelector(".pannello-corpo");
       if (corpo) corpo.scrollTop = 0;
@@ -125,7 +156,9 @@ export function collegaPannello(radice = document, opzioni = {}) {
     opzioni.onApri?.(area, pannello);
     if (inizializzati.has(area)) return;
     inizializzati.add(area);
-    if (area === "insight") {
+    if (area === "prodotti") {
+      import("./tavole-vive.mjs").then((m) => m.avviaTavole?.(pannello)).catch(() => {});
+    } else if (area === "insight") {
       import("./diagrammi.mjs").then((m) => m.avviaDiagrammi?.(pannello)).catch(() => {});
     } else if (area === "infrastruttura") {
       import("./vivo.mjs")
@@ -145,7 +178,7 @@ export function collegaPannello(radice = document, opzioni = {}) {
     }
   };
 
-  const apri = (idOArea = "prodotti", origine = null, apreUrl = "") => {
+  const apri = (idOArea = "prodotti", origine = null, apreUrl = "", cronologia = true) => {
     const risolto = risolviArea(idOArea, apreUrl);
     if (!risolto || !pannelli.has(risolto.area)) return false;
     if (!attivo) abilitaModalitaPannello();
@@ -164,6 +197,7 @@ export function collegaPannello(radice = document, opzioni = {}) {
       if (prec) {
         prec.removeAttribute("data-aperto");
         prec.inert = true;
+        onde.get(areaCorrente)?.chiudi();
         for (const s of prec.querySelectorAll("[data-selezionato]")) {
           s.removeAttribute("data-selezionato");
         }
@@ -171,27 +205,32 @@ export function collegaPannello(radice = document, opzioni = {}) {
     }
 
     areaCorrente = area;
+    if (cronologia) segna(area);
     pannello.inert = false;
     pannello.setAttribute("data-aperto", "");
     scena.setAttribute("data-pannello-aperto", area);
     scena.fermaScorrimento?.(true);
+    if (!onde.has(area)) onde.set(area, creaOnda(pannello, { chiudi: () => chiudi(), win }));
+    onde.get(area).apri();
     evidenziaElemento(pannello, dettaglio);
     attivaModuloArea(area, pannello);
 
     const chiudiBtn = pannello.querySelector("[data-chiudi-pannello]");
-    (chiudiBtn && !chiudiBtn.hidden ? chiudiBtn : pannello).focus?.();
+    (chiudiBtn && !chiudiBtn.hidden ? chiudiBtn : pannello).focus?.({ preventScroll: true });
     return true;
   };
 
-  const chiudi = ({ daEventoSkene = false, ripristinaFocus = true } = {}) => {
+  const chiudi = ({ daEventoSkene = false, ripristinaFocus = true, cronologia = "togli" } = {}) => {
     if (!areaCorrente || chiudendo) return;
     chiudendo = true;
     const areaChiusa = areaCorrente;
     const pannello = pannelli.get(areaChiusa);
     areaCorrente = null;
+    if (cronologia) togli(cronologia === "resta");
     if (pannello) {
       pannello.removeAttribute("data-aperto");
       pannello.inert = true;
+      onde.get(areaChiusa)?.chiudi();
       for (const s of pannello.querySelectorAll("[data-selezionato]")) {
         s.removeAttribute("data-selezionato");
       }
@@ -262,7 +301,7 @@ export function collegaPannello(radice = document, opzioni = {}) {
     const altroAnchor = target.closest('a[href^="#"]');
     if (altroAnchor && areaCorrente) {
       const correnteEl = pannelli.get(areaCorrente);
-      if (!correnteEl?.contains(altroAnchor)) chiudi({ ripristinaFocus: false });
+      if (!correnteEl?.contains(altroAnchor)) chiudi({ ripristinaFocus: false, cronologia: "resta" });
     }
   };
 
@@ -315,6 +354,7 @@ export function collegaPannello(radice = document, opzioni = {}) {
   scena.addEventListener("click", suClickScena);
   scena.addEventListener("wheel", suRotella, { passive: true });
   radice.addEventListener("keydown", suKeydown);
+  if (storia) win.addEventListener("popstate", suStoria);
 
   const hash = win?.location?.hash?.slice(1) ?? "";
   if (attivo && AREE.includes(hash) && pannelli.has(hash)) {
@@ -327,11 +367,13 @@ export function collegaPannello(radice = document, opzioni = {}) {
     areaAperta: () => areaCorrente,
     distruggi: () => {
       osservatore?.disconnect();
+      for (const o of onde.values()) o.distruggi();
       scena.removeEventListener("skene-apri", suSkeneApri);
       scena.removeEventListener("skene-chiudi", suSkeneChiudi);
       scena.removeEventListener("click", suClickScena);
       scena.removeEventListener("wheel", suRotella);
       radice.removeEventListener("keydown", suKeydown);
+      if (storia) win.removeEventListener("popstate", suStoria);
       velo?.removeEventListener("click", suVelo);
       for (const [btn, fn] of gestoriChiudi) btn.removeEventListener("click", fn);
     },

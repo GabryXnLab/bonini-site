@@ -1,6 +1,7 @@
 ---
 import { datiShell } from "../dati.mjs";
 import { TESTI } from "./testi.mjs";
+import { TAVOLE } from "./testi-tavole.mjs";
 import PaginaArea from "./PaginaArea.astro";
 import Infrastruttura from "./Infrastruttura.astro";
 
@@ -13,9 +14,8 @@ const t = TESTI[lingua];
   lingua={lingua}
   area="infrastruttura"
   titoloPagina={t.titoli.infrastruttura}
-  occhietto={`${t.occhietti.infrastruttura} · ${String(macchine.length).padStart(2, "0")}`}
   descrizione={ruolo}
-  sottotitolo={t.inviti.infrastruttura}
+  sottotitolo={TAVOLE[lingua].sotto.infrastruttura}
 >
   <Infrastruttura lingua={lingua} macchine={macchine} tagTitolo="h2" tagSottotitolo="h3" />
 </PaginaArea>

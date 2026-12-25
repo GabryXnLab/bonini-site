@@ -331,3 +331,60 @@ test("S4: il corpo dei pannelli porta data-lenis-prevent, così Lenis fermo non 
   const astro = readFileSync(new URL("../src/components/PannelloArea.astro", import.meta.url), "utf8");
   assert.match(astro, /class="pannello-corpo" data-lenis-prevent/);
 });
+
+/** Cronologia finta: back() è asincrono come nel browser, popstate arriva dopo. */
+function creaFinestra(via = "/it/") {
+  const voci = [{ state: null, url: via }], ascolti = [];
+  let i = 0;
+  const va = (n) => queueMicrotask(() => { if (!voci[i + n]) return; i += n; for (const f of ascolti) f({ state: voci[i].state }); });
+  const url = () => new URL(voci[i].url, "https://esempio.test");
+  return {
+    voci: () => voci.map((v) => v.url), qui: () => voci[i].url,
+    location: { get hash() { return url().hash; }, get pathname() { return url().pathname; }, get search() { return url().search; } },
+    history: {
+      get state() { return voci[i].state; },
+      pushState(state, _, u) { const v = { state, url: new URL(u, url()).href.replace("https://esempio.test", "") }; voci.splice(++i, Infinity, v); },
+      replaceState(state, _, u) { voci[i] = { state, url: new URL(u, url()).href.replace("https://esempio.test", "") }; },
+      back: () => va(-1), forward: () => va(1),
+    },
+    addEventListener: (t, f) => { if (t === "popstate") ascolti.push(f); }, removeEventListener() {},
+  };
+}
+const giro = () => new Promise((r) => setTimeout(r));
+
+test("M-21: «indietro» chiude il pannello, «avanti» lo riapre, il focus torna", async () => {
+  const { doc } = creaScena(), win = (doc.defaultView = creaFinestra()), ctrl = collegaPannello(doc);
+  const da = creaEl("button"); da._doc = doc; da.focus();
+  ctrl.apri("cv");
+  assert.deepEqual(win.voci(), ["/it/", "/it/#cv"]);
+  ctrl.apri("contatti");
+  assert.deepEqual(win.voci(), ["/it/", "/it/#contatti"], "da un pannello all'altro resta una voce sola");
+  win.history.back(); await giro();
+  assert.equal(ctrl.areaAperta(), null);
+  assert.equal(win.qui(), "/it/");
+  assert.equal(doc.activeElement, da);
+  win.history.forward(); await giro();
+  assert.equal(ctrl.areaAperta(), "contatti");
+});
+
+test("M-21: Esc e bottone non lasciano voci fantasma, neanche riaprendo subito", async () => {
+  const { doc } = creaScena(), win = (doc.defaultView = creaFinestra()), ctrl = collegaPannello(doc);
+  ctrl.apri("cv");
+  doc.dispatchEvent({ type: "keydown", key: "Escape" }); await giro();
+  assert.equal(win.qui(), "/it/");
+  ctrl.apri("insight");
+  assert.deepEqual(win.voci(), ["/it/", "/it/#insight"]);
+  ctrl.chiudi(); ctrl.apri("prodotti"); await giro();
+  assert.equal(ctrl.areaAperta(), "prodotti");
+  assert.deepEqual(win.voci(), ["/it/", "/it/#prodotti"]);
+});
+
+test("M-21: da un link con l'ancora non si aggiungono voci e chiudendo l'ancora sparisce", async () => {
+  const { doc } = creaScena(), win = (doc.defaultView = creaFinestra("/it/?x=1#cv")), ctrl = collegaPannello(doc);
+  assert.equal(ctrl.areaAperta(), "cv");
+  assert.equal(win.voci().length, 1);
+  ctrl.chiudi(); await giro();
+  assert.deepEqual(win.voci(), ["/it/?x=1"]);
+  win.history.replaceState(null, "", "#cv"); ctrl.apri("cv"); ctrl.apri("contatti"); ctrl.chiudi(); await giro();
+  assert.equal(win.qui(), "/it/?x=1", "la voce di partenza non resta con l'ancora di un pannello chiuso");
+});

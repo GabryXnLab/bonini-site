@@ -14,11 +14,8 @@ const t = TESTI[lingua];
   area="cv"
   tipoSeo="cv"
   titoloPagina={t.titoli.cv}
-  occhietto={t.occhietti.cv}
   descrizione={ruolo}
-  sottotitolo={`${cv.nome} · ${cv.zona}`}
 >
-  <div class="cv-pagina-cornice">
     <Curriculum
       lingua={lingua}
       cv={cv}
@@ -26,7 +23,6 @@ const t = TESTI[lingua];
       tagGruppo="h2"
       tagVoce="h3"
     />
-  </div>
 </PaginaArea>
 <script>
   const btn = document.querySelector("[data-stampa-cv]");

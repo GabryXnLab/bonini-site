@@ -62,7 +62,7 @@ const vietati = [
   ['telefono', /(?:\+|00)\s?39[\s.\d]{8,}|\b3\d{2}[\s.-]?\d{3}[\s.-]?\d{3,4}\b|\b0\d{1,3}[\s/.-]\d{5,8}\b/],
   ['indirizzo', /\b(?:Via|Viale|Piazza|Corso|Strada|Largo|Vicolo|Loc\.|Località)\s+[A-Z][\w' ]{2,40},?\s*(?:n\.?\s*)?\d+/],
   ['CAP', /\b5[0-9]{4}\s+(?:Pontassieve|Firenze|Florence|Rufina|Londa|Dicomano)\b/],
-  ['data di nascita', /nat[oa]\s+(?:il|a)\b|born (?:on|in)\b|date of birth|data di nascita|\b\d{1,2}[/.-]\d{1,2}[/.-](?:19|20)\d{2}\b/i],
+  ['data di nascita', /\bnat[oa]\s+(?:il|a)\b|born (?:on|in)\b|date of birth|data di nascita|\b\d{1,2}[/.-]\d{1,2}[/.-](?:19|20)\d{2}\b/i],
   ['codice fiscale', /\b[A-Z]{6}\d{2}[A-EHLMPR-T]\d{2}[A-Z]\d{3}[A-Z]\b/i],
   ['indirizzo Gmail', /@(?:gmail|googlemail)\.com/i],
   ['indirizzo IP', /\b\d{1,3}(?:\.\d{1,3}){3}\b/],
